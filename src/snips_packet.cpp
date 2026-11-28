@@ -52,7 +52,7 @@ size_t encodeUplink(const UplinkPacket &packet, uint8_t *outBuf, size_t outCapac
 }
 
 bool decodeUplink(const uint8_t *buf, size_t length, UplinkPacket *out) {
-  if (length < kUplinkBaseSize) {
+  if (length < kUplinkEncodedSize) {
     return false;
   }
   out->buttonMask = (static_cast<uint16_t>(buf[0]) << 8) | buf[1];
@@ -62,10 +62,6 @@ bool decodeUplink(const uint8_t *buf, size_t length, UplinkPacket *out) {
   out->batteryPercent = buf[5];
   out->chargeState = static_cast<ChargeState>(buf[6]);
   out->flags = buf[7];
-  if (length < kUplinkEncodedSize) {
-    out->imuFlags = 0;
-    return true;
-  }
   out->imuFlags = buf[8];
   out->pitchDeg = static_cast<int8_t>(buf[9]);
   out->rollDeg = static_cast<int8_t>(buf[10]);

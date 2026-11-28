@@ -85,7 +85,7 @@ inline bool isRate(Source source) {
 }
 
 // The raw value of `source` in this uplink, or false if the uplink doesn't
-// carry it (an older controller firmware, or no IMU on that board).
+// carry it (the controller couldn't read its IMU for this uplink).
 inline bool sourceValue(Source source, const Snips::UplinkPacket &pkt, float *out) {
   switch (source) {
     case Source::kTrigger: *out = pkt.triggerPercent; return true;

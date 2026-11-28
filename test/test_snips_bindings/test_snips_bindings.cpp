@@ -42,7 +42,7 @@ void test_source_values() {
 }
 
 void test_imu_sources_absent_without_imu_flags() {
-    Snips::UplinkPacket pkt;  // older controller firmware, or no IMU
+    Snips::UplinkPacket pkt;  // IMU read failed on the controller
     float v;
     TEST_ASSERT_TRUE(sourceValue(Source::kTrigger, pkt, &v));
     TEST_ASSERT_FALSE(sourceValue(Source::kPitch, pkt, &v));
