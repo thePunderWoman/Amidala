@@ -37,9 +37,8 @@ enum class ChargeState : uint8_t {
 //
 // Wire format (17 bytes): button mask (2), trigger, stick X, stick Y,
 // battery, charge state, flags, then IMU flags, pitch, roll and three
-// rotation rates (int16, big endian, tenths of a deg/s). Controller
-// firmware from before the IMU fields sends only the first 8 bytes, which
-// still decode, with imuFlags 0.
+// rotation rates (int16, big endian, tenths of a deg/s). Every controller
+// in use sends all 17; a shorter uplink is rejected.
 struct UplinkPacket {
   static constexpr uint8_t kFlagShuttingDown = 0x01;
 
@@ -54,7 +53,9 @@ struct UplinkPacket {
   ChargeState chargeState = ChargeState::kDone;
   uint8_t flags = 0;            // bit0 = kFlagShuttingDown
 
-  uint8_t imuFlags = 0;         // kImuTiltValid | kImuRatesValid
+  // kImuTiltValid | kImuRatesValid -- cleared on any uplink where the
+  // controller couldn't read its IMU, so the fields after it are stale.
+  uint8_t imuFlags = 0;
   int8_t pitchDeg = 0;          // -90..90, + with the stick end raised
   int8_t rollDeg = 0;           // -90..90, + with the right edge raised
   int16_t rateDeciDps[3] = {};  // about the controller's X, Y, Z axes
@@ -98,7 +99,6 @@ struct DownlinkPacket {
   char sequenceName[kSequenceNameLength + 1] = {};  // empty = none
 };
 
-constexpr size_t kUplinkBaseSize = 8;  // before the IMU fields
 constexpr size_t kUplinkEncodedSize = 17;
 constexpr size_t kDownlinkEncodedSize = 8 + DownlinkPacket::kSequenceNameLength;  // 23
 
@@ -106,8 +106,7 @@ constexpr size_t kDownlinkEncodedSize = 8 + DownlinkPacket::kSequenceNameLength;
 // outCapacity is too small.
 size_t encodeUplink(const UplinkPacket &packet, uint8_t *outBuf, size_t outCapacity);
 
-// Returns false if length is too short to hold the original 8-byte uplink.
-// A packet without the IMU fields decodes with imuFlags 0.
+// Returns false if length is too short to hold a full uplink packet.
 bool decodeUplink(const uint8_t *buf, size_t length, UplinkPacket *out);
 
 // Returns the number of bytes written (always kDownlinkEncodedSize), or 0 if

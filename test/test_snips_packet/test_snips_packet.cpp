@@ -92,7 +92,7 @@ void test_uplink_encode_rejects_short_buffer() {
 }
 
 void test_uplink_decode_rejects_short_buffer() {
-    uint8_t buf[Snips::kUplinkBaseSize - 1] = {};
+    uint8_t buf[Snips::kUplinkEncodedSize - 1] = {};
     Snips::UplinkPacket out;
     TEST_ASSERT_FALSE(Snips::decodeUplink(buf, sizeof(buf), &out));
 }
@@ -131,14 +131,12 @@ void test_uplink_imu_fields_decode() {
     TEST_ASSERT_EQUAL_UINT8_ARRAY(buf, again, sizeof(buf));
 }
 
-void test_uplink_from_older_controller_firmware_has_no_imu() {
-    // Controller firmware from before the IMU fields sends 8 bytes.
-    uint8_t buf[Snips::kUplinkBaseSize] = {0, 1, 50, 0, 0, 80, 0, 0};
+void test_uplink_decode_rejects_pre_imu_8_byte_packet() {
+    // The pre-IMU 8-byte uplink is no longer supported: it must be
+    // rejected, not decoded with stale or zeroed IMU fields.
+    uint8_t buf[8] = {0, 1, 50, 0, 0, 80, 0, 0};
     Snips::UplinkPacket out;
-    out.imuFlags = 0xFF;
-    TEST_ASSERT_TRUE(Snips::decodeUplink(buf, sizeof(buf), &out));
-    TEST_ASSERT_EQUAL_UINT8(80, out.batteryPercent);
-    TEST_ASSERT_EQUAL_UINT8(0, out.imuFlags);
+    TEST_ASSERT_FALSE(Snips::decodeUplink(buf, sizeof(buf), &out));
 }
 
 // ---- Downlink: byte layout and string field handling ------------------------
@@ -248,7 +246,7 @@ int main(int argc, char **argv) {
     RUN_TEST(test_uplink_decode_accepts_oversized_buffer);
 
     RUN_TEST(test_uplink_imu_fields_decode);
-    RUN_TEST(test_uplink_from_older_controller_firmware_has_no_imu);
+    RUN_TEST(test_uplink_decode_rejects_pre_imu_8_byte_packet);
     RUN_TEST(test_downlink_encode_byte_positions);
     RUN_TEST(test_downlink_round_trip);
     RUN_TEST(test_downlink_name_exactly_field_length_still_terminates);

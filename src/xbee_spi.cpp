@@ -249,7 +249,11 @@ void xbeeSPIReceiveAllSnips(SnipsRemote** remotes, unsigned count) {
 
         Snips::UplinkPacket pkt;
         if (!Snips::decodeUplink(rx.payload, rx.payloadLength, &pkt)) {
-            DEBUG_PRINTLN("XBee: short Snips uplink payload");
+            // Too short for the full 17-byte uplink (e.g. pre-IMU
+            // controller firmware). No downlink is sent, so the
+            // controller shows itself disconnected.
+            DEBUG_PRINT("XBee: short Snips uplink payload len=");
+            DEBUG_PRINTLN(rx.payloadLength);
             return;
         }
 
