@@ -137,6 +137,28 @@ void test_connectivity_page_panid_uses_shared_edit_in_place_row() {
     TEST_ASSERT_FALSE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "xbee-panid-input"));
 }
 
+void test_connectivity_page_has_xbee_encryption_controls() {
+    // EE is read live with the other module settings; KY (write-only on the
+    // module) is set through the same shared edit-in-place row as PAN ID.
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "cmd=EE"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "buildRow({key: 'xbee-linkkey'"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "saveXbeeLinkKey(this)"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "disableXbeeEncryption()"));
+    // Never query KY: the module won't return the key, and showing a
+    // bogus "0" would look like a real value.
+    TEST_ASSERT_FALSE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "query', 'cmd=KY"));
+}
+
+void test_connectivity_page_sets_link_key_before_enabling_encryption() {
+    // KY must land before EE=1, or the network re-forms encrypted with the
+    // module's previous (on a fresh module, the public all-zero) key.
+    const char* ky = strstr(WEB_PAGE_CONFIG_CONNECTIVITY, "'cmd=KY&value='");
+    const char* ee = strstr(WEB_PAGE_CONFIG_CONNECTIVITY, "'cmd=EE&value=1'");
+    TEST_ASSERT_NOT_NULL(ky);
+    TEST_ASSERT_NOT_NULL(ee);
+    TEST_ASSERT_TRUE(ky < ee);
+}
+
 void test_connectivity_page_disables_sleep_before_setting_coordinator() {
     // Digi's CE=1 (form network) requires SM=0 (sleep disabled) -- setting CE
     // first would just get rejected on a module currently configured to
@@ -1183,6 +1205,8 @@ int main(int /*argc*/, char** /*argv*/) {
     RUN_TEST(test_wifi_page_uses_config_endpoint);
     RUN_TEST(test_connectivity_page_has_all_sections);
     RUN_TEST(test_connectivity_page_has_xbee_at_command_panel);
+    RUN_TEST(test_connectivity_page_has_xbee_encryption_controls);
+    RUN_TEST(test_connectivity_page_sets_link_key_before_enabling_encryption);
     RUN_TEST(test_connectivity_page_panid_uses_shared_edit_in_place_row);
     RUN_TEST(test_connectivity_page_disables_sleep_before_setting_coordinator);
     RUN_TEST(test_audio_page_uses_config_endpoint);

@@ -436,6 +436,7 @@ _xbee_at_state = {
     "cmd":         "",
     "panid":       "4133",   # mock current PAN ID, hex, unpadded like real hardware
     "coordinator": True,     # mock current CE state
+    "encrypted":   False,    # mock current EE state (KY is write-only, not tracked)
 }
 
 _CSP = ("default-src 'self'; "
@@ -514,8 +515,13 @@ class _Handler(SimpleHTTPRequestHandler):
                 _xbee_at_state["busy_polls_remaining"] -= 1
                 if _xbee_at_state["busy_polls_remaining"] <= 0:
                     _xbee_at_state["state"] = "done"
-            value = (_xbee_at_state["panid"] if _xbee_at_state["cmd"] == "ID"
-                     else ("1" if _xbee_at_state["coordinator"] else "0"))
+            cmd = _xbee_at_state["cmd"]
+            if cmd == "ID":
+                value = _xbee_at_state["panid"]
+            elif cmd == "EE":
+                value = "1" if _xbee_at_state["encrypted"] else "0"
+            else:
+                value = "1" if _xbee_at_state["coordinator"] else "0"
             self._json({
                 "state":  _xbee_at_state["state"],
                 "status": 0,
@@ -666,11 +672,20 @@ class _Handler(SimpleHTTPRequestHandler):
                 return
             cmd = params.get("cmd", "")
             value = params.get("value", "")
-            print(f"  XBEE    set {cmd!r}={value!r}")
+            if cmd == "KY":
+                # Same rules as XBeeATCommand::parseLinkKey(); never echo the key.
+                if not re.fullmatch(r"[0-9A-Fa-f]{1,32}", value) or not value.strip("0"):
+                    self._text("link key must be 1-32 hex digits, not all zeros", status=400)
+                    return
+                print("  XBEE    set 'KY'=<link key>")
+            else:
+                print(f"  XBEE    set {cmd!r}={value!r}")
             if cmd == "ID":
                 _xbee_at_state["panid"] = value.lstrip("0") or "0"
             elif cmd == "CE":
                 _xbee_at_state["coordinator"] = value == "1"
+            elif cmd == "EE":
+                _xbee_at_state["encrypted"] = value == "1"
             _xbee_at_state["cmd"] = cmd
             _xbee_at_state["state"] = "busy"
             _xbee_at_state["busy_polls_remaining"] = 3  # SET + WR takes a tick longer

@@ -23,7 +23,7 @@ struct FakeATSend {
     int callCount = 0;
     uint8_t lastFrameId = 0;
     char lastCommand[2] = {0, 0};
-    uint8_t lastParam[8] = {0};
+    uint8_t lastParam[16] = {0};
     uint8_t lastParamLength = 0;
 };
 static FakeATSend gFakeSend;
@@ -165,6 +165,26 @@ void test_set_success_follows_up_with_write() {
     TEST_ASSERT_EQUAL(XBeeATSession::kDone, session.state());
 }
 
+void test_set_sends_full_16_byte_link_key() {
+    // KY is the widest parameter (128 bits) -- all of it must reach the
+    // SPI send, not just the first 8 bytes.
+    XBeeATSession session;
+    uint8_t key[16];
+    for (uint8_t i = 0; i < 16; i++) key[i] = (uint8_t)(0xA0 + i);
+    TEST_ASSERT_TRUE(session.startSetAndPersist("KY", key, sizeof(key)));
+    TEST_ASSERT_EQUAL(16, gFakeSend.lastParamLength);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(key, gFakeSend.lastParam, sizeof(key));
+    TEST_ASSERT_EQUAL(XBeeATSession::kAwaitingValue, session.state());
+}
+
+void test_set_rejects_value_over_max_length_without_sending() {
+    XBeeATSession session;
+    uint8_t tooLong[XBeeATSession::kMaxValueLength + 1] = {0};
+    TEST_ASSERT_FALSE(session.startSetAndPersist("KY", tooLong, sizeof(tooLong)));
+    TEST_ASSERT_EQUAL(0, gFakeSend.callCount);
+    TEST_ASSERT_EQUAL(XBeeATSession::kIdle, session.state());
+}
+
 void test_set_failure_never_sends_write() {
     XBeeATSession session;
     uint8_t value[] = {0xFF};
@@ -232,6 +252,8 @@ int main(int argc, char **argv) {
     RUN_TEST(test_new_action_allowed_after_previous_one_completes);
 
     RUN_TEST(test_set_success_follows_up_with_write);
+    RUN_TEST(test_set_sends_full_16_byte_link_key);
+    RUN_TEST(test_set_rejects_value_over_max_length_without_sending);
     RUN_TEST(test_set_failure_never_sends_write);
 
     RUN_TEST(test_timeout_after_no_response);
