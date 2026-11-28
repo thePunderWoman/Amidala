@@ -126,6 +126,59 @@ static inline uint8_t hexStringToValue(const char *hex, uint8_t *out, uint8_t ou
   return len;
 }
 
+// Zigbee link key ("KY", 128 bits) -- shared by the droid's coordinator and
+// every controller that joins it once encryption (EE=1) is on. The Snips
+// controller's side of this is LinkKey::normalize() in the SnipsControllers
+// repo; the rules here match it exactly so the same typed key produces the
+// same 16 bytes on both radios.
+constexpr uint8_t kLinkKeyLength = 16;
+
+// Parses a link key typed as 1-32 hex digits (either case) into its full
+// 16-byte big-endian form, left-padding a short key with zeros ("4133" ->
+// 00..00 41 33, same as the Snips controller). Returns false, leaving `out`
+// untouched, for null, empty, over-long, or non-hex input -- unlike
+// hexStringToValue() a typo must not silently become a different key -- and
+// for an all-zero key: KY=0 means Zigbee's public, well-known key, which
+// gives no protection at all.
+static inline bool parseLinkKey(const char *hex, uint8_t out[kLinkKeyLength]) {
+  if (hex == nullptr) return false;
+  const size_t digits = strlen(hex);
+  if (digits == 0 || digits > kLinkKeyLength * 2) return false;
+
+  uint8_t key[kLinkKeyLength] = {0};
+  const size_t padding = kLinkKeyLength * 2 - digits;  // leading zero nibbles
+  bool allZero = true;
+  for (size_t i = 0; i < digits; i++) {
+    const char c = hex[i];
+    uint8_t nibble;
+    if (c >= '0' && c <= '9') nibble = (uint8_t)(c - '0');
+    else if (c >= 'a' && c <= 'f') nibble = (uint8_t)(c - 'a' + 10);
+    else if (c >= 'A' && c <= 'F') nibble = (uint8_t)(c - 'A' + 10);
+    else return false;
+    if (nibble != 0) allZero = false;
+    const size_t pos = padding + i;  // nibble position in the full 32-digit key
+    key[pos / 2] |= (pos % 2 == 0) ? (uint8_t)(nibble << 4) : nibble;
+  }
+  if (allZero) return false;
+  memcpy(out, key, kLinkKeyLength);
+  return true;
+}
+
+// Encodes the web UI's hex `value` for an AT set of `command`: KY goes
+// through parseLinkKey() (always 16 bytes, strict), everything else through
+// hexStringToValue() (minimal length, up to 8 bytes). Returns the number of
+// bytes written, or -1 if the value is invalid for that command or doesn't
+// fit in outCap.
+static inline int encodeSetValue(const char command[2], const char *value,
+                                 uint8_t *out, uint8_t outCap) {
+  if (command[0] == 'K' && command[1] == 'Y') {
+    if (outCap < kLinkKeyLength || !parseLinkKey(value, out)) return -1;
+    return kLinkKeyLength;
+  }
+  if (value == nullptr) return -1;
+  return hexStringToValue(value, out, outCap);
+}
+
 struct Response {
   uint8_t frameId;
   char command[2];

@@ -1857,25 +1857,22 @@ static void handleApiGestureCaptureStop() {
 
 // ---------------------------------------------------------------------------
 // XBee local AT command API endpoints (issue #213) -- reading/setting the
-// module's own PAN ID (ID) and coordinator role (CE) over its SPI link.
+// module's own PAN ID (ID), coordinator role (CE) and encryption (EE on/off,
+// KY link key -- write-only on the module) over its SPI link.
 // Same start/poll shape as the gesture-capture endpoints above: a start
 // call kicks off an XBeeATSession action and returns immediately (409 if
 // one's already in flight); status is polled from the browser until the
 // round-trip completes, fails, or times out.
 // ---------------------------------------------------------------------------
 
-// Thin String wrappers around the natively-tested (test_xbee_at_command)
+// Thin String wrapper around the natively-tested (test_xbee_at_command)
 // hex<->bytes conversion in xbee_at_command.h -- see that header for why a
 // short value like "4133" is the normal, correct display/input form here,
 // not something that needs padding to the register's full native width.
 static String xbeeATValueToHex(const uint8_t* bytes, uint8_t len) {
-    char buf[17];
+    char buf[XBeeATSession::kMaxValueLength * 2 + 1];
     uint8_t n = XBeeATCommand::valueToHexString(bytes, len, buf, sizeof(buf));
     return n > 0 ? String(buf) : String("0");
-}
-
-static uint8_t xbeeATHexToBytes(const String& hex, uint8_t* out, uint8_t outCap) {
-    return XBeeATCommand::hexStringToValue(hex.c_str(), out, outCap);
 }
 
 static void handleApiXbeeQuery() {
@@ -1893,9 +1890,18 @@ static void handleApiXbeeSet() {
     if (!sCtrl) { sServer.send(500, "text/plain", "no controller"); return; }
     String cmd = sServer.arg("cmd");
     if (cmd.length() != 2) { sServer.send(400, "text/plain", "cmd must be 2 characters"); return; }
-    uint8_t bytes[8];
-    uint8_t len = xbeeATHexToBytes(sServer.arg("value"), bytes, sizeof(bytes));
-    if (!sCtrl->fXBeeAT.startSetAndPersist(cmd.c_str(), bytes, len)) {
+    // KY (the encryption link key) is parsed strictly -- see
+    // XBeeATCommand::encodeSetValue(). Never echo or log the value itself.
+    uint8_t bytes[XBeeATSession::kMaxValueLength];
+    String value = sServer.arg("value");
+    int len = XBeeATCommand::encodeSetValue(cmd.c_str(), value.c_str(), bytes, sizeof(bytes));
+    if (len < 0) {
+        sServer.send(400, "text/plain", cmd == "KY"
+            ? "link key must be 1-32 hex digits, not all zeros"
+            : "invalid value");
+        return;
+    }
+    if (!sCtrl->fXBeeAT.startSetAndPersist(cmd.c_str(), bytes, (uint8_t)len)) {
         sServer.send(409, "text/plain", "an XBee AT command is already in progress");
         return;
     }

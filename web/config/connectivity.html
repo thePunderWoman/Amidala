@@ -89,7 +89,7 @@ buildPage(SCHEMA, '/api/config', function() {
 });
 
 // ---- XBee module panel (issue #213) -----------------------------------------
-// PAN ID / coordinator role read+write over the module's own local AT
+// PAN ID / coordinator role / encryption read+write over the module's own local AT
 // commands (see src/xbee_at_session.h) -- unlike the fields above, these
 // live on the XBee module itself, not in params/EEPROM, so this panel
 // always reflects a fresh, live read rather than a cached value.
@@ -97,6 +97,7 @@ buildPage(SCHEMA, '/api/config', function() {
 var _xbeeAT = {
   panid: null,          // last known value (hex string), or null if unavailable
   isCoordinator: null,  // true/false, or null if unavailable
+  encrypted: null,      // EE: true/false, or null if unavailable
 };
 
 // Polls /api/xbee/status until the in-flight action settles (done/failed/
@@ -135,7 +136,10 @@ function loadXbeeATPanel() {
     _xbeeAT.panid = (idResult && idResult.state === 'done') ? idResult.value : null;
     xbeeATStart('/api/xbee/query', 'cmd=CE', function(ceResult) {
       _xbeeAT.isCoordinator = (ceResult && ceResult.state === 'done') ? (ceResult.value === '1') : null;
-      renderXbeeATPanel();
+      xbeeATStart('/api/xbee/query', 'cmd=EE', function(eeResult) {
+        _xbeeAT.encrypted = (eeResult && eeResult.state === 'done') ? (eeResult.value === '1') : null;
+        renderXbeeATPanel();
+      });
     });
   });
 }
@@ -182,7 +186,33 @@ function renderXbeeATPanel() {
   html += '</div>';
   html += '<div id="xbee-coordinator-status" style="font-size:.72rem;color:var(--muted);padding:0 0 .5rem"></div>';
 
+  // Encryption (EE) and its link key (KY). KY is write-only on the module,
+  // so there's no current value to show or prefill -- the only way to turn
+  // encryption on is to type a key, which is sent before EE=1 so the
+  // network never comes up encrypted with the public all-zero key.
+  html += '<div class="row"><div class="row-label">Encryption</div>';
+  if (_xbeeAT.encrypted === true) {
+    html += '<div class="rv">On</div>'
+          + '<div class="ri"><button class="be-action" onclick="disableXbeeEncryption()">Turn Off</button></div>';
+  } else if (_xbeeAT.encrypted === false) {
+    html += '<div class="rv">Off &#8212; set a link key to turn it on</div>';
+  } else {
+    html += '<div class="rv" style="color:var(--muted)">Unavailable — check XBee wiring/power</div>';
+  }
+  html += '</div>';
+  if (_xbeeAT.encrypted !== null) {
+    html += buildRow({key: 'xbee-linkkey', label: 'Link Key', type: 'hex', maxlength: 32,
+                      note: 'hex, up to 32 digits. Saving turns encryption on. Every controller '
+                          + 'that joins this droid needs encryption on with the same key.'}, '')
+      .replace('onclick="doSave(this)"', 'onclick="saveXbeeLinkKey(this)"');
+  }
+  html += '<div id="xbee-encryption-status" style="font-size:.72rem;color:var(--muted);padding:0 0 .5rem"></div>';
+
   panel.innerHTML = html;
+  var keyRv = panel.querySelector('[data-key="xbee-linkkey"] .rv');
+  if (keyRv) {
+    keyRv.textContent = _xbeeAT.encrypted ? 'Set (can\'t be read back from the module)' : 'Not set';
+  }
 }
 
 // Mirrors doSave()'s in-place feedback (button shows an ellipsis while in
@@ -214,6 +244,63 @@ function saveXbeePanId(btn) {
       showToast('Saved');
     } else {
       showToast(xbeeATResultMessage(result), true);
+    }
+  });
+}
+
+// Sends KY first, then EE=1 only if the key was accepted -- the other order
+// would briefly re-form the network encrypted with whatever key the module
+// already had (the public all-zero key, on a fresh module). Each is its own
+// set-and-persist action (one XBeeATSession action at a time).
+function saveXbeeLinkKey(btn) {
+  var row = btn.closest('.row');
+  var inp = row.querySelector('input');
+  var value = inp.value.trim().toUpperCase();
+  // Same rules as the firmware (XBeeATCommand::parseLinkKey) and the Snips
+  // controller: short keys are left-padded with zeros, all zeros is the
+  // public well-known key and gives no protection.
+  if (!/^[0-9A-F]{1,32}$/.test(value)) {
+    showToast('Link key must be 1-32 hex digits', true);
+    return;
+  }
+  if (/^0+$/.test(value)) {
+    showToast('Link key can\'t be all zeros', true);
+    return;
+  }
+  var prev = btn.textContent;
+  btn.textContent = '…';
+  btn.disabled = true;
+  var done = function(msg) {
+    btn.textContent = prev;
+    btn.disabled = false;
+    showToast(msg, true);
+  };
+  xbeeATStart('/api/xbee/set', 'cmd=KY&value=' + encodeURIComponent(value), function(kyResult) {
+    if (!kyResult || kyResult.state !== 'done') { done(xbeeATResultMessage(kyResult)); return; }
+    xbeeATStart('/api/xbee/set', 'cmd=EE&value=1', function(eeResult) {
+      if (!eeResult || eeResult.state !== 'done') {
+        done('Link key saved, but turning encryption on failed: ' + xbeeATResultMessage(eeResult));
+        return;
+      }
+      _xbeeAT.encrypted = true;
+      renderXbeeATPanel();  // rebuilds the row, so the typed key doesn't linger in the page
+      showToast('Link key saved, encryption on');
+    });
+  });
+}
+
+// EE=0 only -- the key stays on the module, but there's no way to read it
+// back, so turning encryption on again means typing the key again.
+function disableXbeeEncryption() {
+  var statusEl = document.getElementById('xbee-encryption-status');
+  statusEl.textContent = 'Turning off…';
+  xbeeATStart('/api/xbee/set', 'cmd=EE&value=0', function(result) {
+    if (result && result.state === 'done') {
+      _xbeeAT.encrypted = false;
+      renderXbeeATPanel();
+      showToast('Encryption off');
+    } else {
+      statusEl.textContent = xbeeATResultMessage(result);
     }
   });
 }

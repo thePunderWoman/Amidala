@@ -22,7 +22,7 @@
 
 class XBeeATSession {
 public:
-  static constexpr uint8_t kMaxValueLength = 8;  // widest AT parameter used here (ID, 64-bit)
+  static constexpr uint8_t kMaxValueLength = 16;  // widest AT parameter used here (KY, 128-bit link key)
 
   enum State {
     kIdle,           // nothing in flight
@@ -39,7 +39,10 @@ public:
 
   // Starts a set: sends `command`=`value`, and -- only if that succeeds
   // (status 0x00) -- follows up with WR to persist it across a power
-  // cycle. A failed set never sends WR. Returns false if already busy.
+  // cycle. A failed set never sends WR. Returns false if already busy, or
+  // (sending nothing) if valueLength is over kMaxValueLength -- the SPI
+  // frame buffer is sized for that, and an over-long value would otherwise
+  // be dropped there silently and only show up as a timeout.
   bool startSetAndPersist(const char command[2], const uint8_t *value, uint8_t valueLength);
 
   // Call once per animate() tick: moves kAwaitingValue/kAwaitingWrite to

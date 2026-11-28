@@ -18,7 +18,7 @@ bool XBeeATSession::startQuery(const char command[2]) {
 
 bool XBeeATSession::startSetAndPersist(const char command[2], const uint8_t *value,
                                         uint8_t valueLength) {
-  if (isBusy()) return false;
+  if (isBusy() || valueLength > kMaxValueLength) return false;
   fIsSet = true;
   sendCommand(command, value, valueLength, kAwaitingValue);
   return true;

@@ -210,6 +210,78 @@ void test_value_and_hex_round_trip() {
     TEST_ASSERT_EQUAL_UINT8_ARRAY(original, roundtripped, sizeof(original));
 }
 
+// ---- parseLinkKey / encodeSetValue (KY, issue: XBee encryption) ------------
+
+void test_link_key_full_32_digits_is_big_endian() {
+    uint8_t key[16];
+    TEST_ASSERT_TRUE(XBeeATCommand::parseLinkKey("00112233445566778899AABBCCDDEEFF", key));
+    const uint8_t expected[16] = {0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77,
+                                  0x88, 0x99, 0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF};
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(expected, key, 16);
+}
+
+void test_link_key_short_is_left_padded_like_snips() {
+    // The Snips controller left-pads "4133" to 28 zeros + "4133", so the
+    // same typed key must give the same 16 bytes here.
+    uint8_t key[16];
+    TEST_ASSERT_TRUE(XBeeATCommand::parseLinkKey("4133", key));
+    uint8_t expected[16] = {0};
+    expected[14] = 0x41;
+    expected[15] = 0x33;
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(expected, key, 16);
+}
+
+void test_link_key_odd_digit_count_pads_a_nibble() {
+    uint8_t key[16];
+    TEST_ASSERT_TRUE(XBeeATCommand::parseLinkKey("abc", key));  // lowercase too
+    uint8_t expected[16] = {0};
+    expected[14] = 0x0A;
+    expected[15] = 0xBC;
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(expected, key, 16);
+}
+
+void test_link_key_rejects_invalid_input_and_leaves_out_untouched() {
+    uint8_t key[16];
+    memset(key, 0x5A, sizeof(key));
+    TEST_ASSERT_FALSE(XBeeATCommand::parseLinkKey(nullptr, key));
+    TEST_ASSERT_FALSE(XBeeATCommand::parseLinkKey("", key));
+    TEST_ASSERT_FALSE(XBeeATCommand::parseLinkKey("12G4", key));          // not hex
+    TEST_ASSERT_FALSE(XBeeATCommand::parseLinkKey(" 1234", key));         // whitespace
+    TEST_ASSERT_FALSE(XBeeATCommand::parseLinkKey(
+        "00112233445566778899AABBCCDDEEFF0", key));                       // 33 digits
+    for (size_t i = 0; i < sizeof(key); i++) TEST_ASSERT_EQUAL_HEX8(0x5A, key[i]);
+}
+
+void test_link_key_rejects_all_zero_public_key() {
+    uint8_t key[16];
+    TEST_ASSERT_FALSE(XBeeATCommand::parseLinkKey("0", key));
+    TEST_ASSERT_FALSE(XBeeATCommand::parseLinkKey("00000000000000000000000000000000", key));
+}
+
+void test_encode_set_value_ky_uses_strict_16_byte_key() {
+    uint8_t out[16];
+    TEST_ASSERT_EQUAL(16, XBeeATCommand::encodeSetValue("KY", "1", out, sizeof(out)));
+    TEST_ASSERT_EQUAL_HEX8(0x01, out[15]);
+    TEST_ASSERT_EQUAL_HEX8(0x00, out[0]);
+    TEST_ASSERT_EQUAL(-1, XBeeATCommand::encodeSetValue("KY", "zz", out, sizeof(out)));
+    TEST_ASSERT_EQUAL(-1, XBeeATCommand::encodeSetValue("KY", "0", out, sizeof(out)));
+}
+
+void test_encode_set_value_ky_rejects_too_small_buffer() {
+    uint8_t out[8];
+    TEST_ASSERT_EQUAL(-1, XBeeATCommand::encodeSetValue("KY", "1234", out, sizeof(out)));
+}
+
+void test_encode_set_value_other_commands_stay_minimal_length() {
+    uint8_t out[16];
+    TEST_ASSERT_EQUAL(2, XBeeATCommand::encodeSetValue("ID", "4133", out, sizeof(out)));
+    TEST_ASSERT_EQUAL_HEX8(0x41, out[0]);
+    TEST_ASSERT_EQUAL_HEX8(0x33, out[1]);
+    TEST_ASSERT_EQUAL(1, XBeeATCommand::encodeSetValue("EE", "1", out, sizeof(out)));
+    TEST_ASSERT_EQUAL_HEX8(0x01, out[0]);
+    TEST_ASSERT_EQUAL(-1, XBeeATCommand::encodeSetValue("EE", nullptr, out, sizeof(out)));
+}
+
 // ---- main -------------------------------------------------------------------
 
 int main(int argc, char **argv) {
@@ -239,6 +311,15 @@ int main(int argc, char **argv) {
     RUN_TEST(test_hex_to_value_short_string_is_minimal_length);
     RUN_TEST(test_hex_to_value_single_digit);
     RUN_TEST(test_value_and_hex_round_trip);
+
+    RUN_TEST(test_link_key_full_32_digits_is_big_endian);
+    RUN_TEST(test_link_key_short_is_left_padded_like_snips);
+    RUN_TEST(test_link_key_odd_digit_count_pads_a_nibble);
+    RUN_TEST(test_link_key_rejects_invalid_input_and_leaves_out_untouched);
+    RUN_TEST(test_link_key_rejects_all_zero_public_key);
+    RUN_TEST(test_encode_set_value_ky_uses_strict_16_byte_key);
+    RUN_TEST(test_encode_set_value_ky_rejects_too_small_buffer);
+    RUN_TEST(test_encode_set_value_other_commands_stay_minimal_length);
 
     return UNITY_END();
 }
