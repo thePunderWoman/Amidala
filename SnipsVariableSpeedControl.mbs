@@ -1,0 +1,117 @@
+' Roboteq SBL2360 variable speed control script for Snips controllers
+' A Snips controller has no thumb wheel, just speed up/down buttons. Each
+' press steps Amidala's drive speed setting (Drive Speed %, by the Snips
+' throttle step), and Amidala sends that setting to throttle pin 3 as a
+' PWM pulse: 1000 us = 0%, 2000 us = 100%. This script snaps the pulse to
+' 5% steps (21 levels) and maps them to top speed 500-3000 RPM, plus
+' acceleration and deceleration.
+'
+' Set the Snips throttle step to a multiple of 5 (5 or 10) so every press
+' lands on its own level.
+'
+' Unlike StealthVariableSpeedControl.mbs, the pulse is not inverted:
+' Amidala sends a higher pulse for a higher speed.
+
+Option Explicit
+
+#define THROTTLE_INPUT      3
+#define MAX_LEVEL           20  ' 0-20: 5% per level
+
+#define PULSE_LOW           1000
+#define PULSE_HIGH          2000
+#define PULSE_PER_LEVEL     50  ' (PULSE_HIGH - PULSE_LOW) / MAX_LEVEL
+
+#define RPM_LOW             500
+#define RPM_HIGH            3000 ' Maximum value any higher and loop errors happen
+
+#define ACCELERATION_LOW    10000
+#define ACCELERATION_HIGH   30000
+
+#define DECELERATION_LOW    8000
+#define DECELERATION_HIGH   25000
+
+dim Pulse as integer
+dim Level as integer
+dim PrevLevel as integer
+dim val as integer
+dim status as integer
+dim prevStatus as integer
+dim pulseMode as boolean
+dim FluxSetpoint as integer
+dim Speed as integer
+
+'Initialzation
+
+PrevLevel = -1
+prevStatus = -1
+pulseMode = 0
+
+Top:
+
+'checks pulse width at desired input
+Pulse = getvalue(_PI, THROTTLE_INPUT)
+If Pulse < PULSE_LOW
+  Pulse = PULSE_LOW
+ElseIf Pulse > PULSE_HIGH
+  Pulse = PULSE_HIGH
+End If
+
+' Snap to the nearest 5% level, so a pulse that wobbles by a few
+' microseconds doesn't keep changing the settings.
+Level = (Pulse - PULSE_LOW + PULSE_PER_LEVEL / 2) / PULSE_PER_LEVEL
+If Level > MAX_LEVEL
+  Level = MAX_LEVEL
+End If
+
+status = getvalue(_FS, 1)
+' Update the last seen mode for closed loop speed/position or open loop
+' not other modes. We will use this flag to restore to that mode when
+' pulse signals are restored
+If status <> prevStatus
+    If ((status and 128) = 0x80)
+		If Not pulseMode
+			pulseMode = TRUE
+			'Reset controllers to Closed Loop Speed
+            setconfig(_MMOD, 1, 1)
+            setconfig(_MMOD, 2, 1)
+			' Re-apply the current level after the mode change
+			PrevLevel = -1
+		End If
+	ElseIf pulseMode
+		' Pulse has been disabled
+		pulseMode = 0
+    End If
+    prevStatus = status
+End If
+
+If pulseMode
+    ' Variable speed controls only in pulse mode
+    If Level <> PrevLevel
+        val = RPM_LOW + (RPM_HIGH - RPM_LOW) * Level / MAX_LEVEL
+        'Print("Level=",Level," RPM=",val)
+        setconfig(_MXRPM, 1, val)
+        setconfig(_MXRPM, 2, val)
+        val = ACCELERATION_LOW + (ACCELERATION_HIGH - ACCELERATION_LOW) * Level / MAX_LEVEL
+        'Print(" ACCEL=",val)
+        setconfig(_MAC, 1, val)
+        setconfig(_MAC, 2, val)
+        val = DECELERATION_LOW + (DECELERATION_HIGH - DECELERATION_LOW) * Level / MAX_LEVEL
+        'Print(" DECEL=",val,"\n")
+        setconfig(_MDEC, 1, val)
+        setconfig(_MDEC, 2, val)
+        PrevLevel = Level
+    End If
+End If
+
+' Field Weakening
+Speed = abs(getvalue(_S, 1)) ' Read motor speed from Encoders
+If (Speed > 5000) ' check if above 5000 RPM
+  FluxSetpoint = (Speed - 5000) / 100 '1A per 100 RPM above 5000
+Else
+  FluxSetpoint = 0 ' No Flux current below 5000 RPM
+End If
+'Print("Speed=",Speed,"\n")
+
+wait(10) 'loop at 100Hz (every 10ms)
+
+goto Top  'loop indefinitely

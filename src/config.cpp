@@ -1075,8 +1075,13 @@ bool AmidalaConfig::cfg_xbl(const char *cmd) {
 // A UI-facing declaration of what hardware is in use -- does not gate
 // dispatch, which stays capability-driven (see params.h).
 bool AmidalaConfig::cfg_controllertype(const char *cmd) {
-  return intparam(cmd, "controllertype=", fController->params.controllertype,
-                  CONTROLLER_TYPE_XBEE, CONTROLLER_TYPE_RC);
+  if (!intparam(cmd, "controllertype=", fController->params.controllertype,
+                CONTROLLER_TYPE_XBEE, CONTROLLER_TYPE_RC))
+    return false;
+  // Picks what the Roboteq throttle pin carries (see applyDriveSpeedPct());
+  // a no-op before setup() constructs fTankDrive.
+  fController->applyDriveSpeedPct();
+  return true;
 }
 
 // ---- Alt/mute buttons, double-press, BT, WCB, WiFi --------------------------

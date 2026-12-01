@@ -185,10 +185,28 @@ public:
   //
   // fDriveAccelScale (0..1) is a Snips drive-accelerator binding's share of
   // that cap (see snips_bindings.h); 1 with none.
+  //
+  // Roboteq PWM builds also have a throttle pin (SERVO3, Reeltwo's
+  // TankDriveRoboteq throttle channel) and don't scale the drive commands
+  // themselves: the cap goes out on that pin for the Roboteq's speed script
+  // (SnipsVariableSpeedControl.mbs) to apply. With useThrottle on, Reeltwo
+  // sends the drive stick's analog trigger there instead -- the pocket
+  // remote's wheel or a gamepad's trigger. Snips' analog triggers are kept
+  // out of the drive stick on purpose (snips_drive.h pins it at 0; they're
+  // bindable actions instead), so for Snips the pin carries this cap, which
+  // the step buttons change. Applied live, so a controllertype change takes
+  // effect without a reboot. The accelerator binding is left out there: the
+  // pin sets the Roboteq's top speed, and a trigger shouldn't move that.
   inline void applyDriveSpeedPct() {
 #ifdef DRIVE_SYSTEM
-    if (fTankDrive)
+    if (fTankDrive) {
+#if DRIVE_SYSTEM == DRIVE_SYSTEM_ROBOTEQ_PWM || DRIVE_SYSTEM == DRIVE_SYSTEM_ROBOTEQ_PWM_SERIAL
+      fTankDrive->setUseThrottle(params.controllertype != CONTROLLER_TYPE_SNIPS);
+      fTankDrive->setMaxSpeed(MAXIMUM_SPEED * (params.driveSpeedPct / 100.0f));
+#else
       fTankDrive->setMaxSpeed(MAXIMUM_SPEED * (params.driveSpeedPct / 100.0f) * fDriveAccelScale);
+#endif
+    }
 #endif
   }
 
