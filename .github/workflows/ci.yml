@@ -107,6 +107,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.pcb == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
 
     steps:
       - uses: actions/checkout@v7
@@ -124,11 +125,58 @@ jobs:
       - name: Check Stackup design
         run: cargo +1.96.0 run --locked --manifest-path ci/stackup/Cargo.toml -- check PCB/stackup/board.kdl --locked
 
+      # Only what the sync check needs: pcbnew and its Python module (`kicad`) and the stock
+      # footprints (`kicad-footprints`, in case the plugin has to load one). `--install-recommends`
+      # also pulled in the 3D models (280 MB), demos and docs: 581 MB, mostly from Launchpad's PPA
+      # at about 0.5 MB/s, and the 3D-model download timed out every few runs. A missing 3D model
+      # is reported by the sync, not counted as a change. Retries ride out a dropped connection;
+      # the timeout stops a hung download from holding the job for hours.
+      #
+      # ci/install_kicad.sh keeps apt's lists and .debs in ~/apt-cache and, when that cache is
+      # recent, installs from it with no network: Launchpad and the Ubuntu mirrors are each slow
+      # or down at times (see the script). The cache is saved after every run that changed it,
+      # including one that failed or timed out, so a partial download is never thrown away.
+      # Each save gets a new key (caches are immutable); restores take the newest by prefix.
+      # A PR can restore main's cache, but main can't restore a PR's.
+      # ImageOS is a runner environment variable, not in the `env` context.
+      - name: Read runner image
+        id: image
+        run: echo "os=${ImageOS}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore KiCad package cache
+        id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/apt-cache
+          key: kicad-apt-${{ steps.image.outputs.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: kicad-apt-${{ steps.image.outputs.os }}-
+
       - name: Install KiCad 10
+        id: install
+        timeout-minutes: 20
+        run: ci/install_kicad.sh ~/apt-cache
+
+      # A timed-out install leaves apt's download processes running, still writing to the cache
+      # (tar then fails with "file changed as we read it" and nothing is saved): stop them first.
+      # Half-downloaded files in partial/ stay; apt resumes them. apt also leaves root-owned files
+      # the cache action can't read.
+      - name: Prepare the package cache for saving
+        if: always() && steps.cache.outcome == 'success' && steps.install.outputs.changed != 'false'
         run: |
-          sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
-          sudo apt-get update
-          sudo apt-get install -y --install-recommends kicad
+          running() { pgrep -x apt-get || pgrep -f '^/usr/lib/apt/methods/'; } > /dev/null
+          sudo pkill -x apt-get || true
+          sudo pkill -f '^/usr/lib/apt/methods/' || true
+          for _ in $(seq 10); do running || break; sleep 1; done
+          sudo pkill -9 -x apt-get || true
+          sudo pkill -9 -f '^/usr/lib/apt/methods/' || true
+          sudo chown -R "$USER" ~/apt-cache
+
+      - name: Save KiCad package cache
+        if: always() && steps.cache.outcome == 'success' && steps.install.outputs.changed != 'false'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/apt-cache
+          key: ${{ steps.cache.outputs.cache-primary-key }}
 
       - name: Check PCB sync
         run: |
@@ -152,8 +200,7 @@ jobs:
   # real-firmware sanity check beyond env:native's unit tests: `pio run` is
   # supposed to be verified locally before every push per CLAUDE.md, but
   # nothing enforced that. Runs on ubuntu-latest, matching
-  # build-firmware-matrix.yml (unlike the native job above, cross-compiling
-  # for ESP32-S3 doesn't depend on the host OS's sysroot).
+  # build-firmware-matrix.yml.
   build-firmware:
     name: Firmware Build (${{ matrix.board }})
     needs: changes
