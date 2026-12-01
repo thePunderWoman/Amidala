@@ -1,5 +1,6 @@
 #include "controller.h"
 #include "debug_file_logger.h"
+#include "xbee_link_key.h"
 
 void AmidalaConfig::init(AmidalaController *controller) {
   fController = controller;
@@ -1071,6 +1072,23 @@ bool AmidalaConfig::cfg_xbl(const char *cmd) {
   return true;
 }
 
+// xbeekey: the droid's copy of the XBee link key (hex), recorded by the web
+// UI when it sets KY. Only used for display -- the radio keeps the real key.
+// A value that isn't a valid key (non-hex, too long, all zero) is ignored
+// rather than shown as if the radio held it.
+bool AmidalaConfig::cfg_xbeekey(const char *cmd) {
+  if (!startswith(cmd, "xbeekey="))
+    return false;
+  char hex[XBeeLinkKey::kHexLength + 1];
+  if (XBeeLinkKey::storedHex(cmd, hex)) {
+    strncpy(fController->params.xbeekey, hex, sizeof(fController->params.xbeekey) - 1);
+    fController->params.xbeekey[sizeof(fController->params.xbeekey) - 1] = '\0';
+  } else {
+    fController->params.xbeekey[0] = '\0';
+  }
+  return true;
+}
+
 // controllertype: CONTROLLER_TYPE_XBEE (default), _SNIPS, _BLUETOOTH, or _RC.
 // A UI-facing declaration of what hardware is in use -- does not gate
 // dispatch, which stays capability-driven (see params.h).
@@ -1530,6 +1548,7 @@ const AmidalaConfig::ConfigHandler AmidalaConfig::kConfigHandlers[] = {
     &AmidalaConfig::cfg_domech6,
     &AmidalaConfig::cfg_xbr,
     &AmidalaConfig::cfg_xbl,
+    &AmidalaConfig::cfg_xbeekey,
     &AmidalaConfig::cfg_controllertype,
     &AmidalaConfig::cfg_domeimu,
     &AmidalaConfig::cfg_domeflip,

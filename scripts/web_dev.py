@@ -436,8 +436,29 @@ _xbee_at_state = {
     "cmd":         "",
     "panid":       "4133",   # mock current PAN ID, hex, unpadded like real hardware
     "coordinator": True,     # mock current CE state
-    "encrypted":   False,    # mock current EE state (KY is write-only, not tracked)
+    "encrypted":   False,    # mock current EE state
+    "keyhex":      "",       # mock droid copy of KY (params.xbeekey), hex
 }
+
+
+# Mirrors of include/xbee_link_key.h (the Snips controller's text link key).
+def _link_key_hex_from_text(text):
+    text = text.rstrip(" ").upper()
+    if not 1 <= len(text) <= 16 or not re.fullmatch(r"[A-Z0-9 ]+", text):
+        return None
+    return "".join(f"{ord(c):02X}" for c in text)
+
+
+def _link_key_text_from_hex(hex_key):
+    if not hex_key or len(hex_key) % 2 or len(hex_key) > 32:
+        return ""
+    try:
+        text = bytes.fromhex(hex_key).decode("ascii")
+    except ValueError:
+        return ""
+    if not re.fullmatch(r"[A-Z0-9 ]+", text) or text.endswith(" "):
+        return ""
+    return text
 
 _CSP = ("default-src 'self'; "
         "script-src 'self' 'unsafe-inline'; "
@@ -509,6 +530,10 @@ class _Handler(SimpleHTTPRequestHandler):
                 "done":   _capture_state["done"],
                 "seq":    _capture_state["seq"],
             })
+            return
+        if path == "/api/xbee/linkkey":
+            self._json({"hex": _xbee_at_state["keyhex"],
+                        "text": _link_key_text_from_hex(_xbee_at_state["keyhex"])})
             return
         if path == "/api/xbee/status":
             if _xbee_at_state["state"] == "busy":
@@ -673,10 +698,17 @@ class _Handler(SimpleHTTPRequestHandler):
             cmd = params.get("cmd", "")
             value = params.get("value", "")
             if cmd == "KY":
-                # Same rules as XBeeATCommand::parseLinkKey(); never echo the key.
-                if not re.fullmatch(r"[0-9A-Fa-f]{1,32}", value) or not value.strip("0"):
+                # Same rules as the firmware's handleApiXbeeSet(): typed text
+                # (text=) or raw hex (value=). Never echo the key.
+                if "value" not in params:
+                    value = _link_key_hex_from_text(params.get("text", ""))
+                    if value is None:
+                        self._text("link key must be 1-16 characters: A-Z, 0-9 or space", status=400)
+                        return
+                elif not re.fullmatch(r"[0-9A-Fa-f]{1,32}", value) or not value.strip("0"):
                     self._text("link key must be 1-32 hex digits, not all zeros", status=400)
                     return
+                _xbee_at_state["keyhex"] = value.upper()
                 print("  XBEE    set 'KY'=<link key>")
             else:
                 print(f"  XBEE    set {cmd!r}={value!r}")
