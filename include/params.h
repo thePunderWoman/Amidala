@@ -229,6 +229,12 @@ struct AmidalaParameters {
                               or _RC -- see the constants above */
   uint32_t xbr;      /* Right XBEE's unique serial number (lower address) */
   uint32_t xbl;      /* Left XBEE's unique serial number (lower address) */
+  /* xbeekey: the droid's copy of its XBee's encryption link key (KY), as
+     uppercase unpadded hex (e.g. "52324432" for a key typed as R2D2), or
+     empty if unknown. KY is write-only on the module, so this is the only way
+     to show it on the web UI. Set when /api/xbee/set's KY write succeeds, and
+     loaded from xbeekey= in config.txt -- see xbee_link_key.h. */
+  char xbeekey[33];
   uint8_t rcchn;     /* How many channels does the RC radio have */
   uint16_t minpulse; /* Minimum pulse width for all servo outs (internal
                         default 1000) */

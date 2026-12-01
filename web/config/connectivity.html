@@ -98,7 +98,23 @@ var _xbeeAT = {
   panid: null,          // last known value (hex string), or null if unavailable
   isCoordinator: null,  // true/false, or null if unavailable
   encrypted: null,      // EE: true/false, or null if unavailable
+  keyHex: '',           // the droid's copy of KY (hex), '' if none recorded
+  keyText: '',          // keyHex as typed text, '' if it isn't typeable text
 };
+
+// KY is write-only on the module, so the droid keeps its own copy of the
+// key (see include/xbee_link_key.h). `onDone` runs either way.
+function loadXbeeLinkKey(onDone) {
+  fetch('/api/xbee/linkkey').then(function(r) { return r.json(); }).then(function(d) {
+    _xbeeAT.keyHex = d.hex || '';
+    _xbeeAT.keyText = d.text || '';
+    onDone();
+  }).catch(function() {
+    _xbeeAT.keyHex = '';
+    _xbeeAT.keyText = '';
+    onDone();
+  });
+}
 
 // Polls /api/xbee/status until the in-flight action settles (done/failed/
 // timeout), then hands the final result to `onDone`. `onDone(null)` means
@@ -138,7 +154,7 @@ function loadXbeeATPanel() {
       _xbeeAT.isCoordinator = (ceResult && ceResult.state === 'done') ? (ceResult.value === '1') : null;
       xbeeATStart('/api/xbee/query', 'cmd=EE', function(eeResult) {
         _xbeeAT.encrypted = (eeResult && eeResult.state === 'done') ? (eeResult.value === '1') : null;
-        renderXbeeATPanel();
+        loadXbeeLinkKey(renderXbeeATPanel);
       });
     });
   });
@@ -186,10 +202,10 @@ function renderXbeeATPanel() {
   html += '</div>';
   html += '<div id="xbee-coordinator-status" style="font-size:.72rem;color:var(--muted);padding:0 0 .5rem"></div>';
 
-  // Encryption (EE) and its link key (KY). KY is write-only on the module,
-  // so there's no current value to show or prefill -- the only way to turn
-  // encryption on is to type a key, which is sent before EE=1 so the
-  // network never comes up encrypted with the public all-zero key.
+  // Encryption (EE) and its link key (KY). The key is typed as text, the
+  // same way as on a Snips controller, and sent before EE=1 so the network
+  // never comes up encrypted with the public all-zero key. KY is write-only
+  // on the module, so what's shown is the droid's own copy of it.
   html += '<div class="row"><div class="row-label">Encryption</div>';
   if (_xbeeAT.encrypted === true) {
     html += '<div class="rv">On</div>'
@@ -201,17 +217,55 @@ function renderXbeeATPanel() {
   }
   html += '</div>';
   if (_xbeeAT.encrypted !== null) {
-    html += buildRow({key: 'xbee-linkkey', label: 'Link Key', type: 'hex', maxlength: 32,
-                      note: 'hex, up to 32 digits. Saving turns encryption on. Every controller '
-                          + 'that joins this droid needs encryption on with the same key.'}, '')
+    // keyText is only ever A-Z, 0-9 and space (checked by the firmware),
+    // so it's safe as the input's prefilled value.
+    html += buildRow({key: 'xbee-linkkey', label: 'Link Key', type: 'text', maxlength: 16,
+                      note: 'Up to 16 characters: A-Z, 0-9 and space. Saving turns encryption on. '
+                          + 'Every Snips controller that joins this droid needs encryption on with '
+                          + 'the same key. For a radio set up in XCTU, use the hex shown here as KY.'},
+                     _xbeeAT.keyText)
       .replace('onclick="doSave(this)"', 'onclick="saveXbeeLinkKey(this)"');
   }
   html += '<div id="xbee-encryption-status" style="font-size:.72rem;color:var(--muted);padding:0 0 .5rem"></div>';
 
   panel.innerHTML = html;
-  var keyRv = panel.querySelector('[data-key="xbee-linkkey"] .rv');
-  if (keyRv) {
-    keyRv.textContent = _xbeeAT.encrypted ? 'Set (can\'t be read back from the module)' : 'Not set';
+  var keyRow = panel.querySelector('[data-key="xbee-linkkey"]');
+  if (keyRow) {
+    renderXbeeLinkKeyValue(keyRow.querySelector('.rv'));
+    var keyInp = keyRow.querySelector('input');
+    keyInp.setAttribute('autocapitalize', 'characters');
+    keyInp.setAttribute('spellcheck', 'false');
+    // A Snips controller can only type capitals, so lowercase is uppercased
+    // as it's typed. Anything else outside A-Z, 0-9 and space is refused on
+    // save rather than quietly changed.
+    keyInp.addEventListener('input', function() {
+      var pos = keyInp.selectionStart;
+      keyInp.value = keyInp.value.toUpperCase();
+      keyInp.setSelectionRange(pos, pos);
+    });
+  }
+}
+
+// Shows the key as the text it was typed as, plus its hex (what a radio
+// configured by hand in XCTU needs as KY). A key that isn't typeable text
+// (set as raw hex) is shown as hex only, like the Snips controller does.
+function renderXbeeLinkKeyValue(rv) {
+  rv.textContent = '';
+  if (_xbeeAT.keyText) {
+    var text = document.createElement('span');
+    text.style.whiteSpace = 'pre';  // leading/inner spaces are part of the key
+    text.textContent = _xbeeAT.keyText;
+    var hex = document.createElement('span');
+    hex.style.color = 'var(--muted)';
+    hex.textContent = '  hex ' + _xbeeAT.keyHex;
+    rv.appendChild(text);
+    rv.appendChild(hex);
+  } else if (_xbeeAT.keyHex) {
+    rv.textContent = '(hex only) ' + _xbeeAT.keyHex;
+  } else if (_xbeeAT.encrypted) {
+    rv.textContent = 'Set, but not recorded on this droid \u2014 save it here again to show it';
+  } else {
+    rv.textContent = 'Not set';
   }
 }
 
@@ -255,16 +309,20 @@ function saveXbeePanId(btn) {
 function saveXbeeLinkKey(btn) {
   var row = btn.closest('.row');
   var inp = row.querySelector('input');
-  var value = inp.value.trim().toUpperCase();
-  // Same rules as the firmware (XBeeATCommand::parseLinkKey) and the Snips
-  // controller: short keys are left-padded with zeros, all zeros is the
-  // public well-known key and gives no protection.
-  if (!/^[0-9A-F]{1,32}$/.test(value)) {
-    showToast('Link key must be 1-32 hex digits', true);
+  // Same rules as the firmware (XBeeLinkKey::hexFromText) and the Snips
+  // controller: trailing spaces are dropped (leading and inner ones are
+  // part of the key), then 1-16 characters from A-Z, 0-9 and space.
+  var text = inp.value.toUpperCase().replace(/ +$/, '');
+  if (text.length === 0) {
+    showToast('Link key can\'t be empty', true);
     return;
   }
-  if (/^0+$/.test(value)) {
-    showToast('Link key can\'t be all zeros', true);
+  if (text.length > 16) {
+    showToast('Link key can be at most 16 characters', true);
+    return;
+  }
+  if (!/^[A-Z0-9 ]+$/.test(text)) {
+    showToast('Link key can only use A-Z, 0-9 and space', true);
     return;
   }
   var prev = btn.textContent;
@@ -275,7 +333,7 @@ function saveXbeeLinkKey(btn) {
     btn.disabled = false;
     showToast(msg, true);
   };
-  xbeeATStart('/api/xbee/set', 'cmd=KY&value=' + encodeURIComponent(value), function(kyResult) {
+  xbeeATStart('/api/xbee/set', 'cmd=KY&text=' + encodeURIComponent(text), function(kyResult) {
     if (!kyResult || kyResult.state !== 'done') { done(xbeeATResultMessage(kyResult)); return; }
     xbeeATStart('/api/xbee/set', 'cmd=EE&value=1', function(eeResult) {
       if (!eeResult || eeResult.state !== 'done') {
@@ -283,14 +341,17 @@ function saveXbeeLinkKey(btn) {
         return;
       }
       _xbeeAT.encrypted = true;
-      renderXbeeATPanel();  // rebuilds the row, so the typed key doesn't linger in the page
-      showToast('Link key saved, encryption on');
+      loadXbeeLinkKey(function() {  // the firmware recorded the key once KY was saved
+        renderXbeeATPanel();
+        showToast('Link key saved, encryption on');
+      });
     });
   });
 }
 
-// EE=0 only -- the key stays on the module, but there's no way to read it
-// back, so turning encryption on again means typing the key again.
+// EE=0 only -- the key stays on the module (and the droid's copy of it
+// stays prefilled in the Link Key row), so turning encryption back on is
+// just saving that row again.
 function disableXbeeEncryption() {
   var statusEl = document.getElementById('xbee-encryption-status');
   statusEl.textContent = 'Turning off…';

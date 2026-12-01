@@ -12,6 +12,7 @@
 #include "monitor_buf.h"
 #include "monitor_drain.h"
 #include "xbee_at_command.h"
+#include "xbee_link_key.h"
 
 #ifndef UNIT_TEST
 #include <EEPROM.h>     // must precede params.h (via web_api.h)
@@ -1875,8 +1876,23 @@ static String xbeeATValueToHex(const uint8_t* bytes, uint8_t len) {
     return n > 0 ? String(buf) : String("0");
 }
 
+// The KY set in flight, recorded into params.xbeekey / config.txt only once
+// the radio has accepted and saved it. Settled on every status poll and
+// before any new action starts (so a finished KY is never missed if the
+// browser stopped polling), see XBeeLinkKey::PendingLinkKey.
+static XBeeLinkKey::PendingLinkKey sPendingLinkKey;
+
+static void settlePendingLinkKey() {
+    char hex[XBeeLinkKey::kHexLength + 1];
+    if (!sPendingLinkKey.settle(sCtrl->fXBeeAT.state(), hex)) return;
+    strncpy(sCtrl->params.xbeekey, hex, sizeof(sCtrl->params.xbeekey) - 1);
+    sCtrl->params.xbeekey[sizeof(sCtrl->params.xbeekey) - 1] = '\0';
+    updateConfigKey("xbeekey=", hex);
+}
+
 static void handleApiXbeeQuery() {
     if (!sCtrl) { sServer.send(500, "text/plain", "no controller"); return; }
+    settlePendingLinkKey();
     String cmd = sServer.arg("cmd");
     if (cmd.length() != 2) { sServer.send(400, "text/plain", "cmd must be 2 characters"); return; }
     if (!sCtrl->fXBeeAT.startQuery(cmd.c_str())) {
@@ -1890,13 +1906,29 @@ static void handleApiXbeeSet() {
     if (!sCtrl) { sServer.send(500, "text/plain", "no controller"); return; }
     String cmd = sServer.arg("cmd");
     if (cmd.length() != 2) { sServer.send(400, "text/plain", "cmd must be 2 characters"); return; }
+    settlePendingLinkKey();
     // KY (the encryption link key) is parsed strictly -- see
-    // XBeeATCommand::encodeSetValue(). Never echo or log the value itself.
-    uint8_t bytes[XBeeATSession::kMaxValueLength];
+    // XBeeATCommand::encodeSetValue(). It comes either as typed text
+    // (text=, the web UI's form, converted the same way as the Snips
+    // controller -- see xbee_link_key.h) or as raw hex (value=). Never echo
+    // or log the key itself.
+    const bool isKey = cmd == "KY";
+    char keyHex[XBeeLinkKey::kHexLength + 1] = {0};
     String value = sServer.arg("value");
+    if (isKey && sServer.hasArg("text")) {
+        if (!XBeeLinkKey::hexFromText(sServer.arg("text").c_str(), keyHex)) {
+            sServer.send(400, "text/plain", "link key must be 1-16 characters: A-Z, 0-9 or space");
+            return;
+        }
+        value = keyHex;
+    } else if (isKey && !XBeeLinkKey::storedHex(value.c_str(), keyHex)) {
+        sServer.send(400, "text/plain", "link key must be 1-32 hex digits, not all zeros");
+        return;
+    }
+    uint8_t bytes[XBeeATSession::kMaxValueLength];
     int len = XBeeATCommand::encodeSetValue(cmd.c_str(), value.c_str(), bytes, sizeof(bytes));
     if (len < 0) {
-        sServer.send(400, "text/plain", cmd == "KY"
+        sServer.send(400, "text/plain", isKey
             ? "link key must be 1-32 hex digits, not all zeros"
             : "invalid value");
         return;
@@ -1905,11 +1937,13 @@ static void handleApiXbeeSet() {
         sServer.send(409, "text/plain", "an XBee AT command is already in progress");
         return;
     }
+    if (isKey) sPendingLinkKey.start(keyHex);
     sServer.send(200, "application/json", "{\"ok\":true}");
 }
 
 static void handleApiXbeeStatus() {
     if (!sCtrl) { sServer.send(500, "text/plain", "no controller"); return; }
+    settlePendingLinkKey();
     auto& session = sCtrl->fXBeeAT;
     const char* state = "idle";
     switch (session.state()) {
@@ -1922,6 +1956,20 @@ static void handleApiXbeeStatus() {
     }
     String json = "{\"state\":\"" + String(state) + "\",\"status\":" + String(session.status()) +
                   ",\"value\":\"" + xbeeATValueToHex(session.value(), session.valueLength()) + "\"}";
+    sServer.send(200, "application/json", json);
+}
+
+// The droid's copy of the link key (KY is write-only on the module): the
+// stored hex, and the text it was typed as when it decodes to text a Snips
+// controller could type (otherwise "" -- a key entered as raw hex). Both
+// empty when no key has been recorded.
+static void handleApiXbeeLinkKey() {
+    if (!sCtrl) { sServer.send(500, "text/plain", "no controller"); return; }
+    settlePendingLinkKey();
+    char text[XBeeLinkKey::kMaxTextLength + 1] = {0};
+    if (!XBeeLinkKey::textFromHex(sCtrl->params.xbeekey, text)) text[0] = '\0';
+    // Both are A-Z/0-9/space or hex only, so no JSON escaping is needed.
+    String json = "{\"hex\":\"" + String(sCtrl->params.xbeekey) + "\",\"text\":\"" + String(text) + "\"}";
     sServer.send(200, "application/json", json);
 }
 
@@ -2100,6 +2148,7 @@ void AmidalaWiFiAP::begin(const char* ssid, const char* password, AmidalaControl
     sServer.on("/api/xbee/query",             HTTP_POST, handleApiXbeeQuery);
     sServer.on("/api/xbee/set",               HTTP_POST, handleApiXbeeSet);
     sServer.on("/api/xbee/status",            HTTP_GET,  handleApiXbeeStatus);
+    sServer.on("/api/xbee/linkkey",           HTTP_GET,  handleApiXbeeLinkKey);
     sServer.on("/api/wcb/status",        HTTP_GET,  handleApiWcbStatus);
     sServer.on("/debugging",             HTTP_GET,  handleDebugging);
     sServer.on("/api/logs",              HTTP_GET,  handleApiLogsGet);

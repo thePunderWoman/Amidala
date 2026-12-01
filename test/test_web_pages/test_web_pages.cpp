@@ -145,14 +145,28 @@ void test_connectivity_page_has_xbee_encryption_controls() {
     TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "saveXbeeLinkKey(this)"));
     TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "disableXbeeEncryption()"));
     // Never query KY: the module won't return the key, and showing a
-    // bogus "0" would look like a real value.
+    // bogus "0" would look like a real value. The droid's own copy is shown
+    // instead.
     TEST_ASSERT_FALSE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "query', 'cmd=KY"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "/api/xbee/linkkey"));
+}
+
+void test_connectivity_page_link_key_is_typed_as_text() {
+    // Same rules as a Snips controller (xbee_link_key.h): up to 16
+    // characters from A-Z, 0-9 and space, lowercase uppercased as typed,
+    // sent as text for the firmware to convert -- not as hex.
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY,
+                              "key: 'xbee-linkkey', label: 'Link Key', type: 'text', maxlength: 16"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "/^[A-Z0-9 ]+$/"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "keyInp.value.toUpperCase()"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "replace(/ +$/, '')"));
+    TEST_ASSERT_FALSE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "'cmd=KY&value='"));
 }
 
 void test_connectivity_page_sets_link_key_before_enabling_encryption() {
     // KY must land before EE=1, or the network re-forms encrypted with the
     // module's previous (on a fresh module, the public all-zero) key.
-    const char* ky = strstr(WEB_PAGE_CONFIG_CONNECTIVITY, "'cmd=KY&value='");
+    const char* ky = strstr(WEB_PAGE_CONFIG_CONNECTIVITY, "'cmd=KY&text='");
     const char* ee = strstr(WEB_PAGE_CONFIG_CONNECTIVITY, "'cmd=EE&value=1'");
     TEST_ASSERT_NOT_NULL(ky);
     TEST_ASSERT_NOT_NULL(ee);
@@ -1207,6 +1221,7 @@ int main(int /*argc*/, char** /*argv*/) {
     RUN_TEST(test_connectivity_page_has_xbee_at_command_panel);
     RUN_TEST(test_connectivity_page_has_xbee_encryption_controls);
     RUN_TEST(test_connectivity_page_sets_link_key_before_enabling_encryption);
+    RUN_TEST(test_connectivity_page_link_key_is_typed_as_text);
     RUN_TEST(test_connectivity_page_panid_uses_shared_edit_in_place_row);
     RUN_TEST(test_connectivity_page_disables_sleep_before_setting_coordinator);
     RUN_TEST(test_audio_page_uses_config_endpoint);
