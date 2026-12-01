@@ -59,7 +59,9 @@ jobs:
     name: Native Unit Tests + Coverage
     needs: changes
     if: needs.changes.outputs.firmware == 'true'
-    runs-on: macos-latest
+    # Linux, like every other job: hosted macOS runners are scarce, and a
+    # job left waiting for one gets abandoned after 15 minutes.
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
@@ -253,7 +255,10 @@ jobs:
           RESULTS: ${{ toJSON(needs) }}
         run: |
           echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
-          if echo "$RESULTS" | jq -e 'any(.[]; .result == "failure" or .result == "cancelled")' > /dev/null; then
-            echo "::error::One or more CI jobs failed or were cancelled."
+          # Pass only on success or skipped. Anything else fails, including
+          # "abandoned" (a job no runner ever picked up), which a check for
+          # just failure/cancelled let through as a pass.
+          if echo "$RESULTS" | jq -e 'any(.[]; .result != "success" and .result != "skipped")' > /dev/null; then
+            echo "::error::One or more CI jobs didn't succeed (failed, cancelled or never ran)."
             exit 1
           fi
