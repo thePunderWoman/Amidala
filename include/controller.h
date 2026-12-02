@@ -11,6 +11,7 @@
 
 #include "drive_config.h"
 #include "step_value.h"
+#include "loop_stats.h"
 #include "ReelTwo.h"
 #include "debug_monitor_tee.h"  // must follow ReelTwo.h -- see its own header comment
 // Needed unconditionally: globals.cpp/controller.cpp/servo.cpp reference the
@@ -362,6 +363,8 @@ public:
   // setup() so the 0x88 response frame pump can reach it; ticked once per
   // animate() cycle for its own timeout check.
   XBeeATSession fXBeeAT;
+  // Main-loop and Snips link timing for GET /api/perf (loop_stats.h).
+  LoopStats fLoopStats;
   // Heap-allocated from PSRAM, not a plain member -- Str[MAX_SERIAL_STRINGS]
   // alone is ~67KB, and as static internal-SRAM storage that was ~35% of
   // this firmware's total RAM budget (issue #172). See allocParamsInPSRAM()

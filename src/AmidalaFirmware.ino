@@ -112,4 +112,10 @@ void setup() {
   SetupEvent::ready();
 }
 
-void loop() { AnimatedEvent::process(); }
+// Each pass is timed for GET /api/perf: a pass's length is how long a
+// received Snips uplink can wait before it acts.
+void loop() {
+  const uint32_t startUs = micros();
+  AnimatedEvent::process();
+  amidala.fLoopStats.endPass(startUs, micros(), millis());
+}

@@ -12,6 +12,7 @@ void SnipsRemote::onUplinkReceived(const Snips::UplinkPacket &pkt, uint16_t send
   addr16 = senderAddr16;
 
   if (fDriver) {
+    fDriver->fLoopStats.uplink(fSide == kRight ? 0 : 1);
     int altbtn = fDriver->params.altbtn;
     bool altbtnInRange = altbtn > 0 && ownsButtonNumber((unsigned)altbtn) &&
                          !isGestureButton(fSide, bitIndexForButtonNumber((unsigned)altbtn));
@@ -77,6 +78,8 @@ void SnipsRemote::checkFailsafe(uint32_t fst) {
 
 void SnipsRemote::disconnect() {
   fConnected = false;
+  // The next connection gets a downlink right away.
+  fDownlinkPacer.reset();
   // Forget held buttons, so a button still down when the link dropped
   // doesn't fire on the first uplink after reconnecting.
   fPrevButtonMask = 0;

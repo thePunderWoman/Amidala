@@ -82,6 +82,35 @@ struct DroidStatus {
 };
 
 // Percentages outside 0-100 are clamped; negative means unknown.
+// When to send a controller its next downlink. Downlinks only feed the
+// controller's status screen, so a few a second is plenty. Sending one per
+// uplink (up to ~40/s per controller with SnipsControllers#156) floods the
+// coordinator radio: each controller is a sleepy end device, so its
+// downlinks wait in the coordinator's small indirect-message buffer until
+// the controller next polls. The controller only drops the connection
+// after 5 s without one, so kIntervalMs is far inside that.
+class DownlinkPacer {
+public:
+  static constexpr uint32_t kIntervalMs = 150;  // ~6-7 a second
+
+  // True when a downlink should go out now: right away the first time (or
+  // after reset()), so a newly connected controller sees the droid at
+  // once, then every kIntervalMs. Wraparound-safe.
+  bool due(uint32_t nowMs) const { return !fSent || nowMs - fLastMs >= kIntervalMs; }
+
+  void markSent(uint32_t nowMs) {
+    fSent = true;
+    fLastMs = nowMs;
+  }
+
+  // On disconnect, so the next connection gets a downlink immediately.
+  void reset() { fSent = false; }
+
+private:
+  bool fSent = false;
+  uint32_t fLastMs = 0;
+};
+
 inline uint8_t wirePercent(int percent) {
   if (percent < 0) return Snips::DownlinkPacket::kUnknown;
   return percent > 100 ? 100 : (uint8_t)percent;

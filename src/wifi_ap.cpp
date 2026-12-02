@@ -1973,6 +1973,15 @@ static void handleApiXbeeLinkKey() {
     sServer.send(200, "application/json", json);
 }
 
+// Main-loop and Snips link timing over the last full second (loop_stats.h),
+// for measuring controller latency on the droid.
+static void handleApiPerf() {
+    if (!sCtrl) { sServer.send(500, "text/plain", "no controller"); return; }
+    char json[256];
+    sCtrl->fLoopStats.last().formatJson(json, sizeof(json));
+    sServer.send(200, "application/json", json);
+}
+
 // ---------------------------------------------------------------------------
 // AmidalaWiFiAP
 // ---------------------------------------------------------------------------
@@ -2124,6 +2133,7 @@ void AmidalaWiFiAP::begin(const char* ssid, const char* password, AmidalaControl
 
     // REST API
     sServer.on("/api/info",   HTTP_GET,  handleApiInfo);
+    sServer.on("/api/perf",   HTTP_GET,  handleApiPerf);
     sServer.on("/api/estop",  HTTP_POST, handleApiEstop);
     sServer.on("/api/resume", HTTP_POST, handleApiResume);
     sServer.on("/api/reboot", HTTP_POST, handleApiReboot);

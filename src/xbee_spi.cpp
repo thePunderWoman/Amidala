@@ -91,12 +91,18 @@ static int32_t xbeeReadFrame(uint8_t* buf, uint16_t maxLen) {
     return length;
 }
 
-// Drains all queued frames (cap 8 per call) into `handler(buf, length)`,
-// shared by xbeeSPIReceiveAll()/xbeeSPIReceiveAllSnips() below -- the two
-// differ only in how they parse/dispatch a frame's body, not in how frames
-// are pumped off the SPI link.
+// Drains all queued frames (cap kMaxFramesPerPump per call) into
+// `handler(buf, length)`, returning how many frames it read. Shared by
+// xbeeSPIReceiveAll()/xbeeSPIReceiveAllSnips() below -- the two differ only
+// in how they parse/dispatch a frame's body, not in how frames are pumped
+// off the SPI link.
 //
-// Cap at 8 frames per animate() cycle. If xbeeReadFrame() returns -1 (no
+// The cap has to stay well above what can arrive during one main-loop pass:
+// a Snips controller sends up to ~40 uplinks a second (SnipsControllers
+// #156), two controllers ~80, and frames left behind pile up in the
+// module, so every later command acts that much later. A frame is ~0.2 ms
+// of SPI at 3 MHz, so 32 bounds a pass's reading to a few ms. If
+// xbeeReadFrame() returns -1 (no
 // start delimiter found at all — ATTN may be stuck low with nothing
 // actually queued), break immediately — looping forever would block
 // fDomeDrive->animate() and prevent the RoboClaw homing timeout from
@@ -104,10 +110,13 @@ static int32_t xbeeReadFrame(uint8_t* buf, uint16_t maxLen) {
 // xbeeReadFrame()'s comment) is different: the SPI stream is still in
 // sync, so keep draining — more valid frames may be queued right behind a
 // single corrupt one (issue #185).
+static constexpr int kMaxFramesPerPump = 32;
+
 template <typename FrameHandler>
-static void xbeeSPIPumpFrames(FrameHandler handler) {
+static unsigned xbeeSPIPumpFrames(FrameHandler handler) {
     uint8_t buf[64];
-    for (int limit = 8; limit > 0 && digitalRead(XBEE_ATTN_PIN) == LOW; limit--) {
+    unsigned frames = 0;
+    for (int limit = kMaxFramesPerPump; limit > 0 && digitalRead(XBEE_ATTN_PIN) == LOW; limit--) {
         SPI.beginTransaction(kXBeeSettings);
         digitalWrite(XBEE_CS_PIN, LOW);
         int32_t length = xbeeReadFrame(buf, sizeof(buf));
@@ -115,6 +124,7 @@ static void xbeeSPIPumpFrames(FrameHandler handler) {
         SPI.endTransaction();
 
         if (length < 0) break;
+        frames++;
         if (length == 0) continue;
 
         // Local AT Command Responses (0x88, issue #213) can arrive
@@ -128,6 +138,7 @@ static void xbeeSPIPumpFrames(FrameHandler handler) {
 
         handler(buf, (uint16_t)length);
     }
+    return frames;
 }
 
 void xbeeSPIPumpATResponsesOnly() {
@@ -236,8 +247,8 @@ void xbeeSPIReceiveAll(XBeePocketRemote** remotes, unsigned count) {
     });
 }
 
-void xbeeSPIReceiveAllSnips(SnipsRemote** remotes, unsigned count) {
-    xbeeSPIPumpFrames([remotes, count](const uint8_t *buf, uint16_t length) {
+unsigned xbeeSPIReceiveAllSnips(SnipsRemote** remotes, unsigned count) {
+    return xbeeSPIPumpFrames([remotes, count](const uint8_t *buf, uint16_t length) {
         XBeeReceivePacket rx;
         if (!xbeeParseReceivePacket(buf, length, &rx)) {
             DEBUG_PRINT("XBee: unrecognized/short frame type=0x");
@@ -262,18 +273,12 @@ void xbeeSPIReceiveAllSnips(SnipsRemote** remotes, unsigned count) {
             auto r = remotes[i];
             if (rx.addrLsb != r->addr) continue;
             matched = true;
+            // Every uplink is the controller's complete state, processed in
+            // arrival order: the stick and trigger end up at the newest
+            // value, and a quick button tap (press and release in two
+            // uplinks read in the same pass) still registers. Downlinks go
+            // out on their own timer -- see xbeeSPISendSnipsDownlink().
             r->onUplinkReceived(pkt, rx.addr16);
-            // Reply after every processed uplink, not just when a value
-            // changes -- the controller treats 5s without a downlink as
-            // "disconnected" regardless of uplink flow (see
-            // SnipsController.ino's kConnectionTimeoutMs), so this also
-            // serves as the connection-alive heartbeat it depends on.
-            Snips::DownlinkPacket downlink = r->buildDownlinkPacket();
-            uint8_t downlinkBuf[Snips::kDownlinkEncodedSize];
-            size_t downlinkLength = Snips::encodeDownlink(downlink, downlinkBuf, sizeof(downlinkBuf));
-            if (downlinkLength > 0) {
-                xbeeSPISendPacket(r->addr16, downlinkBuf, (uint16_t)downlinkLength);
-            }
             break;
         }
         if (!matched) {
@@ -282,4 +287,17 @@ void xbeeSPIReceiveAllSnips(SnipsRemote** remotes, unsigned count) {
             DEBUG_PRINTLN("");
         }
     });
+}
+
+void xbeeSPISendSnipsDownlink(const SnipsRemote& remote) {
+    // The controller treats 5 s without a downlink as "disconnected"
+    // regardless of uplink flow (SnipsController.ino's
+    // kConnectionTimeoutMs), so this is also its connection heartbeat;
+    // AmidalaController::animate() paces it with SnipsDownlink::DownlinkPacer.
+    Snips::DownlinkPacket downlink = remote.buildDownlinkPacket();
+    uint8_t downlinkBuf[Snips::kDownlinkEncodedSize];
+    size_t downlinkLength = Snips::encodeDownlink(downlink, downlinkBuf, sizeof(downlinkBuf));
+    if (downlinkLength > 0) {
+        xbeeSPISendPacket(remote.addr16, downlinkBuf, (uint16_t)downlinkLength);
+    }
 }

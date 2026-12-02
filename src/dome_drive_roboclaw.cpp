@@ -503,6 +503,13 @@ int32_t DomeDriveRoboClaw::readEncoderSpeed(bool& valid) {
 }
 
 void DomeDriveRoboClaw::checkObstruction() {
+    // Not commanded: nothing to watch, so skip the ReadSpeed round trip
+    // (same result dome_obstruction_check() gives for this case).
+    if (!dome_obstruction_needs_speed(fLastCommandedSpeed)) {
+        fStallTimerActive = false;
+        fStallStartMs     = 0;
+        return;
+    }
     bool    valid = false;
     int32_t actualSpeed = readEncoderSpeed(valid);
     if (!valid) return;
