@@ -2170,10 +2170,10 @@ function renderXbeeATPanel() {
   }
   html += '</div>';
   if (_xbeeAT.encrypted !== null) {
-    // keyText is only ever A-Z, 0-9 and space (checked by the firmware),
+    // keyText is only ever A-Z, 0-9, space and dash (checked by the firmware),
     // so it's safe as the input's prefilled value.
     html += buildRow({key: 'xbee-linkkey', label: 'Link Key', type: 'text', maxlength: 16,
-                      note: 'Up to 16 characters: A-Z, 0-9 and space. Saving turns encryption on. '
+                      note: 'Up to 16 characters: A-Z, 0-9, space and dash. Saving turns encryption on. '
                           + 'Every Snips controller that joins this droid needs encryption on with '
                           + 'the same key. For a radio set up in XCTU, use the hex shown here as KY.'},
                      _xbeeAT.keyText)
@@ -2189,7 +2189,7 @@ function renderXbeeATPanel() {
     keyInp.setAttribute('autocapitalize', 'characters');
     keyInp.setAttribute('spellcheck', 'false');
     // A Snips controller can only type capitals, so lowercase is uppercased
-    // as it's typed. Anything else outside A-Z, 0-9 and space is refused on
+    // as it's typed. Anything else outside A-Z, 0-9, space and dash is refused on
     // save rather than quietly changed.
     keyInp.addEventListener('input', function() {
       var pos = keyInp.selectionStart;
@@ -2286,7 +2286,7 @@ function saveXbeeLinkKey(btn) {
   var inp = row.querySelector('input');
   // Same rules as the firmware (XBeeLinkKey::hexFromText) and the Snips
   // controller: trailing spaces are dropped (leading and inner ones are
-  // part of the key), then 1-16 characters from A-Z, 0-9 and space.
+  // part of the key), then 1-16 characters from A-Z, 0-9, space and dash.
   var text = inp.value.toUpperCase().replace(/ +$/, '');
   if (text.length === 0) {
     showToast('Link key can\'t be empty', true);
@@ -2296,8 +2296,8 @@ function saveXbeeLinkKey(btn) {
     showToast('Link key can be at most 16 characters', true);
     return;
   }
-  if (!/^[A-Z0-9 ]+$/.test(text)) {
-    showToast('Link key can only use A-Z, 0-9 and space', true);
+  if (!/^[A-Z0-9 -]+$/.test(text)) {
+    showToast('Link key can only use A-Z, 0-9, space and dash', true);
     return;
   }
   var prev = btn.textContent;

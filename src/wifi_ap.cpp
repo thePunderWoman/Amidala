@@ -1917,7 +1917,7 @@ static void handleApiXbeeSet() {
     String value = sServer.arg("value");
     if (isKey && sServer.hasArg("text")) {
         if (!XBeeLinkKey::hexFromText(sServer.arg("text").c_str(), keyHex)) {
-            sServer.send(400, "text/plain", "link key must be 1-16 characters: A-Z, 0-9 or space");
+            sServer.send(400, "text/plain", "link key must be 1-16 characters: A-Z, 0-9, space or dash");
             return;
         }
         value = keyHex;

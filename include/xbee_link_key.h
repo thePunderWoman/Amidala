@@ -9,7 +9,8 @@
 // the same (LinkKey::hexFromText()/textFromHex() in the SnipsControllers
 // repo), and the two radios only form an encrypted network if they hold the
 // same key byte for byte -- so these rules must match it exactly:
-//   - Characters: A-Z, 0-9 and space (all the controller can type).
+//   - Characters: A-Z, 0-9, space and dash (all the controller can type;
+//     the dash since SnipsControllers#159, for keys like R2-D2).
 //     Lowercase a-z is uppercased; anything else is refused, never changed.
 //   - Trailing spaces are dropped; leading and inner spaces are kept.
 //   - 1-16 characters once trimmed.
@@ -34,7 +35,7 @@ constexpr size_t kMaxTextLength = XBeeATCommand::kLinkKeyLength;  // one byte pe
 
 // The characters a Snips controller's text entry can type.
 static inline bool isKeyChar(char c) {
-  return c == ' ' || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
+  return c == ' ' || c == '-' || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
 }
 
 static inline int hexDigitValue(char c) {
@@ -47,7 +48,7 @@ static inline int hexDigitValue(char c) {
 // Typed text -> stored hex: two uppercase hex digits per character, written
 // with a null terminator into out (needs kHexLength + 1 bytes). Returns
 // false, leaving out untouched, for null input, a character outside A-Z,
-// a-z, 0-9 and space, or text that's empty or over kMaxTextLength
+// a-z, 0-9, space and dash, or text that's empty or over kMaxTextLength
 // characters once trailing spaces are dropped.
 static inline bool hexFromText(const char *text, char *out) {
   if (text == nullptr) return false;
@@ -72,7 +73,7 @@ static inline bool hexFromText(const char *text, char *out) {
 // Stored hex -> the text it was typed as, for display, written with a null
 // terminator into out (needs kMaxTextLength + 1 bytes). Returns false,
 // leaving out untouched, when the hex isn't text a controller could have
-// typed (odd length, a byte outside A-Z, 0-9 and space, or a trailing
+// typed (odd length, a byte outside A-Z, 0-9, space and dash, or a trailing
 // space) -- e.g. a key entered as raw hex. Show the hex then.
 static inline bool textFromHex(const char *hex, char *out) {
   if (hex == nullptr) return false;

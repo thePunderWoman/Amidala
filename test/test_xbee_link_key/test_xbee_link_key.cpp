@@ -72,11 +72,26 @@ void test_bad_text_is_rejected_and_output_untouched() {
 // They're refused, never changed into something else.
 void test_untypeable_characters_are_rejected() {
     char out[XBeeLinkKey::kHexLength + 1] = "untouched";
-    TEST_ASSERT_FALSE(XBeeLinkKey::hexFromText("R2-D2", out));
     TEST_ASSERT_FALSE(XBeeLinkKey::hexFromText("R2.D2", out));
+    TEST_ASSERT_FALSE(XBeeLinkKey::hexFromText("R2_D2", out));
     TEST_ASSERT_FALSE(XBeeLinkKey::hexFromText("R2\tD2", out));
     TEST_ASSERT_FALSE(XBeeLinkKey::hexFromText("\xC3\x89T\xC3\x89", out));  // UTF-8 "ÉTÉ"
     TEST_ASSERT_EQUAL_STRING("untouched", out);
+}
+
+// The dash is typeable on a Snips controller (SnipsControllers#159), so a
+// key like R2-D2 must give the same bytes here: '-' is 0x2D. Unlike a
+// space, a trailing dash is part of the key.
+void test_dash_is_a_key_character() {
+    assertTextKey("R2-D2", "52322D4432", "000000000000000000000052322D4432");
+    TEST_ASSERT_TRUE(XBeeLinkKey::hexFromText("-", gHex));
+    TEST_ASSERT_EQUAL_STRING("2D", gHex);
+    TEST_ASSERT_TRUE(XBeeLinkKey::hexFromText("R2-", gHex));
+    TEST_ASSERT_EQUAL_STRING("52322D", gHex);
+    TEST_ASSERT_TRUE(XBeeLinkKey::textFromHex("52322D4432", gText));
+    TEST_ASSERT_EQUAL_STRING("R2-D2", gText);
+    TEST_ASSERT_TRUE(XBeeLinkKey::textFromHex("52322D", gText));
+    TEST_ASSERT_EQUAL_STRING("R2-", gText);
 }
 
 // Lowercase is uppercased (the only change allowed), so "r2d2" and "R2D2"
@@ -122,7 +137,7 @@ void test_hex_that_is_not_typed_text_shows_as_hex() {
 }
 
 void test_round_trip_for_every_typeable_character() {
-    const char typeable[] = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    const char typeable[] = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-";
     for (const char *c = typeable; *c; ++c) {
         char textIn[3] = {'X', *c, '\0'};  // 'X' first so a space isn't trailing-only
         TEST_ASSERT_TRUE(XBeeLinkKey::hexFromText(textIn, gHex));
@@ -211,6 +226,7 @@ int main(int /*argc*/, char ** /*argv*/) {
     RUN_TEST(test_sixteen_characters_plus_trailing_spaces_still_fit);
     RUN_TEST(test_bad_text_is_rejected_and_output_untouched);
     RUN_TEST(test_untypeable_characters_are_rejected);
+    RUN_TEST(test_dash_is_a_key_character);
     RUN_TEST(test_lowercase_is_uppercased);
     RUN_TEST(test_text_keys_are_never_all_zero);
     RUN_TEST(test_hex_reads_back_as_the_typed_text);
