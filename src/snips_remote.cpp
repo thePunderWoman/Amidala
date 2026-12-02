@@ -18,7 +18,7 @@ void SnipsRemote::onUplinkReceived(const Snips::UplinkPacket &pkt, uint16_t send
                          !isGestureButton(fSide, bitIndexForButtonNumber((unsigned)altbtn));
     if (altbtnInRange) {
       unsigned altBit = bitIndexForButtonNumber((unsigned)altbtn);
-      fDriver->setAltHeld((pkt.buttonMask & (1u << altBit)) != 0);
+      fDriver->setAltHeld(AltSource::Snips, (pkt.buttonMask & (1u << altBit)) != 0);
     }
     bool altHeld = fDriver->isAltHeld();
 
@@ -91,7 +91,7 @@ void SnipsRemote::disconnect() {
   // DriveController/DomeController::onDisconnect() in drive_controllers.cpp.
   int altbtn = fDriver->params.altbtn;
   if (altbtn > 0 && ownsButtonNumber((unsigned)altbtn))
-    fDriver->setAltHeld(false);
+    fDriver->setAltHeld(AltSource::Snips, false);
   int muteBtn = fDriver->params.mutebutton;
   if (muteBtn > 0 && ownsButtonNumber((unsigned)muteBtn))
     fDriver->resetMutePressTimer();

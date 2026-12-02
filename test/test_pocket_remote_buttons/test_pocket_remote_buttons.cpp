@@ -34,11 +34,17 @@ void test_snips_buttons_are_never_claimed_by_either_remote() {
     }
 }
 
+void test_bt_gamepad_owns_its_buttons_unless_snips_is_active() {
+    TEST_ASSERT_TRUE(btGamepadOwnsButtons(false));   // XBee, Bluetooth, RC
+    TEST_ASSERT_FALSE(btGamepadOwnsButtons(true));   // Snips
+}
+
 int main(int, char **) {
     UNITY_BEGIN();
     RUN_TEST(test_xbee_drive_remote_owns_buttons_1_to_5);
     RUN_TEST(test_xbee_dome_remote_owns_buttons_6_to_9);
     RUN_TEST(test_snips_right_bumper_alt_is_not_claimed_by_the_dome_remote);
     RUN_TEST(test_snips_buttons_are_never_claimed_by_either_remote);
+    RUN_TEST(test_bt_gamepad_owns_its_buttons_unless_snips_is_active);
     return UNITY_END();
 }

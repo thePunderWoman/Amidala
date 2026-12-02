@@ -12,6 +12,8 @@
 #include "arduino_mock.h"
 #include "JoystickController.h"
 #include "button_dispatch.h"
+#include "alt_hold.h"
+#include "pocket_remote_buttons.h"
 #include "core.h"
 
 void setUp(void)    { mock_millis_value = 0; }
@@ -295,6 +297,7 @@ void test_short_report_ignored() {
 // ---------------------------------------------------------------------------
 
 struct FakeDriver {
+    bool snipsActive = false;  // params.controllertype == CONTROLLER_TYPE_SNIPS
     int altbtn = 0;
     int mutebutton = 0;
     bool altHeld = false;
@@ -305,7 +308,7 @@ struct FakeDriver {
     int muteBtnUpCount     = 0;
 
     bool isAltHeld() const { return altHeld; }
-    void setAltHeld(bool held) { altHeld = held; }
+    void setAltHeld(AltSource, bool held) { altHeld = held; }
     void noteButtonUp(int num)     { buttonUpCount[num]++; }
     void processAltButton(int num) { altButtonCount[num]++; }
     void processLongButton(int num){ longButtonCount[num]++; }
@@ -331,6 +334,7 @@ static void dispatchButtons(FakeDriver& driver, FakeLongPressSet& lp,
                              const JoystickController::State& prev,
                              const JoystickController::State& state,
                              FakeGestureController* gesture = nullptr) {
+    if (!btGamepadOwnsButtons(driver.snipsActive)) return;
     bool down_triangle = !prev.button.triangle && state.button.triangle;
     bool down_circle   = !prev.button.circle   && state.button.circle;
     bool down_cross    = !prev.button.cross    && state.button.cross;
@@ -374,12 +378,12 @@ static void dispatchButtons(FakeDriver& driver, FakeLongPressSet& lp,
                     (altbtn == 2) ? state.button.circle   :
                     (altbtn == 3) ? state.button.cross    :
                     (altbtn == 4) ? state.button.square   : state.button.l3;
-        driver.setAltHeld(held);
+        driver.setAltHeld(AltSource::BTGamepad, held);
     } else if (altbtn >= 10 && altbtn <= 13) {
         bool held = (altbtn == 10) ? state.button.l1 :
                     (altbtn == 11) ? heldL2           :
                     (altbtn == 12) ? state.button.r1  : heldR2;
-        driver.setAltHeld(held);
+        driver.setAltHeld(AltSource::BTGamepad, held);
     }
     bool altHeld = driver.isAltHeld();
 
@@ -878,6 +882,32 @@ void test_bt_dispatch_feeds_r3_and_right_stick_into_gesture_controller() {
 
 // ---- main -------------------------------------------------------------------
 
+// Under Snips, BT button numbers are other buttons (1-5 are the right Snips
+// controller's macros), so a BT press must not fire them, set alt or count
+// toward mute.
+void test_dispatch_ignores_buttons_while_snips_is_active() {
+    FakeDriver driver;
+    driver.snipsActive = true;
+    driver.altbtn = 1;
+    driver.mutebutton = 2;
+    FakeLongPressSet lp;
+    JoystickController::State prev = {}, state = {};
+
+    state.button.triangle = 1;
+    state.button.circle = 1;
+    state.button.cross = 1;
+    dispatchButtons(driver, lp, prev, state);
+    TEST_ASSERT_FALSE(driver.isAltHeld());
+
+    prev = state;
+    state.button.triangle = 0;
+    state.button.circle = 0;
+    state.button.cross = 0;
+    dispatchButtons(driver, lp, prev, state);
+    TEST_ASSERT_EQUAL(0, driver.buttonUpCount[3]);
+    TEST_ASSERT_EQUAL(0, driver.muteBtnUpCount);
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     UNITY_BEGIN();
@@ -933,6 +963,7 @@ int main(int argc, char **argv) {
     RUN_TEST(test_gesture_idle_timeout_resets_without_firing);
     RUN_TEST(test_gesture_web_capture_parks_result_instead_of_firing);
     RUN_TEST(test_bt_dispatch_feeds_r3_and_right_stick_into_gesture_controller);
+    RUN_TEST(test_dispatch_ignores_buttons_while_snips_is_active);
 
     return UNITY_END();
 }

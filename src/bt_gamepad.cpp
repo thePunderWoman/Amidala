@@ -1,5 +1,6 @@
 #include "bt_gamepad.h"
 #include "controller.h"
+#include "pocket_remote_buttons.h"
 #include <BLEDevice.h>
 #include <BLEUtils.h>
 #include <BLEScan.h>
@@ -224,6 +225,9 @@ void BTGamepad::_onDisconnected()
 {
     fConnectedAddr[0] = '\0';
     fConnected = false;
+    // Drop this gamepad's alt hold so a disconnect mid-hold can't leave alt
+    // stuck on (see alt_hold.h).
+    if (fDriver) fDriver->setAltHeld(AltSource::BTGamepad, false);
     onDisconnect();
 }
 
@@ -390,6 +394,9 @@ void BTGamepad::_parseReport(const uint8_t* d, size_t len)
 void BTGamepad::_dispatchButtons(const State& prev)
 {
     if (!fDriver) return;
+    // Its buttons use XBee numbering, which means other buttons under Snips
+    // (see pocket_remote_buttons.h). The sticks still work as a guest.
+    if (!btGamepadOwnsButtons(fDriver->params.controllertype == CONTROLLER_TYPE_SNIPS)) return;
 
     bool down_triangle = !prev.button.triangle && state.button.triangle;
     bool down_circle   = !prev.button.circle   && state.button.circle;
@@ -447,12 +454,12 @@ void BTGamepad::_dispatchButtons(const State& prev)
                     (altbtn == 2) ? state.button.circle   :
                     (altbtn == 3) ? state.button.cross    :
                     (altbtn == 4) ? state.button.square   : state.button.l3;
-        fDriver->setAltHeld(held);
+        fDriver->setAltHeld(AltSource::BTGamepad, held);
     } else if (altbtn >= 10 && altbtn <= 13) {
         bool held = (altbtn == 10) ? state.button.l1 :
                     (altbtn == 11) ? heldL2           :
                     (altbtn == 12) ? state.button.r1  : heldR2;
-        fDriver->setAltHeld(held);
+        fDriver->setAltHeld(AltSource::BTGamepad, held);
     }
     bool altHeld = fDriver->isAltHeld();
 

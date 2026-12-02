@@ -12,6 +12,7 @@
 #include "drive_config.h"
 #include "step_value.h"
 #include "drive_speed.h"
+#include "alt_hold.h"
 #include "loop_stats.h"
 #include "ReelTwo.h"
 #include "debug_monitor_tee.h"  // must follow ReelTwo.h -- see its own header comment
@@ -150,8 +151,9 @@ public:
     }
   }
 
-  inline bool isAltHeld() const { return fAltHeld; }
-  inline void setAltHeld(bool held) { fAltHeld = held; }
+  // Alt is held while any controller holds it (see alt_hold.h).
+  inline bool isAltHeld() const { return fAltHold.held(); }
+  inline void setAltHeld(AltSource src, bool held) { fAltHold.set(src, held); }
 
   inline void setVolumeNoResponse(unsigned volume) {
     fAudio.setVolumeNoResponse(volume);
@@ -609,7 +611,7 @@ private:
 
   PPMDecoder fPPMDecoder;
   bool fMinimal = true;
-  bool fAltHeld = false;
+  AltHold fAltHold;
   uint32_t fLastMuteBtnUpTime = 0;
   MotorLock fMotorLock;
   // Last failsafe state reported for each Snips controller (right, left);
