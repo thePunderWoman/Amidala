@@ -322,12 +322,7 @@
 
     <div class="card">
       <div class="field">
-        <label for="sel-board">ESP32-S3 module</label>
-        <select id="sel-board">
-          <option value="n16r8">N16R8 — 16 MB Flash / 8 MB Octal PSRAM (default)</option>
-          <option value="n8r2">N8R2 — 8 MB Flash / 2 MB Quad PSRAM</option>
-        </select>
-        <div class="hint">Check the label on your ESP32-S3 module (or your PCB order) for "N8R2" or "N16R8" — this can't be changed later without reflashing.</div>
+        <div class="hint">Amidala runs on the ESP32-S3 <strong>N16R8</strong> module (16 MB flash, 8 MB PSRAM). Check the label on your ESP32-S3 module for "N16R8".</div>
       </div>
 
       <div class="field">
@@ -536,7 +531,7 @@ document.getElementById('btn-connect').addEventListener('click', async () => {
 });
 
 document.getElementById('btn-flash').addEventListener('click', async () => {
-  const board = document.getElementById('sel-board').value;
+  const board = 'n16r8';  // the only supported module
   const drive = document.getElementById('sel-drive').value;
   const dome  = document.getElementById('sel-dome').value;
 

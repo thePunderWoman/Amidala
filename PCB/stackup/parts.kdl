@@ -1,8 +1,8 @@
 // Amidala-specific parts that the pinned Stackup library does not provide.
 
 // Espressif ESP32-S3-DevKitC-1, plugged into the shield as a daughterboard on its two 22-pin
-// headers. The firmware supports both the N16R8 and N8R2 variants (see platformio.ini), which
-// share this pinout, so no single MPN is stated.
+// headers. The firmware supports only the N16R8 variant (16 MB flash, 8 MB Octal PSRAM; see
+// platformio.ini). Other variants share this pinout but are not supported.
 //
 // Header pinout per Espressif's ESP32-S3-DevKitC-1 v1.1 user guide ("Header Block", tables J1
 // and J3). J1 positions 1–22 are pads 1–22. J3 is numbered in reverse on this footprint:
@@ -12,7 +12,7 @@ part esp32-s3-devkitc-1 {
     reference U
     value "ESP32-S3-DevKitC"
     datasheet "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
-    description "ESP32-S3-DevKitC-1 development board (N16R8 or N8R2), two 22-pin 2.54 mm headers"
+    description "ESP32-S3-DevKitC-1-N16R8 development board, two 22-pin 2.54 mm headers"
     manufacturer "Espressif Systems"
 
     // Supply. 3V3 is the output of the DevKitC's own 3.3 V LDO, and powers the shield's 3.3 V
