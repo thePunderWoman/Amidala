@@ -1,6 +1,13 @@
 #include "debug.h"
 #include "controller.h"
 #include "button_dispatch.h"
+#include "pocket_remote_buttons.h"
+
+// Snips is the active controller: the drive/dome remote objects carry only
+// its sticks, not its buttons (see pocket_remote_buttons.h).
+static bool snipsActive(const AmidalaController *driver) {
+  return driver->params.controllertype == CONTROLLER_TYPE_SNIPS;
+}
 
 #ifdef USE_VOLUME_WHEEL_DEBUG
 #define VOLUME_WHEEL_DEBUG_PRINT(raw, vol) \
@@ -75,8 +82,9 @@ void DriveController::notify() {
     }
 
     // ---- Alt-button state (drive buttons 1–5) --------------------------------
+    // Not for Snips: see pocket_remote_buttons.h.
     int altbtn = fDriver->params.altbtn;
-    if (altbtn >= 1 && altbtn <= 5)
+    if (pocketRemoteOwnsButton(snipsActive(fDriver), altbtn, 1, 5))
       fDriver->setAltHeld(DRIVE_BTNFIELD(altbtn, state.button));
     bool altHeld = fDriver->isAltHeld();
 
@@ -107,12 +115,13 @@ void DriveController::onConnect() {
 
 void DriveController::onDisconnect() {
   DEBUG_PRINTLN("Drive Stick Disconnected");
-  // Clear alt state if the alt button is on this controller.
+  // Clear alt state if the alt button is on this controller (not for Snips,
+  // whose buttons SnipsRemote tracks -- see pocket_remote_buttons.h).
   int altbtn = fDriver->params.altbtn;
-  if (altbtn >= 1 && altbtn <= 5)
+  if (pocketRemoteOwnsButton(snipsActive(fDriver), altbtn, 1, 5))
     fDriver->setAltHeld(false);
   int muteBtn = fDriver->params.mutebutton;
-  if (muteBtn >= 1 && muteBtn <= 5)
+  if (pocketRemoteOwnsButton(snipsActive(fDriver), muteBtn, 1, 5))
     fDriver->resetMutePressTimer();
   fDriver->disableController();
 }
@@ -196,8 +205,10 @@ void DomeController::process() {
   }
 
   // ---- Alt-button state (dome buttons 6–9) ----------------------------------
+  // Not for Snips: its right bumper is button 7, and this remote's buttons
+  // are always released there (see pocket_remote_buttons.h).
   int altbtn = fDriver->params.altbtn;
-  if (altbtn >= 6 && altbtn <= 9)
+  if (pocketRemoteOwnsButton(snipsActive(fDriver), altbtn, 6, 9))
     fDriver->setAltHeld(DOME_BTNFIELD(altbtn, state.button));
 
   // ---- Alt dome-stick mode --------------------------------------------------
@@ -430,12 +441,13 @@ void DomeController::onDisconnect() {
     fWebCapture = false;
     fCaptureDone = false;
   }
-  // Clear alt state if the alt button is on this controller.
+  // Clear alt state if the alt button is on this controller (not for Snips,
+  // whose buttons SnipsRemote tracks -- see pocket_remote_buttons.h).
   int altbtn = fDriver->params.altbtn;
-  if (altbtn >= 6 && altbtn <= 9)
+  if (pocketRemoteOwnsButton(snipsActive(fDriver), altbtn, 6, 9))
     fDriver->setAltHeld(false);
   int muteBtn = fDriver->params.mutebutton;
-  if (muteBtn >= 6 && muteBtn <= 9)
+  if (pocketRemoteOwnsButton(snipsActive(fDriver), muteBtn, 6, 9))
     fDriver->resetMutePressTimer();
 #if DOME_DRIVE == DOME_DRIVE_ROBOCLAW
   if (fAltEngagedAbsStick) {
