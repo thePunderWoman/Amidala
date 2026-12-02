@@ -138,6 +138,35 @@ void test_servopd_custom_scalebits() {
   TEST_ASSERT_EQUAL_INT(50, s.rawget());
 }
 
+// ---- negative positions -----------------------------------------------------
+// Positions and targets can be negative. Scaling them up used to left-shift a
+// negative value, which is undefined behaviour; UBSan in the native build
+// fails these if that comes back.
+
+void test_servopd_negative_zero_and_range() {
+  ServoPD s(100, 50, -20, 10);
+  TEST_ASSERT_EQUAL_INT(-20, s.get());
+}
+
+void test_servopd_rawset_negative_roundtrip() {
+  ServoPD pan(400, 200, PANZERO, PANRANGE);
+  pan.rawset(-35);
+  TEST_ASSERT_EQUAL_INT(-35, pan.rawget());
+}
+
+void test_servopd_reset_with_negative_target() {
+  ServoPD s(100, 50, -20, 10);
+  s.reset(-500);
+  TEST_ASSERT_EQUAL_INT(-20, s.get());
+}
+
+void test_servopd_update_negative_target_stays_in_range() {
+  ServoPD s(400, 200, -20, 10);
+  for (int i = 0; i < 100; i++)
+    s.update(-1000);
+  TEST_ASSERT_EQUAL_INT(-30, s.get());
+}
+
 // ---- main -------------------------------------------------------------------
 
 int main(int argc, char **argv) {
@@ -163,6 +192,11 @@ int main(int argc, char **argv) {
   RUN_TEST(test_servopd_reset_does_not_jump_to_target);
 
   RUN_TEST(test_servopd_custom_scalebits);
+
+  RUN_TEST(test_servopd_negative_zero_and_range);
+  RUN_TEST(test_servopd_rawset_negative_roundtrip);
+  RUN_TEST(test_servopd_reset_with_negative_target);
+  RUN_TEST(test_servopd_update_negative_target_stays_in_range);
 
   return UNITY_END();
 }
