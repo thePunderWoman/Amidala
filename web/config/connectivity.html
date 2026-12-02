@@ -89,7 +89,7 @@ buildPage(SCHEMA, '/api/config', function() {
 });
 
 // ---- XBee module panel (issue #213) -----------------------------------------
-// PAN ID / coordinator role / encryption read+write over the module's own local AT
+// PAN ID / coordinator role / join window / encryption read+write over the module's own local AT
 // commands (see src/xbee_at_session.h) -- unlike the fields above, these
 // live on the XBee module itself, not in params/EEPROM, so this panel
 // always reflects a fresh, live read rather than a cached value.
@@ -98,6 +98,7 @@ var _xbeeAT = {
   panid: null,          // last known value (hex string), or null if unavailable
   isCoordinator: null,  // true/false, or null if unavailable
   encrypted: null,      // EE: true/false, or null if unavailable
+  joinWindow: null,     // NJ as a number (0-255), or null if unavailable
   keyHex: '',           // the droid's copy of KY (hex), '' if none recorded
   keyText: '',          // keyHex as typed text, '' if it isn't typeable text
 };
@@ -154,7 +155,10 @@ function loadXbeeATPanel() {
       _xbeeAT.isCoordinator = (ceResult && ceResult.state === 'done') ? (ceResult.value === '1') : null;
       xbeeATStart('/api/xbee/query', 'cmd=EE', function(eeResult) {
         _xbeeAT.encrypted = (eeResult && eeResult.state === 'done') ? (eeResult.value === '1') : null;
-        loadXbeeLinkKey(renderXbeeATPanel);
+        xbeeATStart('/api/xbee/query', 'cmd=NJ', function(njResult) {
+          _xbeeAT.joinWindow = (njResult && njResult.state === 'done') ? parseInt(njResult.value, 16) : null;
+          loadXbeeLinkKey(renderXbeeATPanel);
+        });
       });
     });
   });
@@ -201,6 +205,26 @@ function renderXbeeATPanel() {
   }
   html += '</div>';
   html += '<div id="xbee-coordinator-status" style="font-size:.72rem;color:var(--muted);padding:0 0 .5rem"></div>';
+
+  // Join window (NJ), only meaningful on the coordinator. Digi's default,
+  // NJ=FE, lets radios join for only 254 s after the coordinator starts, so
+  // a Snips controller switched on later can't join (its `xbee` serial
+  // command shows AI 23). FF keeps it open; Amidala still only answers
+  // controllers whose addresses are set above, and with encryption on only
+  // radios holding the link key can join.
+  if (_xbeeAT.isCoordinator === true) {
+    html += '<div class="row"><div class="row-label">Joining</div>';
+    if (_xbeeAT.joinWindow === null || isNaN(_xbeeAT.joinWindow)) {
+      html += '<div class="rv" style="color:var(--muted)">Unavailable — check XBee wiring/power</div>';
+    } else {
+      html += '<div class="rv">' + xbeeJoinWindowText(_xbeeAT.joinWindow) + '</div>';
+      if (_xbeeAT.joinWindow !== 0xFF) {
+        html += '<div class="ri"><button class="be-action" onclick="keepXbeeJoinOpen()">Keep Open</button></div>';
+      }
+    }
+    html += '</div>';
+    html += '<div id="xbee-join-status" style="font-size:.72rem;color:var(--muted);padding:0 0 .5rem"></div>';
+  }
 
   // Encryption (EE) and its link key (KY). The key is typed as text, the
   // same way as on a Snips controller, and sent before EE=1 so the network
@@ -267,6 +291,28 @@ function renderXbeeLinkKeyValue(rv) {
   } else {
     rv.textContent = 'Not set';
   }
+}
+
+// What the coordinator's NJ value means for a controller trying to join.
+function xbeeJoinWindowText(nj) {
+  if (nj === 0xFF) return 'Always open';
+  if (nj === 0) return 'Closed — new controllers can\'t join';
+  return 'Open for only ' + nj + ' s after the XBee starts — controllers switched on later can\'t join';
+}
+
+// NJ=FF: joining stays open. Persisted with WR like every other set.
+function keepXbeeJoinOpen() {
+  var statusEl = document.getElementById('xbee-join-status');
+  statusEl.textContent = 'Setting…';
+  xbeeATStart('/api/xbee/set', 'cmd=NJ&value=FF', function(result) {
+    if (result && result.state === 'done') {
+      _xbeeAT.joinWindow = 0xFF;
+      renderXbeeATPanel();
+      showToast('Joining always open');
+    } else {
+      statusEl.textContent = xbeeATResultMessage(result);
+    }
+  });
 }
 
 // Mirrors doSave()'s in-place feedback (button shows an ellipsis while in
@@ -381,14 +427,21 @@ function setXbeeCoordinator() {
       return;
     }
     xbeeATStart('/api/xbee/set', 'cmd=CE&value=1', function(ceResult) {
-      if (ceResult && ceResult.state === 'done') {
-        _xbeeAT.isCoordinator = true;
+      if (!ceResult || ceResult.state !== 'done') {
+        statusEl.textContent = xbeeATResultMessage(ceResult);
+        return;
+      }
+      _xbeeAT.isCoordinator = true;
+      // Then keep joining open (see the Joining row in renderXbeeATPanel()).
+      xbeeATStart('/api/xbee/set', 'cmd=NJ&value=FF', function(njResult) {
+        var njOk = njResult && njResult.state === 'done';
+        if (njOk) _xbeeAT.joinWindow = 0xFF;
         statusEl.textContent = '';
         renderXbeeATPanel();
-        showToast('XBee set as coordinator');
-      } else {
-        statusEl.textContent = xbeeATResultMessage(ceResult);
-      }
+        showToast(njOk ? 'XBee set as coordinator, joining always open'
+                       : 'XBee set as coordinator, but keeping joining open failed: '
+                         + xbeeATResultMessage(njResult), !njOk);
+      });
     });
   });
 }

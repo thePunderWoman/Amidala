@@ -437,6 +437,7 @@ _xbee_at_state = {
     "panid":       "4133",   # mock current PAN ID, hex, unpadded like real hardware
     "coordinator": True,     # mock current CE state
     "encrypted":   False,    # mock current EE state
+    "joinwindow":  "FE",     # mock current NJ (Digi's default: open 254 s after start)
     "keyhex":      "",       # mock droid copy of KY (params.xbeekey), hex
 }
 
@@ -545,6 +546,8 @@ class _Handler(SimpleHTTPRequestHandler):
                 value = _xbee_at_state["panid"]
             elif cmd == "EE":
                 value = "1" if _xbee_at_state["encrypted"] else "0"
+            elif cmd == "NJ":
+                value = _xbee_at_state["joinwindow"]
             else:
                 value = "1" if _xbee_at_state["coordinator"] else "0"
             self._json({
@@ -718,6 +721,8 @@ class _Handler(SimpleHTTPRequestHandler):
                 _xbee_at_state["coordinator"] = value == "1"
             elif cmd == "EE":
                 _xbee_at_state["encrypted"] = value == "1"
+            elif cmd == "NJ":
+                _xbee_at_state["joinwindow"] = value.upper().lstrip("0") or "0"
             _xbee_at_state["cmd"] = cmd
             _xbee_at_state["state"] = "busy"
             _xbee_at_state["busy_polls_remaining"] = 3  # SET + WR takes a tick longer
