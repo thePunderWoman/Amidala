@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        board: [esp32s3-n16r8, esp32s3-n8r2]
+        board: [esp32s3-n16r8]
         drive:
           - { slug: pwm, value: 1 }
           - { slug: saber, value: 2 }

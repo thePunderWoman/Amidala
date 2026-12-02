@@ -1653,7 +1653,7 @@ static void handleApiMonitorPost() {
 
 // Uses the standard Arduino ESP32 Update class which writes to the inactive
 // OTA partition (ota_0 / ota_1) and switches the boot slot on completion.
-// This requires the OTA partition layout (ota_8MB.csv / ota_16MB.csv).
+// This requires the OTA partition layout (partitions/ota_16MB.csv).
 
 static void handleUpdateUpload() {
     HTTPUpload& upload = sServer.upload();

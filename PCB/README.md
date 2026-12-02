@@ -77,8 +77,7 @@ The AmidalaShield is a carrier/breakout board for the **ESP32-S3 N16R8 DevKit**.
 
 ## GPIO Table
 
-> **V1.1** — Updated GPIO assignments for ESP32-S3 WROOM-1 N8R2/N16R2 (Quad flash/PSRAM).
-> Avoid GPIO35–37 on R8 (Octal) variants. GPIO48 reserved for onboard RGB LED.
+> GPIO assignments for the ESP32-S3 WROOM-1 N16R8. GPIO35–37 are taken by its Octal PSRAM. GPIO48 reserved for onboard RGB LED.
 
 | Function | GPIO | DevKit Side | Notes |
 |---|---|---|---|

@@ -49,11 +49,12 @@ function bufToLatin1(buf) {
   return s;
 }
 
-// Board module -> expected flash size in MB. The merged image's baked-in
-// bootloader declares a flash size in its header; writing one built for the
-// wrong size silently corrupts NVS on first boot, so this is checked before
+// Board module -> expected flash size in MB. Amidala only supports the
+// N16R8 module. The merged image's baked-in bootloader declares a flash size
+// in its header; writing it to a module with a different flash size (e.g. an
+// N8R2, 8 MB) silently corrupts NVS on first boot, so this is checked before
 // any write happens.
-const BOARD_FLASH_MB = { n16r8: 16, n8r2: 8 };
+const BOARD_FLASH_MB = { n16r8: 16 };
 
 async function detectFlashSizeMB(loader) {
   try {
@@ -69,7 +70,7 @@ async function detectFlashSizeMB(loader) {
 }
 
 // port      — a WebSerial SerialPort from navigator.serial.requestPort(), not yet open.
-// board     — 'n16r8' | 'n8r2', the module selected in Step 1.
+// board     — 'n16r8', the only supported module.
 // imageBuf  — ArrayBuffer of the fetched amidala-*.bin release asset.
 // callbacks — { onProgress(written, total), onLog(msg), onStatus(msg) }
 //
@@ -151,9 +152,9 @@ async function flashFirmware(port, board, imageBuf, { onProgress, onLog, onStatu
   if (flashSizeMB !== expectedMB) {
     try { await transport.disconnect(); } catch (_) {}
     throw new Error(
-      `Detected ${flashSizeMB} MB of flash, but you selected the ${expectedMB} MB ` +
-      `(${board.toUpperCase()}) module. Go back and pick the module that matches your ` +
-      `board — flashing the wrong size will corrupt boot.`
+      `Detected ${flashSizeMB} MB of flash, but Amidala needs the ${expectedMB} MB ` +
+      `ESP32-S3 ${board.toUpperCase()} module. Flashing a board with a different flash ` +
+      `size would corrupt boot, so nothing was written.`
     );
   }
   onLog(`Flash size confirmed: ${flashSizeMB} MB`);

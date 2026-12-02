@@ -11,9 +11,9 @@
   </a>
 </p>
 
-**Amidala** is an ESP32-S3 firmware for controlling your droids. It runs on the [Amidala PCB](PCB/) — a PCB designed to make wiring a full-featured droid build straightforward — and is compatible with both the N8R2 (8 MB flash) and N16R8 (16 MB flash) module variants. Amidala is designed to pair with [Snips Controllers](https://github.com/thePunderWoman/SnipsControllers), coming soon, but can work with older Stealth controllers, bluetooth, or RC.
+**Amidala** is an ESP32-S3 firmware for controlling your droids. It runs on the [Amidala PCB](PCB/) — a PCB designed to make wiring a full-featured droid build straightforward — on the ESP32-S3 N16R8 module (16 MB flash, 8 MB PSRAM). Amidala is designed to pair with [Snips Controllers](https://github.com/thePunderWoman/SnipsControllers), coming soon, but can work with older Stealth controllers, bluetooth, or RC.
 
-> **Building from source?** Flash size and PSRAM mode are baked into the firmware image at build time, so you need to tell PlatformIO which module your board has *before* your first flash — it can't be changed later via the web UI. Check the label on your ESP32-S3 module (or your PCB order) for "N8R2" or "N16R8", then build/upload with the matching environment: `pio run -e esp32s3-n16r8 -t upload` (the default) or `pio run -e esp32s3-n8r2 -t upload`. Just want to flash a droid rather than develop firmware? The **Firmware Installer** wizard below flashes a prebuilt image over USB — no toolchain needed.
+> **Building from source?** Amidala only supports the ESP32-S3 N16R8 module (16 MB flash, 8 MB Octal PSRAM); flash size and PSRAM mode are baked into the firmware image at build time. Build and upload with `pio run -t upload` (the `esp32s3-n16r8` environment is the default). Just want to flash a droid rather than develop firmware? The **Firmware Installer** wizard below flashes a prebuilt image over USB — no toolchain needed.
 
 > **[Amidala Wizards →](https://thepunderwoman.github.io/Amidala/)** — browser-based tools for setting up your droid. Includes a **Firmware Installer** for flashing prebuilt firmware over Web Serial, and a **Config Converter** for migrating Stealth RC / OG Amidala configs to the current format.
 
