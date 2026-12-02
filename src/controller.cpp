@@ -525,7 +525,16 @@ void AmidalaController::animate() {
 
   if (params.controllertype == CONTROLLER_TYPE_SNIPS) {
     SnipsRemote* snipsRemotes[2] = {&fSnipsRight, &fSnipsLeft};
-    xbeeSPIReceiveAllSnips(snipsRemotes, 2);
+    fLoopStats.framesRead(xbeeSPIReceiveAllSnips(snipsRemotes, 2));
+    // Status downlinks on their own timer, a few a second per connected
+    // controller, rather than one per uplink (see DownlinkPacer).
+    const uint32_t downlinkNow = millis();
+    for (unsigned i = 0; i < 2; i++) {
+      if (!snipsRemotes[i]->downlinkDue(downlinkNow)) continue;
+      xbeeSPISendSnipsDownlink(*snipsRemotes[i]);
+      snipsRemotes[i]->markDownlinkSent(downlinkNow);
+      fLoopStats.downlink(i);
+    }
     fSnipsRight.checkFailsafe(params.fst);
     fSnipsLeft.checkFailsafe(params.fst);
     // The Snips sticks feed the same drive/dome remotes the XBee pocket

@@ -503,6 +503,21 @@ static void assert_obstruction(DomeObstructionResult r,
     TEST_ASSERT_EQUAL(clearTimer, r.clearTimer);
 }
 
+// The speed read is skipped exactly when the check wouldn't use it.
+void test_obstruction_needs_speed_only_when_commanded() {
+    TEST_ASSERT_FALSE(dome_obstruction_needs_speed(0.0f));
+    TEST_ASSERT_FALSE(dome_obstruction_needs_speed(0.049f));
+    TEST_ASSERT_FALSE(dome_obstruction_needs_speed(-0.049f));
+    TEST_ASSERT_TRUE(dome_obstruction_needs_speed(0.05f));
+    TEST_ASSERT_TRUE(dome_obstruction_needs_speed(-0.05f));
+    TEST_ASSERT_TRUE(dome_obstruction_needs_speed(1.0f));
+    // Whatever speed the RoboClaw would report, an uncommanded motor just
+    // clears the timer -- so not reading it changes nothing.
+    DomeObstructionResult r = dome_obstruction_check(0.049f, 0, true, 99999, 1000);
+    TEST_ASSERT_TRUE(r.clearTimer);
+    TEST_ASSERT_FALSE(r.declareObstruction);
+}
+
 void test_obstruction_not_commanded_clears_timer() {
     // Speed below 0.05 threshold — no stall concern.
     DomeObstructionResult r = dome_obstruction_check(0.0f, 0, false, 0, 500);
@@ -1256,6 +1271,7 @@ void test_hall_trigger_without_pending_flag_returns_false() {
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     UNITY_BEGIN();
+    RUN_TEST(test_obstruction_needs_speed_only_when_commanded);
 
     RUN_TEST(test_normalize_zero);
     RUN_TEST(test_normalize_359);

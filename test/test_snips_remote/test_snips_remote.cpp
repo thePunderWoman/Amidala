@@ -187,8 +187,12 @@ public:
         disconnect();
     }
 
+    bool downlinkDue(uint32_t nowMs) const { return fConnected && fDownlinkPacer.due(nowMs); }
+    void markDownlinkSent(uint32_t nowMs) { fDownlinkPacer.markSent(nowMs); }
+
     void disconnect() {
         fConnected = false;
+        fDownlinkPacer.reset();
         fPrevButtonMask = 0;
         for (ButtonLongPress &lp : fLongPress) lp = ButtonLongPress();
         if (!fDriver) return;
@@ -231,6 +235,7 @@ private:
     uint32_t fLastPacket = 0;
     uint16_t fPrevButtonMask = 0;
     ButtonLongPress fLongPress[SnipsButtons::kCount];
+    SnipsDownlink::DownlinkPacer fDownlinkPacer;
 };
 
 // ---- Right-side (buttons 1-12) numbering and dispatch -----------------------
@@ -474,6 +479,47 @@ void test_uplink_updates_telemetry_and_connects() {
     TEST_ASSERT_EQUAL_HEX16(0xBEEF, r.addr16);
 }
 
+// Downlinks go out on a timer, a few a second, not one per uplink -- and
+// only to a connected controller.
+void test_downlink_is_paced_not_sent_per_uplink() {
+    FakeDriver driver;
+    TestSnipsRemote r(&driver, TestSnipsRemote::Side::kLeft);
+    TEST_ASSERT_FALSE(r.downlinkDue(0));  // never heard from: nothing to send
+
+    mock_millis_value = 1000;
+    Snips::UplinkPacket pkt;
+    r.onUplinkReceived(pkt);
+    TEST_ASSERT_TRUE(r.downlinkDue(1000));  // first contact: right away
+    r.markDownlinkSent(1000);
+
+    // A burst of uplinks 25 ms apart doesn't earn a downlink each.
+    for (uint32_t t = 1025; t < 1000 + SnipsDownlink::DownlinkPacer::kIntervalMs; t += 25) {
+        mock_millis_value = t;
+        r.onUplinkReceived(pkt);
+        TEST_ASSERT_FALSE(r.downlinkDue(t));
+    }
+    TEST_ASSERT_TRUE(r.downlinkDue(1000 + SnipsDownlink::DownlinkPacer::kIntervalMs));
+}
+
+// After a disconnect the next connection gets a downlink at once, so the
+// controller doesn't sit on "Searching..." for a pacer interval.
+void test_reconnect_gets_a_downlink_right_away() {
+    FakeDriver driver;
+    TestSnipsRemote r(&driver, TestSnipsRemote::Side::kRight);
+    mock_millis_value = 1000;
+    Snips::UplinkPacket pkt;
+    r.onUplinkReceived(pkt);
+    r.markDownlinkSent(1000);
+
+    mock_millis_value = 1000 + 500 + 1;
+    r.checkFailsafe(500);  // drops the connection
+    TEST_ASSERT_FALSE(r.downlinkDue(mock_millis_value));
+
+    mock_millis_value += 10;  // well inside the pacer interval
+    r.onUplinkReceived(pkt);
+    TEST_ASSERT_TRUE(r.downlinkDue(mock_millis_value));
+}
+
 void test_checkfailsafe_disconnects_after_timeout() {
     FakeDriver driver;
     TestSnipsRemote r(&driver, TestSnipsRemote::Side::kRight);
@@ -700,6 +746,8 @@ int main(int argc, char **argv) {
     RUN_TEST(test_mute_button_notifies_and_still_fires_normal_press);
 
     RUN_TEST(test_uplink_updates_telemetry_and_connects);
+    RUN_TEST(test_downlink_is_paced_not_sent_per_uplink);
+    RUN_TEST(test_reconnect_gets_a_downlink_right_away);
     RUN_TEST(test_checkfailsafe_disconnects_after_timeout);
     RUN_TEST(test_checkfailsafe_clears_alt_and_mute_state_on_disconnect);
     RUN_TEST(test_checkfailsafe_leaves_other_sides_alt_state_alone);

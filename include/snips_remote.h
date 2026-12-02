@@ -47,6 +47,7 @@
 #include <stdint.h>
 #include "button_dispatch.h"
 #include "snips_buttons.h"
+#include "snips_downlink.h"
 #include "snips_packet.h"
 
 class AmidalaController;
@@ -93,6 +94,12 @@ public:
   // shows on the very next downlink. Defined in src/snips_remote.cpp (needs
   // the full AmidalaController); the wire decisions are in snips_downlink.h.
   Snips::DownlinkPacket buildDownlinkPacket() const;
+
+  // Whether this controller is owed a downlink now: connected and its
+  // pacer's interval is up (see SnipsDownlink::DownlinkPacer). The caller
+  // sends it and calls markDownlinkSent().
+  bool downlinkDue(uint32_t nowMs) const { return fConnected && fDownlinkPacer.due(nowMs); }
+  void markDownlinkSent(uint32_t nowMs) { fDownlinkPacer.markSent(nowMs); }
 
   // Button numbering (see the file header comment for why this isn't a
   // simple contiguous split): fire-and-forget buttons (Macro1-6, Bumper,
@@ -151,4 +158,5 @@ private:
   uint32_t fLastPacket = 0;
   uint16_t fPrevButtonMask = 0;
   ButtonLongPress fLongPress[SnipsButtons::kCount];
+  SnipsDownlink::DownlinkPacer fDownlinkPacer;
 };

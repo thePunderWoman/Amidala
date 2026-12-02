@@ -45,4 +45,8 @@ void xbeeSPIReceiveAll(XBeePocketRemote** remotes, unsigned count);
 // params.controllertype for which one the caller should use; the two are
 // never called in the same animate() cycle. Call from the main animate()
 // loop once per cycle when params.controllertype == CONTROLLER_TYPE_SNIPS.
-void xbeeSPIReceiveAllSnips(SnipsRemote** remotes, unsigned count);
+// Returns how many frames it read off the SPI link (for LoopStats).
+unsigned xbeeSPIReceiveAllSnips(SnipsRemote** remotes, unsigned count);
+// Sends `remote` its status downlink (a Transmit Request, frame ID 0: no
+// Transmit Status back). Paced by the caller, not sent per uplink.
+void xbeeSPISendSnipsDownlink(const SnipsRemote& remote);

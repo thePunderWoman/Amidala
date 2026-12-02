@@ -140,9 +140,53 @@ void test_sequence_tracker_window_survives_millis_wrap() {
     TEST_ASSERT_EQUAL_STRING("Happy", tracker.nameAt(0x00000100u));
 }
 
+// ---- DownlinkPacer ----------------------------------------------------------
+
+void test_pacer_is_due_immediately_before_first_send() {
+    SnipsDownlink::DownlinkPacer p;
+    TEST_ASSERT_TRUE(p.due(0));
+    TEST_ASSERT_TRUE(p.due(123456));
+}
+
+void test_pacer_waits_the_interval_between_sends() {
+    SnipsDownlink::DownlinkPacer p;
+    const uint32_t k = SnipsDownlink::DownlinkPacer::kIntervalMs;
+    p.markSent(5000);
+    TEST_ASSERT_FALSE(p.due(5000));
+    TEST_ASSERT_FALSE(p.due(5000 + k - 1));
+    TEST_ASSERT_TRUE(p.due(5000 + k));
+}
+
+// 5-10 downlinks a second is plenty for the status screen, and far inside
+// the controller's 5 s "disconnected" timeout.
+void test_pacer_interval_is_a_few_a_second() {
+    TEST_ASSERT_TRUE(SnipsDownlink::DownlinkPacer::kIntervalMs >= 100);
+    TEST_ASSERT_TRUE(SnipsDownlink::DownlinkPacer::kIntervalMs <= 200);
+}
+
+void test_pacer_reset_makes_it_due_again() {
+    SnipsDownlink::DownlinkPacer p;
+    p.markSent(5000);
+    p.reset();
+    TEST_ASSERT_TRUE(p.due(5001));
+}
+
+void test_pacer_survives_millis_wraparound() {
+    SnipsDownlink::DownlinkPacer p;
+    const uint32_t k = SnipsDownlink::DownlinkPacer::kIntervalMs;
+    p.markSent(0xFFFFFFF0u);
+    TEST_ASSERT_FALSE(p.due(0xFFFFFFF0u + 10));       // wrapped, 10 ms later
+    TEST_ASSERT_TRUE(p.due((uint32_t)(0xFFFFFFF0u + k)));  // wrapped, k ms later
+}
+
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     UNITY_BEGIN();
+    RUN_TEST(test_pacer_is_due_immediately_before_first_send);
+    RUN_TEST(test_pacer_waits_the_interval_between_sends);
+    RUN_TEST(test_pacer_interval_is_a_few_a_second);
+    RUN_TEST(test_pacer_reset_makes_it_due_again);
+    RUN_TEST(test_pacer_survives_millis_wraparound);
     RUN_TEST(test_build_defaults_are_unknown_and_left);
     RUN_TEST(test_build_copies_values_and_clamps_percentages);
     RUN_TEST(test_build_sets_each_flag);

@@ -302,6 +302,21 @@ struct DomeObstructionResult {
     bool clearTimer;          ///< Reset the stall timer (motor moving or idle).
 };
 
+/// Below this commanded speed (fraction of QPPS, either direction) the
+/// motor counts as not commanded, and there's no stall to watch for.
+static const float kDomeObstructionMinCommand = 0.05f;
+
+/**
+ * Whether dome_obstruction_check() needs the RoboClaw's actual speed for
+ * this commanded speed. When it doesn't, the caller skips that serial read:
+ * every RoboClaw round trip is time the main loop can't spend on anything
+ * else, including acting on a controller's latest command.
+ */
+static inline bool dome_obstruction_needs_speed(float commandedSpeed) {
+    if (commandedSpeed < 0.0f) commandedSpeed = -commandedSpeed;
+    return commandedSpeed >= kDomeObstructionMinCommand;
+}
+
 /**
  * Decide whether a stall is starting, ongoing, declared, or absent.
  *
@@ -323,8 +338,7 @@ static inline DomeObstructionResult dome_obstruction_check(
         uint32_t stallElapsedMs,
         uint32_t timeoutMs) {
     // Motor not commanded — nothing to watch.
-    if (commandedSpeed < 0.0f) commandedSpeed = -commandedSpeed; // fabsf
-    if (commandedSpeed < 0.05f)
+    if (!dome_obstruction_needs_speed(commandedSpeed))
         return { false, false, true };
 
     // Motor is actually moving — clear any stall timer.

@@ -32,9 +32,10 @@ constexpr uint64_t kUnknownAddress64 = 0xFFFFFFFFFFFFFFFFULL;
 constexpr uint16_t kHeaderLength = 14;  // type+frameId+dest64+dest16+radius+options
 
 // frameId is fixed at 0 (no Transmit Status/0x8B response requested) --
-// keeps downlink sends fire-and-forget; a send that's dropped is naturally
-// retried by the next uplink cycle ~50ms later (see SnipsController.ino's
-// kUplinkSendIntervalMs), so there's no need to track delivery.
+// keeps downlink sends fire-and-forget, with nothing to read back or wait
+// on. A dropped downlink is simply replaced by the next one, a pacer
+// interval later (SnipsDownlink::DownlinkPacer), so there's no need to
+// track delivery.
 // Returns the number of bytes written, or 0 if outCapacity is too small.
 static inline uint16_t buildTransmitRequest(uint8_t *outFrameData, uint16_t outCapacity,
                                              const uint8_t *payload, uint16_t payloadLength,
