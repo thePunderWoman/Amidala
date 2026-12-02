@@ -12072,15 +12072,20 @@ function renderButtons() {
   var volStep = _cfg.snipsvolumestep   !== undefined ? _cfg.snipsvolumestep   : 5;
   var thrStep = _cfg.snipsthrottlestep !== undefined ? _cfg.snipsthrottlestep : 10;
   var drvPct  = _cfg.drivespeedpct     !== undefined ? _cfg.drivespeedpct     : 100;
+  var drvCur  = _cfg.drivespeedcur     !== undefined ? _cfg.drivespeedcur     : drvPct;
   h += '<div class="row"><div class="row-label">Volume Step</div>';
   h += '<input type="number" class="row-sel" min="1" max="100" value="' + volStep + '" ';
   h += 'onchange="saveGlobal(\'snipsvolumestep\',this.value)"> <span style="font-size:.7rem;color:var(--muted)">% per press</span></div>';
   h += '<div class="row"><div class="row-label">Throttle Step</div>';
   h += '<input type="number" class="row-sel" min="1" max="100" value="' + thrStep + '" ';
   h += 'onchange="saveGlobal(\'snipsthrottlestep\',this.value)"> <span style="font-size:.7rem;color:var(--muted)">% per press</span></div>';
-  h += '<div class="row"><div class="row-label">Drive Speed Cap</div>';
+  // Two values (see include/drive_speed.h): the boot value is saved and
+  // every boot starts from it; the speed buttons only move the current one.
+  h += '<div class="row"><div class="row-label">Drive Speed at Boot</div>';
   h += '<input type="number" class="row-sel" min="0" max="100" value="' + drvPct + '" ';
-  h += 'onchange="saveGlobal(\'drivespeedpct\',this.value)"> <span style="font-size:.7rem;color:var(--muted)">% of max, at boot</span></div>';
+  h += 'onchange="saveGlobal(\'drivespeedpct\',this.value)"> <span style="font-size:.7rem;color:var(--muted)">% of max, every boot starts here</span></div>';
+  h += '<div class="row"><div class="row-label">Current Drive Speed</div>';
+  h += '<span class="row-sel" id="drive-speed-cur">' + drvCur + '%</span> <span style="font-size:.7rem;color:var(--muted)">set by the speed buttons, back to the boot value on restart</span></div>';
 
   h += '<div class="sec-hdr">Button Assignments</div>';
   if (showAlt) h += '<div class="gest-note" style="font-size:.65rem;margin:0">Alt Press column active (Alt Button = ' + names[altbtn] + ').</div>';

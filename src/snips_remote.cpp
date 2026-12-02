@@ -108,7 +108,7 @@ Snips::DownlinkPacket SnipsRemote::buildDownlinkPacket() const {
         params.volumewheel, params.altvolumewheel);
     status.volumePercent =
         fDriver->fAudio.isMuted() ? 0 : fDriver->fAudio.getEffectiveVolume(wheel);
-    status.throttlePercent = params.driveSpeedPct;
+    status.throttlePercent = fDriver->currentDriveSpeedPct();
     status.estop = fDriver->isEstopActive();
     status.motorsDisabled = fDriver->areMotorsDisabled();
     status.muse = fDriver->fAudio.isMusing();

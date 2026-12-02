@@ -99,6 +99,7 @@ def parse_example_config(path):
         "snipsvolumestep":   5,
         "snipsthrottlestep": 10,
         "drivespeedpct":     100,
+        "drivespeedcur":     70,
         "startupem":     0,
         "startuplvl":    0,
         "ackem":         0,

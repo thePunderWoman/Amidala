@@ -505,3 +505,16 @@ inline String buildFullConfigJson(const AmidalaParameters& p, const String& gadg
     j += "}";
     return j;
 }
+
+// Overload that also includes drivespeedcur -- the drive speed cap in effect
+// right now (AmidalaController::currentDriveSpeedPct()), as opposed to
+// drivespeedpct, the configured boot value. The Controllers page shows both.
+inline String buildFullConfigJson(const AmidalaParameters& p, const String& gadgetsCfgJson,
+                                   uint8_t userSstrCnt, uint8_t driveSpeedCurPct) {
+    String j = buildFullConfigJson(p, gadgetsCfgJson, userSstrCnt);
+    j = j.substring(0, j.length() - 1);
+    j += ",\"drivespeedcur\":";
+    j += String(driveSpeedCurPct);
+    j += "}";
+    return j;
+}
