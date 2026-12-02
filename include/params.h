@@ -293,10 +293,11 @@ struct AmidalaParameters {
   // volume, 10 for throttle.
   uint8_t snipsVolumeStep;
   uint8_t snipsThrottleStep;
-  // Live-adjustable drive speed cap, as a percentage of MAXIMUM_SPEED (see
-  // AmidalaController::stepDriveSpeed()). Default 100 (uncapped). Applied
-  // at boot from this configured value; runtime adjustments via
-  // kThrottleStep are session-only, same as volume.
+  // Drive speed cap at boot, as a percentage of MAXIMUM_SPEED (config key
+  // drivespeedpct=). Default 100 (uncapped). Every boot starts the current
+  // cap from it; the speed buttons (kThrottleStep) change only the current
+  // cap (AmidalaController::currentDriveSpeedPct(), see drive_speed.h),
+  // never this, and nothing saves the current cap.
   uint8_t driveSpeedPct;
   bool startup;
   bool rndon;

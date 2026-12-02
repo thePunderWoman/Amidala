@@ -11,6 +11,7 @@
 
 #include "drive_config.h"
 #include "step_value.h"
+#include "drive_speed.h"
 #include "loop_stats.h"
 #include "ReelTwo.h"
 #include "debug_monitor_tee.h"  // must follow ReelTwo.h -- see its own header comment
@@ -177,12 +178,12 @@ public:
     else setVolumeNoResponse(next);
   }
 
-  // Applies params.driveSpeedPct (percentage of MAXIMUM_SPEED) to
-  // fTankDrive -- the single formula shared by setup() (boot-time), this
-  // class's stepDriveSpeed() (live button adjustment), and
-  // AmidalaConfig::cfg_drivespeedpct() (live config-key set), so a future
-  // change to the formula (clamping, a non-linear curve, etc.) can't land
-  // on only one of the three call sites.
+  // Applies the current drive speed cap (fDriveSpeed, a percentage of
+  // MAXIMUM_SPEED) to fTankDrive -- the single formula shared by setup()
+  // (boot-time), this class's stepDriveSpeed() (live button adjustment), and
+  // the binding/controller-type changes that re-apply it, so a future change
+  // to the formula (clamping, a non-linear curve, etc.) can't land on only
+  // one call site.
   //
   // fDriveAccelScale (0..1) is a Snips drive-accelerator binding's share of
   // that cap (see snips_bindings.h); 1 with none.
@@ -203,24 +204,30 @@ public:
     if (fTankDrive) {
 #if DRIVE_SYSTEM == DRIVE_SYSTEM_ROBOTEQ_PWM || DRIVE_SYSTEM == DRIVE_SYSTEM_ROBOTEQ_PWM_SERIAL
       fTankDrive->setUseThrottle(params.controllertype != CONTROLLER_TYPE_SNIPS);
-      fTankDrive->setMaxSpeed(MAXIMUM_SPEED * (params.driveSpeedPct / 100.0f));
+      fTankDrive->setMaxSpeed(MAXIMUM_SPEED * (fDriveSpeed.currentPct() / 100.0f));
 #else
-      fTankDrive->setMaxSpeed(MAXIMUM_SPEED * (params.driveSpeedPct / 100.0f) * fDriveAccelScale);
+      fTankDrive->setMaxSpeed(MAXIMUM_SPEED * (fDriveSpeed.currentPct() / 100.0f) * fDriveAccelScale);
 #endif
     }
 #endif
   }
 
   // ButtonAction::kThrottleStep handler (issue #204 phase 2). Drive-only --
-  // there is no dome throttle. params.driveSpeedPct is the persisted,
-  // live-adjustable cap (percentage of MAXIMUM_SPEED); fTankDrive's actual
-  // fSpeedModifier (see Reeltwo's TankDrive::setMaxSpeed()) has no live
-  // getter of its own, so params.driveSpeedPct is the single source of
-  // truth for both applying and echoing this value.
+  // there is no dome throttle. Steps only the current cap (fDriveSpeed),
+  // never params.driveSpeedPct, the configured boot value: every boot starts
+  // from the boot value however far the buttons moved it. fTankDrive's
+  // actual fSpeedModifier (see Reeltwo's TankDrive::setMaxSpeed()) has no
+  // live getter of its own, so fDriveSpeed is the single source of truth for
+  // both applying and echoing the current value.
   inline void stepDriveSpeed(uint8_t dir) {
-    params.driveSpeedPct = stepValue(params.driveSpeedPct, params.snipsThrottleStep, dir != 0);
+    fDriveSpeed.step(params.snipsThrottleStep, dir != 0);
     applyDriveSpeedPct();
   }
+
+  // The drive speed cap in effect right now (percentage of MAXIMUM_SPEED):
+  // the boot value as stepped by the speed buttons since boot. Reported to
+  // Snips controllers and the web UI.
+  uint8_t currentDriveSpeedPct() const { return fDriveSpeed.currentPct(); }
 
   inline void toggleMute() { fAudio.toggleMute(); }
 
@@ -615,6 +622,8 @@ private:
   float fSideDriveScale[2] = {-1, -1};
   float fSideDomeScale[2] = {-1, -1};
   float fDriveAccelScale = 1.0f;
+  // Current drive speed cap; starts from params.driveSpeedPct in setup().
+  DriveSpeedCap fDriveSpeed;
   float fDomeAccelScale = 1.0f;
   // Dome heading a rotation-rate binding steers toward, when a binding last
   // steered the dome, and the last goToAngle() sent (it's rate-limited).

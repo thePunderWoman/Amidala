@@ -948,13 +948,10 @@ bool AmidalaConfig::cfg_snipsthrottlestep(const char *cmd) {
   return intparam(cmd, "snipsthrottlestep=", fController->params.snipsThrottleStep, 1, 100);
 }
 bool AmidalaConfig::cfg_drivespeedpct(const char *cmd) {
-  if (!intparam(cmd, "drivespeedpct=", fController->params.driveSpeedPct, 0, 100))
-    return false;
-  // applyDriveSpeedPct() itself no-ops if fTankDrive is still null (config.txt
-  // parsed at boot, before setup() constructs it) -- mirrors cfg_domespeed()'s
-  // pattern, see its comment.
-  fController->applyDriveSpeedPct();
-  return true;
+  // The boot value only: setup() starts the current cap from it. Changing it
+  // doesn't move the speed the droid is running at now -- the speed buttons
+  // do that (AmidalaController::stepDriveSpeed()).
+  return intparam(cmd, "drivespeedpct=", fController->params.driveSpeedPct, 0, 100);
 }
 bool AmidalaConfig::cfg_startupem(const char *cmd) {
   return intparam(cmd, "startupem=", fController->params.startupem, 0, 4);

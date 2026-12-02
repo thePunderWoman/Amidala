@@ -813,7 +813,8 @@ static void handleApiInfo() {
 static void handleApiConfigGet() {
     if (!sCtrl) { sServer.send(500, "application/json", "{}"); return; }
     sServer.send(200, "application/json",
-        buildFullConfigJson(sCtrl->params, buildGadgetsCfgJson(), sUserSerialCount));
+        buildFullConfigJson(sCtrl->params, buildGadgetsCfgJson(), sUserSerialCount,
+                            sCtrl->currentDriveSpeedPct()));
 }
 
 static void setSerialStringFields(SerialString& s, const char* val) {

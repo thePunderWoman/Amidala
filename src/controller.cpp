@@ -350,12 +350,11 @@ void AmidalaController::setup() {
     setDigitalPin(i, false);
   }
 
-  // params.driveSpeedPct (issue #204 phase 2) is the live-adjustable drive
-  // speed cap, applied here from its configured default (config.txt) at
-  // boot via the same applyDriveSpeedPct() stepDriveSpeed()/
-  // cfg_drivespeedpct() use. Like volume, adjustments made at runtime via
-  // ButtonAction::kThrottleStep are session-only and are not written back
-  // to config.txt -- a reboot resets to this configured value.
+  // The drive speed cap (issue #204 phase 2) starts every boot from the
+  // configured boot value, params.driveSpeedPct (config.txt), however far
+  // the speed buttons moved it last session. Button steps change only the
+  // current cap (fDriveSpeed), never the boot value, and aren't saved.
+  fDriveSpeed.reset(params.driveSpeedPct);
   applyDriveSpeedPct();
   fTankDrive->setThrottleAccelerationScale(ACCELERATION_SCALE);
   fTankDrive->setThrottleDecelerationScale(DECELRATION_SCALE);

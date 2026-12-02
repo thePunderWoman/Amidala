@@ -36,7 +36,8 @@ void tearDown(void) {}
 
 // ---- Fake AmidalaController -------------------------------------------------
 // Mirrors just the surface SnipsRemote's methods use: params.altbtn/
-// mutebutton/volumewheel/altvolumewheel/driveSpeedPct/B[], fAudio's live
+// mutebutton/volumewheel/altvolumewheel/driveSpeedPct/B[], the current drive
+// speed cap (currentDriveSpeedPct()), fAudio's live
 // volume/mute/muse readback, the e-stop/motors/auto dome/sequence state, the
 // drive/dome remotes the sticks feed, and the button-dispatch/alt/mute
 // methods.
@@ -65,6 +66,8 @@ struct FakeDriver {
     FakeParams params;
     FakeAudio fAudio;
     bool altHeld = false;
+    uint8_t driveSpeedCur = 100;
+    uint8_t currentDriveSpeedPct() const { return driveSpeedCur; }
 
     int buttonUpCount[25]   = {0};  // 1-based, index 0 unused
     int altButtonCount[25]  = {0};
@@ -216,7 +219,7 @@ public:
                 params.volumewheel, params.altvolumewheel);
             status.volumePercent =
                 fDriver->fAudio.isMuted() ? 0 : fDriver->fAudio.getEffectiveVolume(wheel);
-            status.throttlePercent = params.driveSpeedPct;
+            status.throttlePercent = fDriver->currentDriveSpeedPct();
             status.estop = fDriver->isEstopActive();
             status.motorsDisabled = fDriver->areMotorsDisabled();
             status.muse = fDriver->fAudio.isMusing();
@@ -681,12 +684,15 @@ void test_downlink_volume_is_zero_while_muted() {
     TEST_ASSERT_EQUAL_UINT8(0, r.buildDownlinkPacket().volumePercent);
 }
 
-void test_downlink_throttle_is_drive_speed_cap_and_follows_config() {
+// The controller shows the speed the droid is running at now, not the boot
+// value the web UI configures.
+void test_downlink_throttle_is_the_current_drive_speed_not_the_boot_value() {
     FakeDriver driver;
-    driver.params.driveSpeedPct = 65;
+    driver.params.driveSpeedPct = 40;  // boot value
+    driver.driveSpeedCur = 65;         // after some speed-up presses
     TestSnipsRemote r(&driver, TestSnipsRemote::Side::kLeft);
     TEST_ASSERT_EQUAL_UINT8(65, r.buildDownlinkPacket().throttlePercent);
-    driver.params.driveSpeedPct = 80;  // e.g. set from the web UI
+    driver.driveSpeedCur = 80;
     TEST_ASSERT_EQUAL_UINT8(80, r.buildDownlinkPacket().throttlePercent);
 }
 
@@ -761,7 +767,7 @@ int main(int argc, char **argv) {
     RUN_TEST(test_downlink_volume_reads_main_wheel_without_a_volume_button);
     RUN_TEST(test_downlink_volume_follows_this_controllers_alt_volume_button);
     RUN_TEST(test_downlink_volume_is_zero_while_muted);
-    RUN_TEST(test_downlink_throttle_is_drive_speed_cap_and_follows_config);
+    RUN_TEST(test_downlink_throttle_is_the_current_drive_speed_not_the_boot_value);
     RUN_TEST(test_downlink_flags_follow_estop_muse_and_auto_dome);
     RUN_TEST(test_downlink_carries_latest_sequence_for_five_seconds);
 

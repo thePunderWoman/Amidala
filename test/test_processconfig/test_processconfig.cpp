@@ -488,9 +488,8 @@ void test_snipsvolumestep_and_snipsthrottlestep_are_distinct_fields() {
 }
 
 // ---- drivespeedpct config key (issue #204 phase 2) --------------------------
-// cfg_drivespeedpct() itself also calls AmidalaController::applyDriveSpeedPct(),
-// which needs a real controller -- not tested here, same scope limitation as
-// cfg_domespeed() (see this file's header comment).
+// drivespeedpct= is only the boot value; the current cap starting from it at
+// boot is covered in test_drive_speed.
 
 void test_drivespeedpct_intparam_routes_to_correct_field() {
     AmidalaParameters p;

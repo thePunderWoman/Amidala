@@ -864,6 +864,26 @@ void test_full_config_json_sstr_user_cnt_zero() {
     TEST_ASSERT_TRUE(contains(json.c_str(), "\"sstr_user_cnt\":0"));
 }
 
+// The boot value (drivespeedpct) and the current drive speed (drivespeedcur)
+// are reported separately, so the Controllers page can't show a button-stepped
+// speed as the boot setting.
+void test_full_config_json_reports_boot_and_current_drive_speed() {
+    AmidalaParameters p = makeParams();
+    p.driveSpeedPct = 40;
+    String json = buildFullConfigJson(p, "[]", 0, 90);
+    const char* s = json.c_str();
+    TEST_ASSERT_TRUE(contains(s, "\"drivespeedpct\":40,"));
+    TEST_ASSERT_TRUE(contains(s, "\"drivespeedcur\":90"));
+    TEST_ASSERT_TRUE(contains(s, "\"sstr_user_cnt\":0"));
+    TEST_ASSERT_EQUAL('}', s[strlen(s) - 1]);
+}
+
+void test_controllers_page_shows_boot_and_current_drive_speed() {
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONTROLLERS, "Drive Speed at Boot"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONTROLLERS, "Current Drive Speed"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONTROLLERS, "drivespeedcur"));
+}
+
 // ---------------------------------------------------------------------------
 // buildInfoJson — JSON content
 // ---------------------------------------------------------------------------
@@ -1324,6 +1344,8 @@ int main(int /*argc*/, char** /*argv*/) {
     RUN_TEST(test_full_config_json_gadgets_overload_valid_json);
     RUN_TEST(test_full_config_json_with_sstr_user_cnt);
     RUN_TEST(test_full_config_json_sstr_user_cnt_zero);
+    RUN_TEST(test_full_config_json_reports_boot_and_current_drive_speed);
+    RUN_TEST(test_controllers_page_shows_boot_and_current_drive_speed);
 
     // buildInfoJson
     RUN_TEST(test_info_json_contains_version_key);
