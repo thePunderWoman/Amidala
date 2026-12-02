@@ -26,6 +26,7 @@
 #include "snips_buttons.h"
 #include "snips_remote.h"
 #include "button_dispatch.h"
+#include "alt_hold.h"
 #include "button_actions.h"
 #include <unity.h>
 #include <string.h>
@@ -92,7 +93,7 @@ struct FakeDriver {
     void snipsSideDisconnected(uint8_t side) { bindingDisconnects[side]++; }
 
     bool isAltHeld() const { return altHeld; }
-    void setAltHeld(bool held) { altHeld = held; }
+    void setAltHeld(AltSource, bool held) { altHeld = held; }
     void noteButtonUp(unsigned num)      { buttonUpCount[num]++; }
     void processAltButton(unsigned num)  { altButtonCount[num]++; }
     void processLongButton(unsigned num) { longButtonCount[num]++; }
@@ -137,7 +138,7 @@ public:
                                  !SnipsRemote::isGestureButton(fSide, SnipsRemote::bitIndexForButtonNumber(fSide, (unsigned)altbtn));
             if (altbtnInRange) {
                 unsigned altBit = SnipsRemote::bitIndexForButtonNumber(fSide, (unsigned)altbtn);
-                fDriver->setAltHeld((pkt.buttonMask & (1u << altBit)) != 0);
+                fDriver->setAltHeld(AltSource::Snips, (pkt.buttonMask & (1u << altBit)) != 0);
             }
             bool altHeld = fDriver->isAltHeld();
 
@@ -202,7 +203,7 @@ public:
         fDriver->snipsSideDisconnected(fSide);
         int altbtn = fDriver->params.altbtn;
         if (altbtn > 0 && SnipsRemote::ownsButtonNumber(fSide, (unsigned)altbtn))
-            fDriver->setAltHeld(false);
+            fDriver->setAltHeld(AltSource::Snips, false);
         int muteBtn = fDriver->params.mutebutton;
         if (muteBtn > 0 && SnipsRemote::ownsButtonNumber(fSide, (unsigned)muteBtn))
             fDriver->resetMutePressTimer();

@@ -22,3 +22,13 @@
 inline bool pocketRemoteOwnsButton(bool snipsActive, int num, int first, int last) {
   return !snipsActive && num >= first && num <= last;
 }
+
+// The Bluetooth gamepad dispatches through XBee numbering (1-5, 10-13, see
+// bt_gamepad.h). Under Snips those numbers are other buttons (1-5 are the
+// right controller's macros, 10-13 the left's), so a BT press would fire a
+// Snips button's action, set alt or count toward mute. The gamepad's buttons
+// (and its R3 gesture input) are ignored while Snips is the active
+// controller; its sticks still work as a guest stick.
+inline bool btGamepadOwnsButtons(bool snipsActive) {
+  return !snipsActive;
+}

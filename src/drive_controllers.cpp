@@ -85,7 +85,7 @@ void DriveController::notify() {
     // Not for Snips: see pocket_remote_buttons.h.
     int altbtn = fDriver->params.altbtn;
     if (pocketRemoteOwnsButton(snipsActive(fDriver), altbtn, 1, 5))
-      fDriver->setAltHeld(DRIVE_BTNFIELD(altbtn, state.button));
+      fDriver->setAltHeld(AltSource::XBeeDrive, DRIVE_BTNFIELD(altbtn, state.button));
     bool altHeld = fDriver->isAltHeld();
 
     // ---- Button dispatch -----------------------------------------------------
@@ -119,7 +119,7 @@ void DriveController::onDisconnect() {
   // whose buttons SnipsRemote tracks -- see pocket_remote_buttons.h).
   int altbtn = fDriver->params.altbtn;
   if (pocketRemoteOwnsButton(snipsActive(fDriver), altbtn, 1, 5))
-    fDriver->setAltHeld(false);
+    fDriver->setAltHeld(AltSource::XBeeDrive, false);
   int muteBtn = fDriver->params.mutebutton;
   if (pocketRemoteOwnsButton(snipsActive(fDriver), muteBtn, 1, 5))
     fDriver->resetMutePressTimer();
@@ -209,7 +209,7 @@ void DomeController::process() {
   // are always released there (see pocket_remote_buttons.h).
   int altbtn = fDriver->params.altbtn;
   if (pocketRemoteOwnsButton(snipsActive(fDriver), altbtn, 6, 9))
-    fDriver->setAltHeld(DOME_BTNFIELD(altbtn, state.button));
+    fDriver->setAltHeld(AltSource::XBeeDome, DOME_BTNFIELD(altbtn, state.button));
 
   // ---- Alt dome-stick mode --------------------------------------------------
   // altdomestick=1: while alt is held, engage abs-stick mode on the dome.
@@ -445,7 +445,7 @@ void DomeController::onDisconnect() {
   // whose buttons SnipsRemote tracks -- see pocket_remote_buttons.h).
   int altbtn = fDriver->params.altbtn;
   if (pocketRemoteOwnsButton(snipsActive(fDriver), altbtn, 6, 9))
-    fDriver->setAltHeld(false);
+    fDriver->setAltHeld(AltSource::XBeeDome, false);
   int muteBtn = fDriver->params.mutebutton;
   if (pocketRemoteOwnsButton(snipsActive(fDriver), muteBtn, 6, 9))
     fDriver->resetMutePressTimer();
