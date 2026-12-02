@@ -146,17 +146,21 @@ private:
 
 ////////////////////////////////
 
+// Positions are kept in fixed point, scaled up by 2^scalebits. Scaling up
+// multiplies rather than shifts: positions can be negative, and left-shifting
+// a negative value is undefined behaviour (caught by UBSan in the native
+// tests). Scaling down still shifts, which rounds toward minus infinity.
 class ServoPD {
 public:
   ServoPD(long Kp, long Kd, long zero, long range, long scalebits = 8)
-      : fKp(Kp), fKd(Kd), fPos(zero << scalebits),
-        fPrevTarget(zero << scalebits), fZero(zero << scalebits),
-        fRange(range << scalebits), fScaleBits(scalebits) {}
+      : fKp(Kp), fKd(Kd), fPos(zero * (1L << scalebits)),
+        fPrevTarget(zero * (1L << scalebits)), fZero(zero * (1L << scalebits)),
+        fRange(range * (1L << scalebits)), fScaleBits(scalebits) {}
 
   long get() const { return (fPos >> fScaleBits); }
 
   void update(long targetpos) {
-    targetpos <<= fScaleBits;
+    targetpos = scaleUp(targetpos);
     long diff = fKp * targetpos + fKd * (targetpos - fPrevTarget);
     fPos += (diff >> 16);
     fPos = constrain(fPos, fZero - fRange, fZero + fRange);
@@ -164,7 +168,7 @@ public:
   }
 
   void reset(long targetpos) {
-    targetpos <<= fScaleBits;
+    targetpos = scaleUp(targetpos);
     fPos = constrain(fPos, fZero - fRange, fZero + fRange);
     fPrevTarget = targetpos;
   }
@@ -172,10 +176,12 @@ public:
   long rawget() { return fPos >> fScaleBits; }
 
   void rawset(long rawval) {
-    fPos = rawval << fScaleBits;
+    fPos = scaleUp(rawval);
   }
 
 private:
+  long scaleUp(long value) const { return value * (1L << fScaleBits); }
+
   long fKp, fKd, fPos, fPrevTarget, fZero, fRange, fScaleBits;
 };
 
