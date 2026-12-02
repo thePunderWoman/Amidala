@@ -185,6 +185,19 @@ void test_connectivity_page_disables_sleep_before_setting_coordinator() {
     TEST_ASSERT_TRUE(sm < ce);
 }
 
+void test_connectivity_page_keeps_coordinator_joining_open() {
+    // Digi's default NJ=FE closes joining 254 s after the coordinator
+    // starts. The panel reads NJ, offers Keep Open (NJ=FF), and Set as
+    // Coordinator sends NJ=FF too -- after CE=1, since NJ only matters once
+    // the module is the coordinator.
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "'cmd=NJ'"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "keepXbeeJoinOpen()"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "function xbeeJoinWindowText"));
+    const char* ce = strstr(WEB_PAGE_CONFIG_CONNECTIVITY, "cmd=CE&value=1");
+    TEST_ASSERT_NOT_NULL(ce);
+    TEST_ASSERT_NOT_NULL(strstr(ce, "cmd=NJ&value=FF"));
+}
+
 void test_audio_page_uses_config_endpoint() {
     TEST_ASSERT_TRUE(contains(WEB_PAGE_AUDIO, "/api/config"));
     TEST_ASSERT_TRUE(contains(WEB_PAGE_AUDIO, "href=\"/\""));
@@ -1224,6 +1237,7 @@ int main(int /*argc*/, char** /*argv*/) {
     RUN_TEST(test_connectivity_page_link_key_is_typed_as_text);
     RUN_TEST(test_connectivity_page_panid_uses_shared_edit_in_place_row);
     RUN_TEST(test_connectivity_page_disables_sleep_before_setting_coordinator);
+    RUN_TEST(test_connectivity_page_keeps_coordinator_joining_open);
     RUN_TEST(test_audio_page_uses_config_endpoint);
     RUN_TEST(test_rc_radio_page_uses_config_endpoint);
     RUN_TEST(test_dome_page_uses_config_endpoint);
