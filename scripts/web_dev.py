@@ -445,7 +445,7 @@ _xbee_at_state = {
 # Mirrors of include/xbee_link_key.h (the Snips controller's text link key).
 def _link_key_hex_from_text(text):
     text = text.rstrip(" ").upper()
-    if not 1 <= len(text) <= 16 or not re.fullmatch(r"[A-Z0-9 ]+", text):
+    if not 1 <= len(text) <= 16 or not re.fullmatch(r"[A-Z0-9 -]+", text):
         return None
     return "".join(f"{ord(c):02X}" for c in text)
 
@@ -457,7 +457,7 @@ def _link_key_text_from_hex(hex_key):
         text = bytes.fromhex(hex_key).decode("ascii")
     except ValueError:
         return ""
-    if not re.fullmatch(r"[A-Z0-9 ]+", text) or text.endswith(" "):
+    if not re.fullmatch(r"[A-Z0-9 -]+", text) or text.endswith(" "):
         return ""
     return text
 
@@ -706,7 +706,7 @@ class _Handler(SimpleHTTPRequestHandler):
                 if "value" not in params:
                     value = _link_key_hex_from_text(params.get("text", ""))
                     if value is None:
-                        self._text("link key must be 1-16 characters: A-Z, 0-9 or space", status=400)
+                        self._text("link key must be 1-16 characters: A-Z, 0-9, space or dash", status=400)
                         return
                 elif not re.fullmatch(r"[0-9A-Fa-f]{1,32}", value) or not value.strip("0"):
                     self._text("link key must be 1-32 hex digits, not all zeros", status=400)

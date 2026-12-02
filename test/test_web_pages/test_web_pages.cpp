@@ -153,11 +153,11 @@ void test_connectivity_page_has_xbee_encryption_controls() {
 
 void test_connectivity_page_link_key_is_typed_as_text() {
     // Same rules as a Snips controller (xbee_link_key.h): up to 16
-    // characters from A-Z, 0-9 and space, lowercase uppercased as typed,
+    // characters from A-Z, 0-9, space and dash, lowercase uppercased as typed,
     // sent as text for the firmware to convert -- not as hex.
     TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY,
                               "key: 'xbee-linkkey', label: 'Link Key', type: 'text', maxlength: 16"));
-    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "/^[A-Z0-9 ]+$/"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "/^[A-Z0-9 -]+$/"));
     TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "keyInp.value.toUpperCase()"));
     TEST_ASSERT_TRUE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "replace(/ +$/, '')"));
     TEST_ASSERT_FALSE(contains(WEB_PAGE_CONFIG_CONNECTIVITY, "'cmd=KY&value='"));
