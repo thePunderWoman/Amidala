@@ -23,7 +23,9 @@ static void buildFrame(uint8_t *buf, uint32_t addrLsb, const uint8_t *payload,
     buf[8] = (uint8_t)(addrLsb);
     buf[9] = (uint8_t)(addr16 >> 8); buf[10] = (uint8_t)(addr16);
     buf[11] = 0x01;                 // options
-    memcpy(buf + 12, payload, payloadLen);
+    // memcpy with a null source is undefined even for 0 bytes (GCC's UBSan
+    // flags it), and the empty-payload test passes nullptr.
+    if (payloadLen > 0) memcpy(buf + 12, payload, payloadLen);
 }
 
 void test_valid_frame_extracts_addr_and_payload() {

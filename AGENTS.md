@@ -81,7 +81,7 @@ pio test -e native
 
 Tests live in `test/` and use the native PlatformIO environment (no hardware required).
 
-The native envs build with AddressSanitizer and UndefinedBehaviorSanitizer (`scripts/native_sanitizers.py`), so an out-of-bounds write, use-after-free, signed overflow or negative left shift fails the suite instead of passing by luck. A suite that dies with `ERRORED` and `SIGABRT` is usually a sanitizer finding. Run its binary (`.pio/build/native/program`) to see the report. Set `AMIDALA_NO_SANITIZERS=1` to build without them.
+The native envs build with AddressSanitizer and UndefinedBehaviorSanitizer (`scripts/native_sanitizers.py`), so an out-of-bounds write, use-after-free, signed overflow or negative left shift fails the suite instead of passing by luck. A suite that dies with `ERRORED` and `SIGABRT` is usually a sanitizer finding. On Linux it shows as `signal SIGHUP` instead, because the sanitizer exits with status 1. Run its binary (`.pio/build/native/program`) to see the report; in CI, the "Print sanitizer reports" step shows it. GCC's UBSan checks a few things macOS clang's doesn't (e.g. `memcpy` from a null pointer, even for 0 bytes), so a CI-only finding is possible. Set `AMIDALA_NO_SANITIZERS=1` to build without them.
 
 ## Code coverage
 
