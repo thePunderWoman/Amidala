@@ -476,6 +476,7 @@ design amidala_v2 {
 
     // microSD on +3V3, CS on GPIO10 (FSPICS0). DAT1 and DAT2 are unused in SPI mode and are
     // pulled up, as SD cards require. Card detect is unused (no GPIO left), shield to GND.
+    // Layout: no traces in the keep-out areas Hirose marks under the socket (catalog p. 3).
     place microsd-dm3at U_SD vdd=U_3V3.out
     place decouple C_SD node=U_SD.VDD rail=U_SD.vdd value="100nF" anchor=U_SD.VDD
     place bulk C_SD_BULK node=U_SD.VDD rail=U_SD.vdd value="10µF" footprint="Capacitor_SMD:C_0805_2012Metric" \
