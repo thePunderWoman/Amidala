@@ -11,16 +11,16 @@ the existing routing in `../AmidalaShield.kicad_pcb` carried over as-is.
 From the repository root:
 
 ```sh
-stackup check PCB/stackup/board.kdl --locked     # check the design
+stackup check PCB/v1.x/stackup/board.kdl --locked     # check the design
 ```
 
 To update the PCB after changing the design, use **Sync PCB from stackup** in KiCad's PCB editor
-(the board is linked by `PCB/AmidalaShield.stackup_sch`), or sync it headless with the board
+(the board is linked by `PCB/v1.x/AmidalaShield.stackup_sch`), or sync it headless with the board
 closed:
 
 ```sh
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
-  <stackup checkout>/kicad-plugin/sync_headless.py PCB/AmidalaShield.kicad_pcb
+  <stackup checkout>/kicad-plugin/sync_headless.py PCB/v1.x/AmidalaShield.kicad_pcb
 ```
 
 Commit the synced PCB together with the KDL change. CI checks the design with the Cargo-locked CLI
