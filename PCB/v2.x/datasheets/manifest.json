@@ -5,6 +5,12 @@
     "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
     "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
   },
+  "BAT54WS": {
+    "fetched": "2026-12-03",
+    "file": "BAT54WS.pdf",
+    "sha256": "a910241faa214991993fa171bd226bdbb8730c0f453c18993c738d96226f26d6",
+    "url": "https://www.diodes.com/assets/Datasheets/BAT54WS.pdf"
+  },
   "BSS138": {
     "fetched": "2026-11-05",
     "file": "BSS138.pdf",

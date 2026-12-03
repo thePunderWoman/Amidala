@@ -1,0 +1,316 @@
+                                                                                                                                                      BAT54WS
+                                                                                              SURFACE MOUNT SCHOTTKY BARRIER DIODE
+
+
+Product Summary (@ TA = +25°C)                                                         Features and Benefits
+    VRRM (V)              IO (mA)         VF(MAX) (mV)        IR(MAX) (µA)                  Fast Switching
+         30                 100               1000                  2                       Ultra-Small Surface Mount Package
+                                                                                            PN Junction Guard Ring for Transient and ESD Protection
+                                                                                            Totally Lead-Free & Fully RoHS Compliant (Notes 1 & 2)
+                                                                                            Halogen and Antimony Free. “Green” Device (Note 3)
+                                                                                            The DIODES™ BAT54WSQ is suitable for automotive
+Description and Applications
+                                                                                             applications requiring specific change control; this part is
+    Reverse polarity protections                                                            AEC-Q101 qualified, PPAP capable, and manufactured in
+    Ultra high-speed switching                                                              IATF 16949 certified facilities.
+    Freewheeling                                                                            https://www.diodes.com/quality/product-definitions/
+
+
+                                                                                       Mechanical Data
+                                                                                            Package: SOD323
+                                                                                            Package Material: Molded Plastic. UL Flammability
+                                                                                             Classification Rating 94V-0
+                                                                                            Moisture Sensitivity: Level 1 per J-STD-020
+                                                                                            Leads: Solderable per MIL-STD-202, Method 208
+                                                                                             Also Available in Lead Free Plating (Matte Tin Finish Annealed
+                                                                                             over Alloy 42 Leadframe). e3
+                                                                                            Polarity: Cathode Band
+                                                                                            Weight: 0.004 grams (Approximate)
+
+
+
+
+                                                                              Top View
+
+
+
+
+Ordering Information (Note 4)
+                                                                                                                                 Packing
+                 Part Number                                        Package
+                                                                                                                  Qty.                             Carrier
+                BAT54WS-7-F                                          SOD323                                       3000                           Tape & Reel
+               BAT54WSQ-7-F                                          SOD323                                       3000                           Tape & Reel
+               BAT54WS-13-F                                          SOD323                                      10000                           Tape & Reel
+Notes:        1. No purposely added lead. Fully EU Directive 2002/95/EC (RoHS), 2011/65/EU (RoHS 2) & 2015/863/EU (RoHS 3) compliant.
+              2. See https://www.diodes.com/quality/lead-free/ for more information about Diodes Incorporated’s definitions of Halogen- and Antimony-free, "Green" and
+                 Lead-free.
+              3. Halogen- and Antimony-free "Green” products are defined as those which contain <900ppm bromine, <900ppm chlorine (<1500ppm total Br + Cl) and
+                 <1000ppm antimony compounds.
+              4. For packaging details, go to our website at https://www.diodes.com/design/support/packaging/diodes-packaging/.
+
+
+
+
+Marking Information
+
+
+
+
+         L9 & L9 = Product Type Marking Code
+
+
+BAT54WS                                                                       1 of 5                                                                             July 2022
+Document number: DS30098 Rev. 14 - 2                                      www.diodes.com                            © 2022 Copyright Diodes Incorporated. All Rights Reserved.
+                                                                                                                                                BAT54WS
+
+
+Maximum Ratings (@TA = +25°C, unless otherwise specified.)
+                      Characteristic                                      Symbol                             Value                                Unit
+Peak Repetitive Reverse Voltage                                            VRRM
+Working Peak Reverse Voltage                                               VRWM                               30                                    V
+DC Blocking Voltage                                                         VR
+RMS Reverse Voltage                                                       VR(RMS)                             21                                    V
+Average Rectified Forward Current                                            IO                              100                                   mA
+Forward Continuous Current (Note 5)                                          IF                              200                                   mA
+Repetitive Peak Forward Current (Note 5)                                    IFRM                             300                                   mA
+Forward Surge Current (Note 5)                    @ t < 1.0s                IFSM                             600                                   mA
+
+
+
+
+Thermal Characteristics
+                      Characteristic                                      Symbol                             Value                                Unit
+Power Dissipation (Note 5)                                                   PD                              200                                  mW
+Thermal Resistance, Junction to Ambient Air (Note 5)                        RJA                             625                                  C/W
+Operating and Storage Temperature Range (Note 7)                          TJ, TSTG                     -65 to +150                                 C
+
+
+
+
+Electrical Characteristics (@TA = +25°C, unless otherwise specified.)
+                      Characteristic                            Symbol        Min         Typ         Max            Unit                Test Condition
+Reverse Breakdown Voltage (Note 6)                               V(BR)R           30                                 V        IR = 100µA
+                                                                                                       240                      IF = 0.1mA
+                                                                                                       320                      IF = 1mA
+Forward Voltage                                                                                      400            mV        IF = 10mA
+                                                                  VFM                                  500                      IF = 30mA
+                                                                                                      1000                      IF = 100mA
+Reverse Leakage Current (Note 6)                                   IRM                               2.0            µA        VR = 25V
+Total Capacitance                                                  CT                                10             pF        VR = 1.0V, f = 1.0MHz
+                                                                                                                                IF = 10mA through IR = 10mA
+Reverse Recovery Time                                              tRR                               5.0            ns
+                                                                                                                                to IR = 1.0mA, RL = 100
+Notes:    5. Part mounted on FR-4 PC board with recommended pad layout, which can be found on our website at http://www.diodes.com/package-outlines.html.
+          6. Short duration pulse test used to minimize self-heating effect.
+          7. d Ptot  1 thermal runaway condition for a diode on its own heatsink.
+             d TJ RθJA
+
+
+
+
+BAT54WS                                                                 2 of 5                                                                             July 2022
+Document number: DS30098 Rev. 14 - 2                                www.diodes.com                            © 2022 Copyright Diodes Incorporated. All Rights Reserved.
+                                                                                                                                                                                                                          BAT54WS
+                                                                  1                                                                                               100
+
+
+
+
+   IF, INSTANTANEOUS FORWARD CURRENT (A)
+                                                                                                                                                                   10
+                                                              0.1
+
+
+                                                                                                                                                                     1
+                                                                       TA = 125ºC
+                                                                                                  TA = 75ºC
+                                                             0.01
+
+                                                                                                  TA = 25ºC                                                        0.1
+
+                                                                                                  TA = 0ºC
+                                                            0.001
+                                                                                                                                                                  0.01
+                                                                                                 TA = -40ºC
+
+
+
+                                                 0.0001                                                                                                          0.001
+                                                                      0         0.2       0.4       0.6      0.8     1.0                                                 0         5        10         15         20         25         30
+                                                                       VF , INSTANTANEOUS FORWARD VOLTAGE (V)                                                                VR, INSTANTANEOUS REVERSE VOLTAGE (V)
+                                                                              Fig. 1 Typical Forward Characteristics                                                              Fig. 2 Typical Reverse Characteristics
+
+                                                             12                                                                                                  1,000
+                                                                                                              f = 1.0MHz                                                     VR = 25V
+
+
+                                                             10
+
+
+
+
+                                                                                                                                      IR, LEAKAGE CURRENT (µA)
+                               CT, TOTAL CAPACITANCE (pF)
+                                                                                                                                                                  100
+
+                                                              8
+
+
+
+                                                              6                                                                                                    10
+
+
+                                                              4
+                                                                                                                                                                    1
+                                                              2
+
+
+                                                              0                                                                                                   0.1
+                                                                  0         5       10      15      20      25      30                                                  0                 50             100                         150
+                                                                             VR, DC REVERSE VOLTAGE (V)                                                                           TJ, JUNCTION TEMPERATURE (°C)
+                                                                       Fig. 3 Total Capacitance vs. Reverse Voltage                                                              Fig. 4 Typical Reverse Characteristics
+
+
+
+
+                                                            200
+
+
+
+
+                        PD, POWER DISSIPATION (mW)          100
+
+
+
+
+                                                             0
+                                                                  0        25      50     75      100     125              150
+                                                                            TA, AMBIENT TEMPERATURE (°C)
+                                                                               Fig. 5 Power Derating Curve
+
+
+
+BAT54WS                                                                                                                         3 of 5                                                                                               July 2022
+Document number: DS30098 Rev. 14 - 2                                                                                        www.diodes.com                                              © 2022 Copyright Diodes Incorporated. All Rights Reserved.
+                                                                                                                                BAT54WS
+
+Package Outline Dimensions
+Please see http://www.diodes.com/package-outlines.html for the latest version.
+
+                                                                                SOD323
+
+
+
+
+                                                                       A2
+                                                                                         A1                        SOD323
+                                                                                                          Dim Min Max Typ
+                                                                                                          A1      --   0.10 0.05
+                                                                   a
+                                                                                                          A2     1.00 1.10 1.05
+         c                                            L
+                                                                                                           b     0.25 0.35 0.30
+                                       He                                                                  c     0.10 0.15 0.11
+                                        E                                                                  D     1.20 1.40 1.30
+                                                                                                           E     1.60 1.80 1.70
+                                                                                                          He     2.30 2.70 2.50
+                                                                                                           L     0.20 0.40 0.30
+                                                                                                           a      0º    8º    --
+                                                               b            D                              All Dimensions in mm
+
+
+
+
+Suggested Pad Layout
+Please see http://www.diodes.com/package-outlines.html for the latest version.
+
+
+
+                                                                                SOD323
+
+
+
+
+                                                          X1
+
+                                                                                                        Dimensions Value (in mm)
+                                                                                                            X          0.590
+                             Y                                                                              X1         2.700
+                                                                                                            Y          0.450
+                                            X
+
+
+
+
+BAT54WS                                                                    4 of 5                                                          July 2022
+Document number: DS30098 Rev. 14 - 2                                   www.diodes.com         © 2022 Copyright Diodes Incorporated. All Rights Reserved.
+                                                                                                                                           BAT54WS
+
+
+                                                                IMPORTANT NOTICE
+
+1.      DIODES INCORPORATED (Diodes) AND ITS SUBSIDIARIES MAKE NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, WITH
+REGARDS TO ANY INFORMATION CONTAINED IN THIS DOCUMENT, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD PARTY INTELLECTUAL PROPERTY
+RIGHTS (AND THEIR EQUIVALENTS UNDER THE LAWS OF ANY JURISDICTION).
+
+2.         The Information contained herein is for informational purpose only and is provided only to illustrate the operation of Diodes’ products
+described herein and application examples. Diodes does not assume any liability arising out of the application or use of this document or any
+product described herein. This document is intended for skilled and technically trained engineering customers and users who design with Diodes’
+products. Diodes’ products may be used to facilitate safety-related applications; however, in all instances customers and users are responsible for
+(a) selecting the appropriate Diodes products for their applications, (b) evaluating the suitability of Diodes’ products for their intended applications,
+(c) ensuring their applications, which incorporate Diodes’ products, comply the applicable legal and regulatory requirements as well as safety and
+functional-safety related standards, and (d) ensuring they design with appropriate safeguards (including testing, validation, quality control
+techniques, redundancy, malfunction prevention, and appropriate treatment for aging degradation) to minimize the risks associated with their
+applications.
+
+3.           Diodes assumes no liability for any application-related information, support, assistance or feedback that may be provided by Diodes
+from time to time. Any customer or user of this document or products described herein will assume all risks and liabilities associated with such
+use, and will hold Diodes and all companies whose products are represented herein or on Diodes’ websites, harmless against all damages and
+liabilities.
+
+4.         Products described herein may be covered by one or more United States, international or foreign patents and pending patent
+applications. Product names and markings noted herein may also be covered by one or more United States, international or foreign trademarks
+and trademark applications. Diodes does not convey any license under any of its intellectual property rights or the rights of any third parties
+(including third parties whose products and services may be described in this document or on Diodes’ website) under this document.
+
+5.         Diodes’    products   are      provided    subject   to    Diodes’     Standard       Terms      and     Conditions   of    Sale
+(https://www.diodes.com/about/company/terms-and-conditions/terms-and-conditions-of-sales/) or other applicable terms. This document does not
+alter or expand the applicable warranties provided by Diodes. Diodes does not warrant or accept any liability whatsoever in respect of any
+products purchased through unauthorized sales channel.
+
+6.        Diodes’ products and technology may not be used for or incorporated into any products or systems whose manufacture, use or sale is
+prohibited under any applicable laws and regulations. Should customers or users use Diodes’ products in contravention of any applicable laws or
+regulations, or for any unintended or unauthorized application, customers and users will (a) be solely responsible for any damages, losses or
+penalties arising in connection therewith or as a result thereof, and (b) indemnify and hold Diodes and its representatives and agents harmless
+against any and all claims, damages, expenses, and attorney fees arising out of, directly or indirectly, any claim relating to any noncompliance with
+the applicable laws and regulations, as well as any unintended or unauthorized application.
+
+7.          While efforts have been made to ensure the information contained in this document is accurate, complete and current, it may contain
+technical inaccuracies, omissions and typographical errors. Diodes does not warrant that information contained in this document is error-free and
+Diodes is under no obligation to update or otherwise correct this information. Notwithstanding the foregoing, Diodes reserves the right to make
+modifications, enhancements, improvements, corrections or other changes without further notice to this document and any product described
+herein. This document is written in English but may be translated into multiple languages for reference. Only the English version of this document
+is the final and determinative format released by Diodes.
+
+8.        Any unauthorized copying, modification, distribution, transmission, display or other use of this document (or any portion hereof) is
+prohibited. Diodes assumes no responsibility for any losses incurred by the customers or users or any third parties arising from any such
+unauthorized use.
+
+9. This Notice may be periodically updated with the most recent version available at https://www.diodes.com/about/company/terms-and-
+conditions/important-notice
+
+
+DIODES is a trademark of Diodes Incorporated in the United States and other countries.
+The Diodes logo is a registered trademark of Diodes Incorporated in the United States and other countries.
+© 2022 Diodes Incorporated. All Rights Reserved.
+
+www.diodes.com
+
+
+
+
+BAT54WS                                                               5 of 5                                                                          July 2022
+Document number: DS30098 Rev. 14 - 2                              www.diodes.com                         © 2022 Copyright Diodes Incorporated. All Rights Reserved.
+

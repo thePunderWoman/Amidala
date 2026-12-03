@@ -504,8 +504,8 @@ design amidala_v2 {
     place pull-up R_EXT_CS_PU node=U_MCU.IO3 rail=U_3V3.out value="10kΩ"
 
     // ── I/O and servos ───────────────────────────────────────────────────────────────────
-    // Inputs from off-board (GP1, GP2, hall, PPM): an ESD5Z3.3 clamp at the connector, then 1 kΩ
-    // in series. A 5 V signal plugged in by mistake then puts at most (5 - 3.3 - 0.5) / 1 kΩ
+    // Inputs from off-board (GP1, GP2, GP3/PPM, hall): an ESD5Z3.3 clamp at the connector, then
+    // 1 kΩ in series. A 5 V signal plugged in by mistake then puts at most (5 - 3.3 - 0.5) / 1 kΩ
     // ≈ 1.2 mA into the S3's clamp diode. The ESD5Z3.3 leaks up to 50 µA at 3.3 V, so at most
     // 50 mV of error across the 1 kΩ on an analog reading (typically far less).
 
@@ -537,51 +537,69 @@ design amidala_v2 {
     place pull-up R_HALL_PU node=U_MCU.IO14 rail=U_3V3.out value="10kΩ"
     place filter C_HALL node=U_MCU.IO14 rail=U_3V3.out value="10nF"
 
-    // PPM in (GPIO15), JST-XH-3: 1 GND, 2 3.3V, 3 signal.
-    place jst-xh-3 J_PPM hand=#true note="PPM in: 1 GND, 2 3.3V, 3 signal (3.3 V only)"
-    circuit U_3V3.out.rail J_PPM.2
-    place esd5z3v3 D_PPM
-    place resistor R_PPM value="1kΩ" intent=series
-    circuit J_PPM.3 D_PPM.b R_PPM name="PPM"
-    circuit R_PPM.b U_MCU.IO15 name="PPM_3V3"
+    // GP3 / PPM in (GPIO15), JST-XH-3: 1 GND, 2 VIO, 3 signal. A general-purpose GPIO like GP1
+    // and GP2 (most builders use Snips, not RC), or the RC receiver's PPM input. J_VIO_GP3
+    // picks pin 2's supply: 1-2 = 3.3 V (the default), 2-3 = 5 V for a receiver that needs it.
+    // A receiver on 5 V may drive a 5 V signal, so this input also has a BAT54WS clamp to +3V3
+    // after the 1 kΩ: (5 - 3.35 - 0.32) / 1 kΩ ≈ 1.3 mA goes into +3V3 (a load, so the LDO never
+    // sees it) and the pin stays at or below 3.35 + 0.32 = 3.67 V, with the S3's own clamp diode
+    // carrying almost nothing. Not 5 V tolerant as an output, of course: as a GPIO output it
+    // drives 3.3 V through 1 kΩ.
+    place jst-xh-3 J_GP3 hand=#true note="GP3/PPM: 1 GND, 2 VIO (J_VIO_GP3), 3 signal"
+    place conn-1x3 J_VIO_GP3 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | GP3_VIO | 5V"
+    circuit U_3V3.out.rail J_VIO_GP3.1
+    circuit J_VIO_GP3.3 Q_REV.SOURCE
+    circuit J_VIO_GP3.2 J_GP3.2 name="GP3_VIO"
+    place esd5z3v3 D_GP3
+    place resistor R_GP3 value="1kΩ" intent=series
+    circuit J_GP3.3 D_GP3.b R_GP3 name="GP3"
+    circuit R_GP3.b U_MCU.IO15 name="GP3_3V3"
+    place bat54ws D_GP3_CLAMP note="clamps a 5 V receiver signal to +3V3"
+    circuit U_MCU.IO15 D_GP3_CLAMP U_3V3.out.rail
 
-    // Servos 1-4 (GPIO4-7): 2.54 mm 1x3 headers for standard servo plugs, 1 GND, 2 +5V,
-    // 3 signal. +5V comes from the WAGO input (never USB); the headers mostly carry PWM to motor
+    // Servos 1-4 (GPIO4-7): each on a JST-XH-3 (locking) and a 2.54 mm 1x3 header (standard
+    // servo plugs) in parallel, both 1 GND, 2 +5V, 3 signal. Place each pair side by side; if
+    // the board runs short of room, the 2.54 mm headers are the ones to drop. +5V comes from the WAGO input (never USB); the headers mostly carry PWM to motor
     // controllers. Each signal has a 10 kΩ pull-down, so it idles low through reset (the
     // power-up low glitch is the same level), and 220 Ω in series, limiting a short to GND or
     // 5 V to about 15 mA.
     place conn-1x3 J_SERVO1 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
         manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO1" \
         note="Servo 1: 1 GND, 2 +5V, 3 signal"
-    circuit Q_REV.SOURCE J_SERVO1.2
+    place jst-xh-3 J_SERVO1_XH hand=#true note="Servo 1, locking: 1 GND, 2 +5V, 3 signal"
+    circuit Q_REV.SOURCE J_SERVO1.2 J_SERVO1_XH.2
     place resistor R_SERVO1 value="220Ω" intent=series
     place pull-down R_SERVO1_PD node=U_MCU.IO4 rail=U_3V3.out value="10kΩ"
     circuit U_MCU.IO4 R_SERVO1 name="SERVO1_3V3"
-    circuit R_SERVO1.b J_SERVO1.3 name="SERVO1"
+    circuit R_SERVO1.b J_SERVO1.3 J_SERVO1_XH.3 name="SERVO1"
     place conn-1x3 J_SERVO2 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
         manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO2" \
         note="Servo 2: 1 GND, 2 +5V, 3 signal"
-    circuit Q_REV.SOURCE J_SERVO2.2
+    place jst-xh-3 J_SERVO2_XH hand=#true note="Servo 2, locking: 1 GND, 2 +5V, 3 signal"
+    circuit Q_REV.SOURCE J_SERVO2.2 J_SERVO2_XH.2
     place resistor R_SERVO2 value="220Ω" intent=series
     place pull-down R_SERVO2_PD node=U_MCU.IO5 rail=U_3V3.out value="10kΩ"
     circuit U_MCU.IO5 R_SERVO2 name="SERVO2_3V3"
-    circuit R_SERVO2.b J_SERVO2.3 name="SERVO2"
+    circuit R_SERVO2.b J_SERVO2.3 J_SERVO2_XH.3 name="SERVO2"
     place conn-1x3 J_SERVO3 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
         manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO3" \
         note="Servo 3: 1 GND, 2 +5V, 3 signal"
-    circuit Q_REV.SOURCE J_SERVO3.2
+    place jst-xh-3 J_SERVO3_XH hand=#true note="Servo 3, locking: 1 GND, 2 +5V, 3 signal"
+    circuit Q_REV.SOURCE J_SERVO3.2 J_SERVO3_XH.2
     place resistor R_SERVO3 value="220Ω" intent=series
     place pull-down R_SERVO3_PD node=U_MCU.IO6 rail=U_3V3.out value="10kΩ"
     circuit U_MCU.IO6 R_SERVO3 name="SERVO3_3V3"
-    circuit R_SERVO3.b J_SERVO3.3 name="SERVO3"
+    circuit R_SERVO3.b J_SERVO3.3 J_SERVO3_XH.3 name="SERVO3"
     place conn-1x3 J_SERVO4 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
         manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO4" \
         note="Servo 4: 1 GND, 2 +5V, 3 signal"
-    circuit Q_REV.SOURCE J_SERVO4.2
+    place jst-xh-3 J_SERVO4_XH hand=#true note="Servo 4, locking: 1 GND, 2 +5V, 3 signal"
+    circuit Q_REV.SOURCE J_SERVO4.2 J_SERVO4_XH.2
     place resistor R_SERVO4 value="220Ω" intent=series
     place pull-down R_SERVO4_PD node=U_MCU.IO7 rail=U_3V3.out value="10kΩ"
     circuit U_MCU.IO7 R_SERVO4 name="SERVO4_3V3"
-    circuit R_SERVO4.b J_SERVO4.3 name="SERVO4"
+    circuit R_SERVO4.b J_SERVO4.3 J_SERVO4_XH.3 name="SERVO4"
 
     // ── UI ───────────────────────────────────────────────────────────────────────────────
     // Reset: a button from EN to GND across the module's 10 kΩ / 1 µF delay. BOOT: a button from
@@ -664,9 +682,10 @@ design amidala_v2 {
 
     // ── Ground ───────────────────────────────────────────────────────────────────────────
     circuit J_PWR.2 U_3V3.GND J_USB.GND J_UART0.1 J_UART1.1 J_UART2.1 J_I2C.1 F_CAN_GND.2 \
-        J_XBEE_SVC.1 U_SD.SHIELD J_SPI.1 J_GP1.1 J_GP2.1 J_HALL.1 J_PPM.1 \
+        J_XBEE_SVC.1 U_SD.SHIELD J_SPI.1 J_GP1.1 J_GP2.1 J_HALL.1 J_GP3.1 \
         J_SERVO1.1 J_SERVO2.1 J_SERVO3.1 J_SERVO4.1 \
-        D_GP1.a D_GP2.a D_HALL.a D_PPM.a name="GND"
+        J_SERVO1_XH.1 J_SERVO2_XH.1 J_SERVO3_XH.1 J_SERVO4_XH.1 \
+        D_GP1.a D_GP2.a D_HALL.a D_GP3.a name="GND"
 
     // ── Loose parts (BOM only) ───────────────────────────────────────────────────────────
     // Ordered with the board, fitted by hand, not placed by the assembler. Without a shunt on a
@@ -675,6 +694,7 @@ design amidala_v2 {
     place jumper-shunt SH_VIO_UART1 hand=#true note="For J_VIO_UART1: 1-2 = 3.3 V, 2-3 = 5 V"
     place jumper-shunt SH_VIO_UART2 hand=#true note="For J_VIO_UART2: 1-2 = 3.3 V, 2-3 = 5 V"
     place jumper-shunt SH_VIO_I2C hand=#true note="For J_VIO_I2C: 1-2 = 3.3 V, 2-3 = 5 V (also the header's pin 2)"
+    place jumper-shunt SH_VIO_GP3 hand=#true note="For J_VIO_GP3: 1-2 = 3.3 V (default), 2-3 = 5 V for an RC receiver"
     place jumper-shunt SH_TERM hand=#true note="For J_TERM: fit on the boards at the ends of the CAN bus only"
     place xbee-socket HDR_XBEE1 hand=#true note="XBee socket, pins 1-10 row"
     place xbee-socket HDR_XBEE2 hand=#true note="XBee socket, pins 11-20 row"
