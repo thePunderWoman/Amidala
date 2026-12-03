@@ -1,0 +1,46 @@
+{
+  "DMP2045U": {
+    "fetched": "2026-12-03",
+    "file": "DMP2045U.pdf",
+    "sha256": "4e685368ee04f706cc214309c65a310d0a16c13cf09e3add26a8b19d16c4c60b",
+    "url": "https://www.diodes.com/assets/Datasheets/DMP2045U.pdf"
+  },
+  "MMSZ5234B": {
+    "fetched": "2026-12-03",
+    "file": "MMSZ5234B.pdf",
+    "sha256": "71f6b9c992bfadca27de5f7e5113e821d7e384176a64509e6f89a7ca235b7364",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf"
+  },
+  "SMAJ": {
+    "fetched": "2026-12-03",
+    "file": "SMAJ.pdf",
+    "sha256": "39fd714538fc4ff8f6f43bdae9f11b5278a0e80fe32bfec07b2391d7df069195",
+    "url": "https://www.bourns.com/docs/Product-Datasheets/SMAJ.pdf"
+  },
+  "SS14": {
+    "fetched": "2026-11-05",
+    "file": "SS14.pdf",
+    "note": "downloaded by hand in a browser (site blocks automated fetches)",
+    "sha256": "1c2e8ca38c0a1afef95e4e329afc215094264244d161999f40765f5ef79d5720",
+    "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf"
+  },
+  "TLV1117LV": {
+    "fetched": "2026-12-03",
+    "file": "TLV1117LV.pdf",
+    "sha256": "84091b2a9521014cf80b72dca4cf6edf4dba2773d4aaec0d5716dbd1ff412bb8",
+    "url": "https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf"
+  },
+  "USB4105": {
+    "fetched": "2026-12-03",
+    "file": "USB4105.pdf",
+    "sha256": "fb331fbabee8392ed2937ed757c1610cb0f174b84625147c0b580a18eea8c0e5",
+    "url": "https://gct.co/files/drawings/usb4105.pdf"
+  },
+  "WAGO-2601": {
+    "fetched": "2026-11-05",
+    "file": "WAGO-2601.pdf",
+    "note": "downloaded by hand in a browser (site blocks automated fetches); copied from DroidCANBridge",
+    "sha256": "e5e8cf18e207ca7cbe5be39d9a525ed1ad7f98477633b2a76ef1691621d0ae80",
+    "url": "https://www.wago.com/global/pcb-terminal-blocks-and-pluggable-connectors/pcb-terminal-block/p/2601-1102"
+  }
+}
