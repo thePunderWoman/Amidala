@@ -55,7 +55,7 @@ The correct workflow for any UI change:
 
 Hardware lives in versioned folders: `PCB/v1.x/` is the current DevKit-based shield, and `PCB/v2.x/` is the integrated V2 board in progress. Each version's electrical design is Stackup KDL — `PCB/<version>/stackup/board.kdl` and `parts.kdl` beside it — not KiCad schematics (there are none). Hardware work follows the `pcb-design` skill.
 
-- Check the design with `stackup check PCB/v1.x/stackup/board.kdl --locked` (CLI 0.2.0; CI uses the Cargo-locked copy in `ci/stackup/`). The parts library is pinned by commit in `manifest.kdl`.
+- Check the design with `stackup check PCB/v1.x/stackup/board.kdl --locked` (CLI 0.3.0; CI uses the Cargo-locked copy in `ci/stackup/`). The parts library is pinned by commit in `manifest.kdl`.
 - After any change to the KDL, sync `PCB/v1.x/AmidalaShield.kicad_pcb` from it with the Stackup KiCad plugin (never edit footprint nets by hand) and commit the PCB with the KDL. CI's `stackup` job fails if a sync would change the committed PCB, and footprints record their `board.kdl` line, so even reordering lines (or moving the folder: footprints store the path from the repo root) needs a resync.
 - Mounting holes and logos are KiCad `board_only` footprints; the sync leaves them alone.
 
