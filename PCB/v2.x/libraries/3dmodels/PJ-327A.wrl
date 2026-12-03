@@ -1,0 +1,21 @@
+#VRML V2.0 utf8
+# SHOU HAN PJ-327A 5JJ 3.5 mm SMD jack, simplified, drawn from the maker's drawing (2020-06-24):
+# body 6 x 12.2 x 5.2 mm, 2 mm barrel, five gold tabs, gold clip. Origin: body front face, centre.
+# The barrel and its opening are drawn square (KiCad did not render VRML cylinders here).
+# Units: KiCad's VRML unit, 0.1 in (2.54 mm).
+Group { children [
+Transform { translation 0.0000 -2.4016 1.0236 children Shape { appearance Appearance { material Material { diffuseColor 0.08 0.08 0.08 specularColor 0.2 0.2 0.2 shininess 0.2 } } geometry Box { size 2.3622 4.8031 2.0472 } } }
+Transform { translation 0.0000 0.3937 1.0039 children Shape { appearance Appearance { material Material { diffuseColor 0.08 0.08 0.08 specularColor 0.2 0.2 0.2 shininess 0.2 } } geometry Box { size 1.8110 0.7874 1.8110 } } }
+Transform { translation 0.0000 0.7913 1.0039 children Shape { appearance Appearance { material Material { diffuseColor 0.02 0.02 0.02 } } geometry Box { size 1.4173 0.0079 1.4173 } } }
+Transform { translation 0.0000 -4.0157 2.0984 children Shape { appearance Appearance { material Material { diffuseColor 0.85 0.65 0.2 specularColor 0.9 0.8 0.4 shininess 0.6 } } geometry Box { size 2.0472 1.5748 0.0984 } } }
+Transform { translation 1.2717 -0.6693 0.0591 children Shape { appearance Appearance { material Material { diffuseColor 0.85 0.65 0.2 specularColor 0.9 0.8 0.4 shininess 0.6 } } geometry Box { size 1.0236 0.3937 0.1181 } } }
+Transform { translation 1.2205 -0.6693 0.4724 children Shape { appearance Appearance { material Material { diffuseColor 0.85 0.65 0.2 specularColor 0.9 0.8 0.4 shininess 0.6 } } geometry Box { size 0.0984 0.3937 0.9449 } } }
+Transform { translation -1.2717 -1.0630 0.0591 children Shape { appearance Appearance { material Material { diffuseColor 0.85 0.65 0.2 specularColor 0.9 0.8 0.4 shininess 0.6 } } geometry Box { size 1.0236 0.3937 0.1181 } } }
+Transform { translation -1.2205 -1.0630 0.4724 children Shape { appearance Appearance { material Material { diffuseColor 0.85 0.65 0.2 specularColor 0.9 0.8 0.4 shininess 0.6 } } geometry Box { size 0.0984 0.3937 0.9449 } } }
+Transform { translation 1.2717 -2.1260 0.0591 children Shape { appearance Appearance { material Material { diffuseColor 0.85 0.65 0.2 specularColor 0.9 0.8 0.4 shininess 0.6 } } geometry Box { size 1.0236 0.3937 0.1181 } } }
+Transform { translation 1.2205 -2.1260 0.4724 children Shape { appearance Appearance { material Material { diffuseColor 0.85 0.65 0.2 specularColor 0.9 0.8 0.4 shininess 0.6 } } geometry Box { size 0.0984 0.3937 0.9449 } } }
+Transform { translation -1.2717 -3.8189 0.0591 children Shape { appearance Appearance { material Material { diffuseColor 0.85 0.65 0.2 specularColor 0.9 0.8 0.4 shininess 0.6 } } geometry Box { size 1.0236 0.3937 0.1181 } } }
+Transform { translation -1.2205 -3.8189 0.4724 children Shape { appearance Appearance { material Material { diffuseColor 0.85 0.65 0.2 specularColor 0.9 0.8 0.4 shininess 0.6 } } geometry Box { size 0.0984 0.3937 0.9449 } } }
+Transform { translation 1.2717 -4.4882 0.0591 children Shape { appearance Appearance { material Material { diffuseColor 0.85 0.65 0.2 specularColor 0.9 0.8 0.4 shininess 0.6 } } geometry Box { size 1.0236 0.3937 0.1181 } } }
+Transform { translation 1.2205 -4.4882 0.4724 children Shape { appearance Appearance { material Material { diffuseColor 0.85 0.65 0.2 specularColor 0.9 0.8 0.4 shininess 0.6 } } geometry Box { size 0.0984 0.3937 0.9449 } } }
+] }

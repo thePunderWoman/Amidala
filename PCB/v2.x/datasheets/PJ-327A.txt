@@ -1,0 +1,367 @@
+                 司
+             限
+              公
+             有
+         技
+         科
+     韩
+    市                                     仿金
+
+
+
+
+     首
+                                          仿金
+                                          仿金
+                                          仿金
+                                          仿金
+
+
+
+圳                  深圳市首韩科技有限公司
+
+深                 李春风
+                  钟华华
+                  罗孝金
+                        2020.6.24
+                        2020.6.24
+                        2020.6.24
+                                     3.5耳机座
+
+                                    PJ-327A 5JJ
+                   深圳市首韩科技有限公司
+                   SHENZHEN SHOUHAN TECHNOLOGYCO.,LTD
+                   Tel: 0755-27597601 Fax: 0755-27597491
+
+
+
+                   承         认          书
+    SPECIFICATION              FOR APPROVAL
+                                                           司
+产 品 编 码                                            公
+Material code:
+                                            限
+产品名称 Project：                        有耳机座
+
+规格型号 Part No：
+                              技
+                       科            PJ-327A 5JJ
+
+
+                 韩
+        贵公司承认印 Approval signatures
+      料 号/Part No.                  签     章/Signatures
+          首
+     市
+圳                                                  日期 Date:
+
+深     拟制/Drawn       李春风
+
+      审核/Check         钟华华
+
+
+     批准/Approved     罗孝金
+                                   深圳市首韩科技有限公司
+RIPTION                                             DATE
+名称： PHONE JACK                                      日期：2020年 6 月 2 4 日
+MODEL NO.：PJ-327A 5JJ
+ RATING（额定值）：           DC   30V        0.5A
+ PRACTICAL
+ TEMPERATURE             -30~70ºC
+ RANGE                   在-30ºC~+70ºC 温度内使用
+ 使用温度范围
+                     UNLESS OTHERWISE SPECIFIED
+                     THE STANDARD RANGE OF ATMOSPHERIC
+                     CONDITIONS FOR MAKING MEASUREMENTS
+ STANDARD
+ ATMOSPHEIC
+ CONDITIONS
+                     AND TESTS ARE AS FOLLOWS:
+                    (1) BETWEEN BODY AND CONDUCTOR: 5ºC TO 35℃
+                    (2) BETWEEN CONDUCTORS NOT TO BE CONTACT：45% TO 85%
+                                                                                   司
+ 测试标准状度             (3) PRESSURE：86Kpa TO 106Kpa
+                      在没有指定的情况下测试温度、湿度、气压如下：
+                      (1) 温度为 5℃~35℃
+                      (2) 湿度为 45%~85%
+                                                                              公
+MECHANICAL（机械性能）
+                      (3) 气压为 86 Kpa~106Kpa
+                                                                   限
+      ITEM 项目
+
+      CONNECTION
+                                     TEST CONDITIONS 测试条件
+                                                           有
+                    MEASUREMENT SHALL BE MADE AFTER CONNECTING AND
+                                                                                   PERFORMANCE 规格
+
+
+
+
+ 1
+        FORCE
+        插入力度
+                                                   技
+                    DISCONNECTING USING STANDARD PLUG GAUGE 3 TIMES。
+                    依据标准的 PLUG GAUGE 做第 3 次拔插后测定
+                                                                                         3~20N
+
+
+
+
+      DISCONNECTI
+          ON
+         FORCE
+                                           科
+                    MEASUREMENT SHALL BE MADE AFTER CONNECTING AND
+                    DISCONNECTING USING STANDARD PLUG GAUGE 3 TIMES。                     3~20N
+
+         拔出力度
+
+                                    韩
+                    依据标准的 PLUG GAUGE 做第 3 次拔插后测定
+
+
+                                                                              THERE SHALL BE NO DAMAGE
+
+
+
+ 2
+       TERMINAL
+       STRENGTH              首
+                    A STATIC LOAD OF 0.1N/m(1kgf/cm)SHALL BE APPLIED TO THE
+                    TIP OF THE TERMINAL FOR 1 MIN
+                    IN ANY DIRECTION
+                                                                              TO THE TERMINAL SUCH
+                                                                              CRACKS, LOOSENESS OR PLAY
+                                                                                                       AS
+
+                                                                              ELECTRICAL ,AND MECHANICAL
+                                                                              CHARACTERISTICS  SHALL   BE
+        端子强度
+
+                    市
+                    向排脚先端的任意一个方向加 1 分钟 0.1N/m(1kgf/cm)的力度.                    SATISFIED
+                                                                              在排脚中没有裂开、松动等异常，满足
+                                                                              于机械、电气性能
+
+
+
+          圳
+ ELECTRICAL（电气性能）
+
+      ITEM 项目                      TEST CONDITIONS 测试条件                          PERFORMANCE 规格
+
+
+ 深
+3.1
+        CONTACT
+       RESISTANCE
+         接触电阻
+                      MEASURED AT SMALL CURRENT （100m A OR LESS）
+                    1000Hz
+                    在微小电流（100 m A）以下测试
+
+                    APPLY A VOLTAGE OF 500V DC FOR 1 MIN
+                                                                                      ≤30mΩ
+
+
+
+                    TO     FOLLOWING     PORTIONS     AFTER WHICH
+                    MEASUREMENT
+                    SHALL BE MADE:
+                    (1) BETWEEN BODY AND CONDUCTOR
+       INSULATION   (2) BETWEEN CONDUCTORS NOT TO BE CONTACT
+3.2    RESISTANCE                                                                     ≥100MΩ
+                    (3) BETWEEN CONDUCTORS NOT TO BE WHEN PLUG IS
+         绝缘电阻
+                        INSERTED DC 500V 1 MIN
+                    输入 500V DC 电压 1 分钟，按以下接触方法测试：
+                         （1）    插座体与排脚之间
+                         （2）    不接触的排脚之间
+                         （3）    插头插入时不接触排脚之间
+                                     深圳市首韩科技有限公司
+                    AC 500V ims(50~60Hz)FOR 1 MIN TRIP CURRENT:0.5mA
+                    (1) BETWEEN BODY AND CONDUCTOR
+                    (2) BETWEEN CONDUCTORS NOT TO BE CONTACL                    WITHOUT DAMAGE TO
+                    (3) BETWEEN CONDUCTORS NOT TO BE WHEN PLUG             PARTS ARCING OR BREAKDOWN ETC
+       DIELECTRIC      IS INSERTED DC 500V 1 MIN                                  没有绝缘破坏等异常
+        STRENGTH    输入 AC 500V （50Hz）/min 电压 1 分钟感度电流为 0.5mA,
+3.3
+         耐电压        按以下接触方法测试:
+                    (1) 插座体与排脚之间
+                    (2) 不接触的排脚之间
+                    (3) 插头插入时不接触排脚之间
+
+URABILITY（耐久性）
+      ITEM 项目                TEST CONDITIONS 测试条件                                     司
+                                                                               PERFORMANCE 规格
+
+
+4．1     SOLDERA-
+         BILITY
+                    THE TOP OF THE TERMINALS SHALL BE
+                    DIPPED 1mm IN THE SOLDER BATH OF
+                                                                              公
+                                                                           （1）SOLDER WETTING TIME SHALL
+                                                                                  BE 3 SEC OR LESS
+                                                                                  焊接时间应少于 3 秒
+          TEST
+       可焊性试验
+                    240±5℃ FOR 3±0.5 SECONDS
+                    端子顶部被浸入锡池中 1mm 深,温度为 240±5℃,时间为 3
+                    ±0.5 秒
+                                                                         限   （2）THE AREA OF SOLDERING
+                                                                                SHOULD BE OVER 75%
+
+
+
+                    REFLOW SOLDERING CONDITIONS:              有                  焊接面积应有 75%以上
+
+
+
+                                                                         WITHOUT DEFOR MATION OF CASE OR
+                    PREHEAT:TEMPERATURE     ON
+
+                                                     技
+                                                   THE   COPPER
+                    SURFACE SHOULD REACH 180℃.120S AFTER THE P.C.B
+                    ENTERED INTO THE SOLDERING EQUIPMENT.
+                                                                  FOIL
+                                                                         EXCESSIVE LOOSENESS OF TEMINALS
+                                                                         ELECTRICAL CHARACTERISTICS SHALL
+
+
+       RESISTANCE
+           TO
+                    TALLEST
+                                            科
+                               TEMPERATURE:TEMPERATURE
+                    COPPER FOIL SURFACE SHOULD REACH THE PEAK
+                                                             ON   THE
+                                                                                   BE SATISFIED
+                                                                           本体无变形，满足于机械、电气性能
+
+
+4.2    SOLDERING
+       HEAT TEST
+        耐焊性试验
+                                   韩
+                    TEMPERATURE OF 260±5℃WITH IN 20 SECONDS.
+                    过回流焊条件：预热:电镀层表面的温度应达到180℃,
+                    120s 后电路板进入回 流焊设备。 最高温度:电镀层表
+
+                          首
+                    面温度最 高为 260±5℃且 停留不超过 20秒。
+
+
+
+
+                    市
+          圳
+  深                   SOLDERING IRON METHOD:
+       RESISTANCE     BIT TEMPERATURE 330±5℃ APPLICATION                  WITHOUT DEFORMATION OF CASE OR
+          TO          TIME OF SOLDERING IRON3±0.5 SEC                     EXCESSIVE LOOSENESS OF TEMINALS
+4.2    SOLDERING      HOWEVER EXCESSIVE PRESSURE SHALL                    ELECTRICAL CHARACTERISTICS SHALL
+       HEAT TEST      NOT BE APPLIED TO THE TERMINAL                                BE SATISFIED
+       耐焊性试验          手焊接的时候温度需控制在 330±5℃ ，时间                               本体无变形，满足于机械、电气性能
+                      为 3±0.5 秒，但不能在排脚上施加异常压力。
+                                  深圳市首韩科技有限公司
+                   THE JACK SHALL BE STORED AT A TEMPERATURE
+                   OF 40±2℃ AND A HUMIDITY OF 90%TO 96% FOR
+      HUMIDITY     96 Hr,THEN THE JACK SHALL BE MAINTAINED
+4.3      TEST      AT STANDARD ATMOSPHERIC CONDITION FOR 1 Hr
+       潮湿试验        FOR OTHER PROCEDURES                                       THERE SHALL BE NO DAMAGE ON
+                   放置 40±2℃ 的相应湿度为 90~96% Hr 环境中 96 小时后，                                APPEARANCE。
+                   再将样板放在正常环境中 1 小时后进行测试                                       MECHANICAL AND ELECTRICAL
+                                                                                 CHARACTERISTICS SHALL BE
+                   THE JACK SHALL BE STORED AT A TEMPERATURE                                  SATISFIED
+
+
+4.4
+      HEAT TEST
+       耐热试验
+                   OF70±2℃ FOR 96 HOURS，AND THEN IT SHALL
+                   BE SUBJECTED TO THE CONTROLLED RECOVERY
+                   MBASURBM
+                                                                             外观无异常，满足于机械、电气性能。
+                                                                                              司
+                   放置在温度 70±2℃中测试 96 小时后，再放置正常室温中 1
+                   小时来测定                                                         公
+      COLD TEST
+                   THE JACK SHALL BE STORED AT A TEMPERATURE
+                   OF-25±3℃ FOR 96 HOURS AND THEN IT SHALL               限    THERE SHALL BE NO DAMAGE ON
+                                                                              APPEARANCE
+4．5
+       耐寒试验
+                   BE SUBJECTED TO THE CONTROLLED RECOVERY
+                   CONDITIONS FOR 1 HOUR AFTER WHICH
+                   放置在温度-25±3℃中 96 小时后，再放置常温常湿中 1 小
+                                                                有             MECHANICAL AND ELECTRICAL
+                                                                              CHARACTERISTICS SHALL BE
+                                                                              SATISFIED
+                   时来测定
+                                                      技
+                   AT RATING CONDITION （NON-INDUCTIVE LOAD）
+                                                                              外观无异常，满足于机械、电气性能
+
+                                                                         1.CONTACT RESISTANCE SHALL BE ≤ 0.1Ω
+
+
+
+4．6
+      LIFE TEST                             科
+                   CONNECTION AND DISCONNECTION SHALL
+                   BE MADE 5000 CYCLES AT A SPEED
+                                                                         2.DISCONNECTION FORCE SHALL BE 3 TO 20N
+                                                                         3.MECHANICAL AND ELECTRICAL CHARACTERISTICS
+
+       寿命试验
+                                  韩
+                   10 TO 20 CYCLES / MIN
+                   以定格状态(无诱导负荷)在 1 分钟内以 10~20 次的速度进行
+                                                                         SHALL BE SATISFIED
+                                                                         (1) 接触电阻≤0.1Ω
+                                                                         (2) 拔出力是 3~20N
+
+                         首
+                   5000 次插入、拔出
+                                                                         (3) 其它:满足于机械,、电气性能
+
+
+
+
+                   市
+                   THE JACK SHALL BE SUBJECTED TO5 CYCLES OF
+                   THE FOLLOWING CONDITIONS SHOWED IN THE                THERE SHALL BE NO DEFORMATION OR
+                                                                         CRACKS IN MOLDED PART.
+
+
+        圳          FIGURE,AND THEN SHALL RETURNED AND ALLOWED TO
+                   REMAIN IN ROOM AMBIENT CONDITION FOR 30 MINUTES
+                   将插座以下列条件作 5 个循环，然后放回室内环境 30 分钟 TEMP (℃)
+                                                                         INSERTION ＆ EXTRACTION FORCE:3 TO 20N
+                                                                         CONTACT RESISTANCE:MAX.30MΩ
+
+
+
+ 深
+4.7
+      COLD&HEAT
+      SHOCK TEST
+      冷热冲击测试       （℃）
+                         1 cycle 1 hour
+                                                                         INSULATION RESISTANCE: MIN.100 MΩ
+                                                                         DIELECTRIC WITHSTANDING VOLTAGE:
+                                                                         500VAC/MIN(BETWEEN TERMINALS)
+                                                                         产品不能变形与破裂
+                    70
+                                                                         插拔力：3N 至 20N
+                                                                         接触电阻：最大 30mΩ
+                                                                         绝缘电阻：最小 100 MΩ
+
+                   -20                                                   绝缘耐压：最小 500VAC（端子之间）
+
+                           0.5      0.5      0.5      0.5      （Hours）
+

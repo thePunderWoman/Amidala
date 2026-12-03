@@ -1,0 +1,266 @@
+(footprint "Jack_3.5mm_SHOUHAN_PJ-327A_SMD"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "3.5 mm stereo jack, SMD, SHOU HAN PJ-327A 5JJ (LCSC C668605). From the SHOU HAN drawing dated 2020-06-24 (../datasheets/PJ-327A.pdf, p. 1): land pattern (top view, opening up) 5 pads 2 x 3 mm, columns 6.8 mm apart; pads 1/3/5 at 1.7/5.4/11.4 mm and 2/4 at 2.7/9.7 mm behind the body front; 2 x 1.0 mm locating holes on the centre line at 3 and 9 mm. Body 6 x 12.2 x 5.2 mm, barrel 2 mm. Origin: body front face, centre line; the board edge goes at y = 0. Pins: 1, 2 sleeve; 3 ring; 4 tip; 5 tip switch.")
+	(tags "audio jack 3.5mm PJ-327A SMD")
+	(property "Reference" "REF**"
+		(at 0 -4 0)
+		(layer "F.SilkS")
+		(uuid "e862a4bb-df54-44b2-8e62-01b8c2074afe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PJ-327A"
+		(at 0 14 0)
+		(layer "F.Fab")
+		(uuid "b407e377-a9ba-49e2-b810-035d963fed4d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -3 0)
+		(end 3 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4eb933c6-3ced-4207-a527-935b6e8b9a9e")
+	)
+	(fp_line
+		(start 3 0)
+		(end 3 12.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9693e455-70eb-4b50-8a26-9b30e8d1227a")
+	)
+	(fp_line
+		(start 3 12.2)
+		(end -3 12.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6eab9cf9-fb9c-4008-8706-fd2792aea6ed")
+	)
+	(fp_line
+		(start -3 12.2)
+		(end -3 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "00f26cb0-5df6-49d6-a4f0-02857ccd0a11")
+	)
+	(fp_line
+		(start -2.5 -2)
+		(end 2.5 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "bac86841-999e-4809-9d8e-6391fcfe68e3")
+	)
+	(fp_line
+		(start 2.5 -2)
+		(end 2.5 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "337fb9db-ad09-4662-807b-4db9036c76da")
+	)
+	(fp_line
+		(start 2.5 0)
+		(end -2.5 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "501b38b7-2365-48ee-910c-5bb265467790")
+	)
+	(fp_line
+		(start -2.5 0)
+		(end -2.5 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ee8519b5-592a-4a8f-b74a-0e3f7edb8407")
+	)
+	(fp_line
+		(start -5.15 -2.25)
+		(end 5.15 -2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6606b19b-6f88-4a80-8feb-dcef91dd091c")
+	)
+	(fp_line
+		(start 5.15 -2.25)
+		(end 5.15 12.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c2da0cc1-bf59-413c-9c14-bb54f7acf255")
+	)
+	(fp_line
+		(start 5.15 12.65)
+		(end -5.15 12.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e461fb5d-1622-4f36-b0d5-37f0fe97e835")
+	)
+	(fp_line
+		(start -5.15 12.65)
+		(end -5.15 -2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "91318a2b-87d3-4e02-a64b-00517ae3e732")
+	)
+	(fp_line
+		(start -3.11 4.0)
+		(end -3.11 8.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2f9462de-77a1-4988-b305-b8dbf84c76c3")
+	)
+	(fp_line
+		(start 3.11 2.9)
+		(end 3.11 4.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "340177cb-6ab2-401d-935c-fee7aa6c8868")
+	)
+	(fp_line
+		(start 3.11 6.6)
+		(end 3.11 10.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fb32c264-6f7c-4113-b3d9-7ea1e628623b")
+	)
+	(fp_line
+		(start -3.11 11.0)
+		(end -3.11 12.31)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c546eabe-3163-42b0-95db-30a71d23aba3")
+	)
+	(fp_line
+		(start -3.11 12.31)
+		(end 1.7 12.31)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fe857015-f9cf-4739-aabe-adba639dc15d")
+	)
+	(fp_line
+		(start 5.3 0.7)
+		(end 5.3 2.7)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "48267a6d-8153-4e97-a388-f2640d140fcc")
+	)
+	(pad "1" smd rect
+		(at 3.4 1.7)
+		(size 3 2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "677d9d19-0f22-4646-8d6a-220a70ab9d90")
+	)
+	(pad "2" smd rect
+		(at -3.4 2.7)
+		(size 3 2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "cc823745-d473-435a-92fb-aba7865b3f43")
+	)
+	(pad "3" smd rect
+		(at 3.4 5.4)
+		(size 3 2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "42b19f6a-99ed-49d4-b1fa-e19f08b3d0cc")
+	)
+	(pad "4" smd rect
+		(at -3.4 9.7)
+		(size 3 2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "07f82872-fdbc-4cc6-9fb1-cf31cd6f8f1e")
+	)
+	(pad "5" smd rect
+		(at 3.4 11.4)
+		(size 3 2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "2f344420-9118-44a3-b710-8e5f1ad6eccf")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 3)
+		(size 1 1)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "ae9702ca-2faf-438f-acc5-4e1d80ce3728")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 9)
+		(size 1 1)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "9eae322f-d20f-4310-81cd-c81c5977f555")
+	)
+	(model "${KIPRJMOD}/libraries/3dmodels/PJ-327A.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

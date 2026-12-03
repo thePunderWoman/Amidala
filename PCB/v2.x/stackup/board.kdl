@@ -1,7 +1,7 @@
 // Amidala V2: an integrated droid-control board with an ESP32-S3-WROOM-1-N16R8 module on board,
 // 5 V in from a DroidPowerSense board on a WAGO terminal, classic CAN, a socketed XBee, an SD
 // card, native I2S audio and JST-XH connectors. Built up one sheet at a time; this revision has
-// the power and comms sheets. Datasheets are in ../datasheets/; the GPIO map is in the V2 plan.
+// every sheet. Datasheets are in ../datasheets/; the GPIO map is in the V2 plan.
 //
 // Sheets (sections below): power, comms, radio, spi, io + servos, ui.
 
@@ -15,6 +15,10 @@ use "@stackup/bus/can/tcan334g"
 use "@stackup/discrete/fet/bss138"
 use "@stackup/discrete/diode/usblc6"
 use "@stackup/discrete/diode/zener"
+use "@stackup/radio/xbee3"
+use "@stackup/discrete/led/led"
+use "@stackup/switch/push-button"
+use "@stackup/power/ldo/ap2112k"
 use "./parts.kdl"
 
 // Purchasing: one part number per value, the same as the Vocalizer CAN board where the value is
@@ -43,6 +47,38 @@ mpn "0603WAF4701T5E" manufacturer="UNI-ROYAL" kind=resistor value="4.7kΩ" {
 }
 mpn "0805W8F1200T5E" manufacturer="UNI-ROYAL" kind=resistor value="120Ω" {
     catalog lcsc="C17437"
+}
+// NP0 for the 47 pF XBee bypass and the 2.2 nF audio output filter; X7R 0805 25 V for the DAC
+// charge pump.
+mpn "0603WAF100JT5E" manufacturer="UNI-ROYAL" kind=resistor value="10Ω" {
+    catalog lcsc="C22859"
+}
+mpn "0603WAF1000T5E" manufacturer="UNI-ROYAL" kind=resistor value="100Ω" {
+    catalog lcsc="C22775"
+}
+mpn "0603WAF330JT5E" manufacturer="UNI-ROYAL" kind=resistor value="33Ω" {
+    catalog lcsc="C23140"
+}
+mpn "0603WAF2200T5E" manufacturer="UNI-ROYAL" kind=resistor value="220Ω" {
+    catalog lcsc="C22962"
+}
+mpn "0603WAF4700T5E" manufacturer="UNI-ROYAL" kind=resistor value="470Ω" {
+    catalog lcsc="C23179"
+}
+mpn "0603WAF1001T5E" manufacturer="UNI-ROYAL" kind=resistor value="1kΩ" {
+    catalog lcsc="C21190"
+}
+mpn "CC0603JRNPO9BN470" manufacturer="YAGEO" kind=capacitor value="47pF" rated_voltage="50V" {
+    catalog lcsc="C105622"
+}
+mpn "CC0603JRNPO9BN222" manufacturer="YAGEO" kind=capacitor value="2.2nF" rated_voltage="50V" {
+    catalog lcsc="C107043"
+}
+mpn "CC0603KRX7R9BB103" manufacturer="YAGEO" kind=capacitor value="10nF" rated_voltage="50V" {
+    catalog lcsc="C100042"
+}
+mpn "CL21B225KAFNNNE" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="2.2µF" rated_voltage="25V" {
+    catalog lcsc="C19110"
 }
 // USB shield capacitor: 1206 X7R, 1 kV. Second source KEMET C1206C472KDRACTU (Mouser).
 mpn "1206B472K102NT" manufacturer="FH (Guangdong Fenghua)" kind=capacitor value="4.7nF" rated_voltage="1kV" {
@@ -96,6 +132,56 @@ design amidala_v2 {
         when kind=capacitor
         when value="4.7nF"
         set mpn="1206B472K102NT"
+    }
+    match placement {
+        when kind=resistor
+        when value="10Ω"
+        set mpn="0603WAF100JT5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="100Ω"
+        set mpn="0603WAF1000T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="33Ω"
+        set mpn="0603WAF330JT5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="220Ω"
+        set mpn="0603WAF2200T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="470Ω"
+        set mpn="0603WAF4700T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="1kΩ"
+        set mpn="0603WAF1001T5E"
+    }
+    match placement {
+        when kind=capacitor
+        when value="47pF"
+        set mpn="CC0603JRNPO9BN470"
+    }
+    match placement {
+        when kind=capacitor
+        when value="2.2nF"
+        set mpn="CC0603JRNPO9BN222"
+    }
+    match placement {
+        when kind=capacitor
+        when value="10nF"
+        set mpn="CC0603KRX7R9BB103"
+    }
+    match placement {
+        when kind=capacitor
+        when value="2.2µF"
+        set mpn="CL21B225KAFNNNE"
     }
 
     // ── Power ────────────────────────────────────────────────────────────────────────────
@@ -183,8 +269,8 @@ design amidala_v2 {
     // ── MCU ──────────────────────────────────────────────────────────────────────────────
     // ESP32-S3-WROOM-1-N16R8 on +3V3. The part's default blocks add its bulk and bypass
     // capacitors, the EN pull-up and 1 µF reset delay (Espressif's 10 kΩ / 1 µF), and the IO0
-    // pull-up. The reset and BOOT buttons go on the ui sheet. IO45 and IO46 rest on their internal
-    // pull-downs until the audio and ui sheets put their pull-down loads on them.
+    // pull-up. The reset and BOOT buttons are on the ui sheet; IO45 and IO46 are held low at reset
+    // by the audio and ui sheets' loads.
     place esp32-s3-wroom-1-n16r8 U_MCU v3v3=U_3V3.out
     nc U_MCU.IO35 U_MCU.IO36 U_MCU.IO37 note="wired to the octal PSRAM inside the module"
 
@@ -333,9 +419,254 @@ design amidala_v2 {
         manufacturer=XFCN mpn="PZ254V-11-02P" lcsc=C492401 hand=#true value="TERM"
     circuit U_CAN.CANH R_TERM J_TERM U_CAN.CANL
 
+    // ── Radio (XBee) ─────────────────────────────────────────────────────────────────────
+    // A socketed through-hole XBee (builder's choice; Digi XB3-24Z8UT-J listed) on the shared SPI
+    // bus, as on V1: MOSI GPIO11, SCK GPIO12, MISO GPIO13, CS GPIO47, ATTN GPIO21. Pin numbers are
+    // the through-hole table (XBee3.pdf pp. 45-46). The footprint is V1's, with the two 2.00 mm
+    // sockets as its 3D model; the sockets themselves are loose parts below.
+    //  - SPI_ATTN: the library's default 10 kΩ pull-up holds it high through reset (V1 had none,
+    //    issue #185). GPIO21 doesn't glitch at power-up, so nothing pulls it low there.
+    //  - CS: 10 kΩ pull-up, so the XBee is never selected while the S3 is in reset.
+    //  - RESET: the library's reset filter (10 kΩ pull-up, 100 Ω, 100 nF).
+    //  - Supply: Digi's 1 µF and 47 pF at pin 1 plus 10 µF (p. 52), placed here so the 10 µF is
+    //    the board's 0805 part.
+    //  - DTR/SLEEP_RQ: 10 kΩ to GND (low = awake; the coordinator never sleeps anyway), so the
+    //    service header can still drive it.
+    place xbee3-zigbee U_XBEE footprint="AmidalaV2:XB324Z8UTJ" vcc=U_3V3.out hand=#true \
+        note="builder's choice of through-hole XBee; plugs into the HDR_XBEE sockets" {
+        without supply
+        with reset-filter
+        ignore SPI_ATTN.net.rest reason="GPIO21 is only ever an input (the XBee's data-ready line); the bootmode block's 10 kΩ pull-up holds it high through reset"
+    }
+    place decouple C_XBEE_1U node=U_XBEE.VCC rail=U_XBEE.vcc value="1µF" anchor=U_XBEE.VCC \
+        note="Digi: 1 µF as near VCC (pin 1) as possible, beside the 47 pF"
+    place decouple C_XBEE_47P node=U_XBEE.VCC rail=U_XBEE.vcc value="47pF" anchor=U_XBEE.VCC \
+        note="Digi: 47 pF nearest VCC (pin 1)"
+    place bulk C_XBEE_BULK node=U_XBEE.VCC rail=U_XBEE.vcc value="10µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_XBEE.VCC note="Digi: 10 µF recommended"
+    circuit U_MCU.IO47 U_XBEE.SPI_SSEL name="XBEE_CS"
+    place pull-up R_XBEE_CS node=U_XBEE.SPI_SSEL rail=U_3V3.out value="10kΩ"
+    circuit U_XBEE.SPI_ATTN U_MCU.IO21 name="XBEE_ATTN"
+    place pull-down R_XBEE_DTR node=U_XBEE.DTR rail=U_3V3.out value="10kΩ" note="DTR low: never sleep"
+
+    // XBee service header: Digi requires DOUT, DIN, RTS and DTR for serial firmware updates and
+    // recovery (p. 46), so they come out to a 1x6 2.54 mm header for a 3.3 V USB-serial adapter
+    // and XCTU. Labels are the XBee's own: DIN is into the XBee (the adapter's TX).
+    place conn-1x6 J_XBEE_SVC footprint="Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-06P" lcsc=C492405 hand=#true value="XBEE SVC" \
+        note="XBee service: 1 GND, 2 DIN, 3 DOUT, 4 RTS, 5 DTR, 6 RESET (3.3 V only)"
+    circuit J_XBEE_SVC.2 U_XBEE.DIN name="XBEE_DIN"
+    circuit U_XBEE.DOUT J_XBEE_SVC.3 name="XBEE_DOUT"
+    circuit J_XBEE_SVC.4 U_XBEE.RTS name="XBEE_RTS"
+    circuit J_XBEE_SVC.5 U_XBEE.DTR name="XBEE_DTR"
+    circuit J_XBEE_SVC.6 "U_XBEE/reset-filter/Rrc.a"
+    nc U_XBEE.CTS U_XBEE.ON_SLEEP U_XBEE.ASSOCIATE U_XBEE.RSSI_PWM U_XBEE.PWM1 U_XBEE.AD0 \
+        note="spare XBee outputs and GPIO"
+    nc U_XBEE.RESERVED1 U_XBEE.RESERVED2 note="reserved: do not connect (p. 45)"
+
+    // ── SPI bus, microSD and the external SPI header ─────────────────────────────────────
+    // FSPI on its IO MUX pins (as on V1): MOSI GPIO11, SCK GPIO12, MISO GPIO13, shared by the
+    // XBee, the SD card and the header. MOSI and MISO have 10 kΩ pull-ups (the SD card's CMD and
+    // DAT0 need them in SPI mode); SCK has none.
+    circuit U_MCU.IO11 U_XBEE.SPI_MOSI U_SD.CMD R_EXT_MOSI name="SPI_MOSI"
+    circuit U_MCU.IO12 U_XBEE.SPI_CLK U_SD.CLK R_EXT_SCK name="SPI_SCK"
+    circuit U_MCU.IO13 U_XBEE.SPI_MISO U_SD.DAT0 R_EXT_MISO name="SPI_MISO"
+    place pull-up R_SPI_MOSI node=U_MCU.IO11 rail=U_3V3.out value="10kΩ" note="SD CMD pull-up"
+    place pull-up R_SPI_MISO node=U_MCU.IO13 rail=U_3V3.out value="10kΩ" note="SD DAT0 pull-up"
+
+    // microSD on +3V3, CS on GPIO10 (FSPICS0). DAT1 and DAT2 are unused in SPI mode and are
+    // pulled up, as SD cards require. Card detect is unused (no GPIO left), shield to GND.
+    place microsd-dm3at U_SD vdd=U_3V3.out
+    place decouple C_SD node=U_SD.VDD rail=U_SD.vdd value="100nF" anchor=U_SD.VDD
+    place bulk C_SD_BULK node=U_SD.VDD rail=U_SD.vdd value="10µF" footprint="Capacitor_SMD:C_0805_2012Metric" \
+        anchor=U_SD.VDD note="card insertion and write bursts"
+    circuit U_MCU.IO10 U_SD.DAT3 name="SD_CS"
+    place pull-up R_SD_CS node=U_SD.DAT3 rail=U_3V3.out value="10kΩ"
+    place pull-up R_SD_DAT1 node=U_SD.DAT1 rail=U_3V3.out value="10kΩ"
+    place pull-up R_SD_DAT2 node=U_SD.DAT2 rail=U_3V3.out value="10kΩ"
+    nc U_SD.DET_A U_SD.DET_B note="card detect unused: no GPIO left"
+
+    // External SPI header, JST-XH-6: 1 GND, 2 3.3V, 3 SCK, 4 MOSI, 5 MISO, 6 CS (GPIO3). 33 Ω in
+    // series on every line keeps a cable's ringing and a mis-plugged device off the shared bus.
+    // GPIO3 is the JTAG strap, ignored with the default eFuses; its 10 kΩ pull-up deselects the
+    // device through reset.
+    place jst-xh-6 J_SPI hand=#true note="SPI: 1 GND, 2 3.3V, 3 SCK, 4 MOSI, 5 MISO, 6 CS (3.3 V only)"
+    circuit U_3V3.out.rail J_SPI.2
+    place resistor R_EXT_SCK value="33Ω" intent=series
+    place resistor R_EXT_MOSI value="33Ω" intent=series
+    place resistor R_EXT_MISO value="33Ω" intent=series
+    place resistor R_EXT_CS value="33Ω" intent=series
+    circuit R_EXT_SCK.b J_SPI.3 name="EXT_SCK"
+    circuit R_EXT_MOSI.b J_SPI.4 name="EXT_MOSI"
+    circuit R_EXT_MISO.b J_SPI.5 name="EXT_MISO"
+    circuit U_MCU.IO3 R_EXT_CS name="EXT_CS_3V3"
+    circuit R_EXT_CS.b J_SPI.6 name="EXT_CS"
+    place pull-up R_EXT_CS_PU node=U_MCU.IO3 rail=U_3V3.out value="10kΩ"
+
+    // ── I/O and servos ───────────────────────────────────────────────────────────────────
+    // Inputs from off-board (GP1, GP2, hall, PPM): an ESD5Z3.3 clamp at the connector, then 1 kΩ
+    // in series. A 5 V signal plugged in by mistake then puts at most (5 - 3.3 - 0.5) / 1 kΩ
+    // ≈ 1.2 mA into the S3's clamp diode. The ESD5Z3.3 leaks up to 50 µA at 3.3 V, so at most
+    // 50 mV of error across the 1 kΩ on an analog reading (typically far less).
+
+    // GP1 (GPIO1, ADC1_CH0) and GP2 (GPIO2, ADC1_CH1), digital or analog, on JST-XH-3:
+    // 1 GND, 2 3.3V, 3 signal.
+    place jst-xh-3 J_GP1 hand=#true note="GP1: 1 GND, 2 3.3V, 3 signal (3.3 V only; analog on ADC1)"
+    circuit U_3V3.out.rail J_GP1.2
+    place esd5z3v3 D_GP1
+    place resistor R_GP1 value="1kΩ" intent=series
+    circuit J_GP1.3 D_GP1.b R_GP1 name="GP1"
+    circuit R_GP1.b U_MCU.IO1 name="GP1_3V3"
+    place jst-xh-3 J_GP2 hand=#true note="GP2: 1 GND, 2 3.3V, 3 signal (3.3 V only; analog on ADC1)"
+    circuit U_3V3.out.rail J_GP2.2
+    place esd5z3v3 D_GP2
+    place resistor R_GP2 value="1kΩ" intent=series
+    circuit J_GP2.3 D_GP2.b R_GP2 name="GP2"
+    circuit R_GP2.b U_MCU.IO2 name="GP2_3V3"
+
+    // Hall sensor (GPIO14), JST-XH-3: 1 GND, 2 +5V (the sensor's supply), 3 signal. The sensor's
+    // open-drain output is pulled to 3.3 V on this side of the 1 kΩ, with 10 nF to GND: the low
+    // level is 3.3 V × 1 kΩ / 11 kΩ = 0.30 V (VIL 0.25 × VDD = 0.83 V), rise τ = 11 kΩ × 10 nF
+    // = 110 µs, plenty for a dome's index magnet.
+    place jst-xh-3 J_HALL hand=#true note="Hall: 1 GND, 2 +5V, 3 signal (open-drain sensor)"
+    circuit Q_REV.SOURCE J_HALL.2
+    place esd5z3v3 D_HALL
+    place resistor R_HALL value="1kΩ" intent=series
+    circuit J_HALL.3 D_HALL.b R_HALL name="HALL"
+    circuit R_HALL.b U_MCU.IO14 name="HALL_3V3"
+    place pull-up R_HALL_PU node=U_MCU.IO14 rail=U_3V3.out value="10kΩ"
+    place filter C_HALL node=U_MCU.IO14 rail=U_3V3.out value="10nF"
+
+    // PPM in (GPIO15), JST-XH-3: 1 GND, 2 3.3V, 3 signal.
+    place jst-xh-3 J_PPM hand=#true note="PPM in: 1 GND, 2 3.3V, 3 signal (3.3 V only)"
+    circuit U_3V3.out.rail J_PPM.2
+    place esd5z3v3 D_PPM
+    place resistor R_PPM value="1kΩ" intent=series
+    circuit J_PPM.3 D_PPM.b R_PPM name="PPM"
+    circuit R_PPM.b U_MCU.IO15 name="PPM_3V3"
+
+    // Servos 1-4 (GPIO4-7): 2.54 mm 1x3 headers for standard servo plugs, 1 GND, 2 +5V,
+    // 3 signal. +5V comes from the WAGO input (never USB); the headers mostly carry PWM to motor
+    // controllers. Each signal has a 10 kΩ pull-down, so it idles low through reset (the
+    // power-up low glitch is the same level), and 220 Ω in series, limiting a short to GND or
+    // 5 V to about 15 mA.
+    place conn-1x3 J_SERVO1 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO1" \
+        note="Servo 1: 1 GND, 2 +5V, 3 signal"
+    circuit Q_REV.SOURCE J_SERVO1.2
+    place resistor R_SERVO1 value="220Ω" intent=series
+    place pull-down R_SERVO1_PD node=U_MCU.IO4 rail=U_3V3.out value="10kΩ"
+    circuit U_MCU.IO4 R_SERVO1 name="SERVO1_3V3"
+    circuit R_SERVO1.b J_SERVO1.3 name="SERVO1"
+    place conn-1x3 J_SERVO2 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO2" \
+        note="Servo 2: 1 GND, 2 +5V, 3 signal"
+    circuit Q_REV.SOURCE J_SERVO2.2
+    place resistor R_SERVO2 value="220Ω" intent=series
+    place pull-down R_SERVO2_PD node=U_MCU.IO5 rail=U_3V3.out value="10kΩ"
+    circuit U_MCU.IO5 R_SERVO2 name="SERVO2_3V3"
+    circuit R_SERVO2.b J_SERVO2.3 name="SERVO2"
+    place conn-1x3 J_SERVO3 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO3" \
+        note="Servo 3: 1 GND, 2 +5V, 3 signal"
+    circuit Q_REV.SOURCE J_SERVO3.2
+    place resistor R_SERVO3 value="220Ω" intent=series
+    place pull-down R_SERVO3_PD node=U_MCU.IO6 rail=U_3V3.out value="10kΩ"
+    circuit U_MCU.IO6 R_SERVO3 name="SERVO3_3V3"
+    circuit R_SERVO3.b J_SERVO3.3 name="SERVO3"
+    place conn-1x3 J_SERVO4 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO4" \
+        note="Servo 4: 1 GND, 2 +5V, 3 signal"
+    circuit Q_REV.SOURCE J_SERVO4.2
+    place resistor R_SERVO4 value="220Ω" intent=series
+    place pull-down R_SERVO4_PD node=U_MCU.IO7 rail=U_3V3.out value="10kΩ"
+    circuit U_MCU.IO7 R_SERVO4 name="SERVO4_3V3"
+    circuit R_SERVO4.b J_SERVO4.3 name="SERVO4"
+
+    // ── UI ───────────────────────────────────────────────────────────────────────────────
+    // Reset: a button from EN to GND across the module's 10 kΩ / 1 µF delay. BOOT: a button from
+    // GPIO0 to GND against its 10 kΩ pull-up; hold it through reset for download mode.
+    place push-button SW_RESET package=tact6x6 manufacturer="HYP (Hongyuan Precision)"
+    circuit U_MCU.EN SW_RESET J_PWR.2
+    place push-button SW_BOOT package=tact6x6 manufacturer="HYP (Hongyuan Precision)"
+    circuit U_MCU.IO0 SW_BOOT J_PWR.2
+
+    // Status LED on GPIO46, lit by driving the pin high: 1 kΩ then a green LED to GND, about
+    // (3.3 - 2.0) / 1 kΩ = 1.3 mA. GPIO46 is a strap that must not be high at reset; the LED and
+    // resistor to GND, with its internal pull-down, keep it low.
+    place led D_STATUS value=green manufacturer="Lite-On" mpn="LTST-C170KGKT" lcsc=C98221
+    place resistor R_STATUS value="1kΩ" intent=series
+    circuit U_MCU.IO46 R_STATUS D_STATUS J_PWR.2
+    set R_STATUS.b net.name "STATUS_LED"
+
+    // ── Audio ────────────────────────────────────────────────────────────────────────────
+    // PCM5102A on I2S: BCK GPIO16, LRCK GPIO17, DIN GPIO18. SCK is tied low, so its PLL makes
+    // the system clock from BCK (3-wire I2S). FMT low (I2S), FLT low (normal latency), DEMP low.
+    // XSMT is GPIO45 with a 10 kΩ pull-down: the DAC stays soft-muted until firmware un-mutes
+    // it, and the strap reads low at reset (±10 µA leakage puts at most 0.1 V on 10 kΩ).
+    //
+    // Noise: AVDD and CPVDD come from their own AP2112K-3.3 on VSYS, away from the S3's Wi-Fi
+    // current pulses on +3V3; DVDD (the logic inputs' reference) is on +3V3. Each supply has
+    // 100 nF + 10 µF at its pin. Layout: the DAC, its LDO and the jack go in a quiet corner, away
+    // from the WAGO, the servo headers and the antenna, with no high-current returns under them.
+    place ap2112k3v3 U_AUDIO_LDO in=U_3V3.in
+    set U_AUDIO_LDO.out.rail net.name "AUDIO_3V3"
+    place pcm5102a U_DAC avdd=U_AUDIO_LDO.out cpvdd=U_AUDIO_LDO.out dvdd=U_3V3.out
+    place decouple C_DAC_AVDD node=U_DAC.AVDD rail=U_DAC.avdd value="100nF" anchor=U_DAC.AVDD
+    place bulk C_DAC_AVDD_BULK node=U_DAC.AVDD rail=U_DAC.avdd value="10µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_DAC.AVDD
+    place decouple C_DAC_CPVDD node=U_DAC.CPVDD rail=U_DAC.cpvdd value="100nF" anchor=U_DAC.CPVDD
+    place bulk C_DAC_CPVDD_BULK node=U_DAC.CPVDD rail=U_DAC.cpvdd value="10µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_DAC.CPVDD
+    place decouple C_DAC_DVDD node=U_DAC.DVDD rail=U_DAC.dvdd value="100nF" anchor=U_DAC.DVDD
+    place bulk C_DAC_DVDD_BULK node=U_DAC.DVDD rail=U_DAC.dvdd value="10µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_DAC.DVDD
+    place decouple C_DAC_LDOO node=U_DAC.LDOO rail=U_DAC.dvdd value="100nF" anchor=U_DAC.LDOO \
+        note="internal 1.8 V LDO output: 0.1 µF (SLAS859C §11)"
+    // Charge pump: 2.2 µF flying capacitor CAPP-CAPM and 2.2 µF on VNEG (application figure, p. 26).
+    place capacitor C_DAC_FLY value="2.2µF" footprint="Capacitor_SMD:C_0805_2012Metric" \
+        note="charge pump flying capacitor, beside CAPP/CAPM"
+    circuit U_DAC.CAPP C_DAC_FLY U_DAC.CAPM
+    place decouple C_DAC_VNEG node=U_DAC.VNEG rail=U_DAC.cpvdd value="2.2µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_DAC.VNEG note="charge pump -3.3 V rail"
+    circuit U_MCU.IO16 U_DAC.BCK name="I2S_BCLK"
+    circuit U_MCU.IO17 U_DAC.LRCK name="I2S_LRCK"
+    circuit U_MCU.IO18 U_DAC.DIN name="I2S_DOUT"
+    circuit U_MCU.IO45 U_DAC.XSMT name="AUDIO_MUTE_N"
+    place pull-down R_DAC_MUTE node=U_DAC.XSMT rail=U_3V3.out value="10kΩ" \
+        note="soft-mute until firmware; holds the GPIO45 strap low"
+
+    // Output filter per channel (application figure, p. 26): 470 Ω then 2.2 nF NP0 to GND,
+    // -3 dB at 154 kHz. The 470 Ω forms a divider with the load: -0.4 dB into 10 kΩ (a typical
+    // amplifier input), -3.4 dB into the PCM5102A's 1 kΩ minimum load.
+    place resistor R_AUD_L value="470Ω" intent=series
+    place resistor R_AUD_R value="470Ω" intent=series
+    circuit U_DAC.OUTL R_AUD_L
+    circuit U_DAC.OUTR R_AUD_R
+    place filter C_AUD_L node=R_AUD_L.b rail=U_DAC.avdd value="2.2nF"
+    place filter C_AUD_R node=R_AUD_R.b rail=U_DAC.avdd value="2.2nF"
+
+    // Line out on a 3.5 mm jack and a JST-XH-3 (1 L, 2 GND, 3 R), in parallel. Their ground,
+    // AUDIO_GND, reaches GND through R_LIFT (10 Ω) with C_LIFT (100 nF) across it: an
+    // amplifier grounded elsewhere in the droid then closes its ground loop through 10 Ω rather
+    // than through this board's ground plane, while RF still sees a short. Into a 10 kΩ input
+    // the 10 Ω costs 0.01 dB. For a direct tie, fit 0 Ω in R_LIFT's place.
+    place pj-327a J_LINE value="PJ-327A 6x12.2mm SMD"
+    place jst-xh-3 J_LINE_HDR hand=#true note="line out: 1 L, 2 GND, 3 R"
+    circuit R_AUD_L.b J_LINE.TIP J_LINE_HDR.1 name="LINE_L"
+    circuit R_AUD_R.b J_LINE.RING J_LINE_HDR.3 name="LINE_R"
+    nc J_LINE.TIP_SW note="plug-detect switch unused"
+    place resistor R_LIFT value="10Ω" note="line-out ground lift; fit 0 Ω here for a direct tie"
+    place capacitor C_LIFT value="100nF" note="RF bypass across R_LIFT"
+    circuit J_LINE.SLEEVE J_LINE_HDR.2 R_LIFT.a C_LIFT.a name="AUDIO_GND"
+    circuit R_LIFT.b C_LIFT.b J_PWR.2
+    circuit U_DAC.SCK U_DAC.FMT U_DAC.FLT U_DAC.DEMP J_PWR.2
+
     // ── Ground ───────────────────────────────────────────────────────────────────────────
     circuit J_PWR.2 U_3V3.GND J_USB.GND J_UART0.1 J_UART1.1 J_UART2.1 J_I2C.1 F_CAN_GND.2 \
-        name="GND"
+        J_XBEE_SVC.1 U_SD.SHIELD J_SPI.1 J_GP1.1 J_GP2.1 J_HALL.1 J_PPM.1 \
+        J_SERVO1.1 J_SERVO2.1 J_SERVO3.1 J_SERVO4.1 \
+        D_GP1.a D_GP2.a D_HALL.a D_PPM.a name="GND"
 
     // ── Loose parts (BOM only) ───────────────────────────────────────────────────────────
     // Ordered with the board, fitted by hand, not placed by the assembler. Without a shunt on a
@@ -345,4 +676,6 @@ design amidala_v2 {
     place jumper-shunt SH_VIO_UART2 hand=#true note="For J_VIO_UART2: 1-2 = 3.3 V, 2-3 = 5 V"
     place jumper-shunt SH_VIO_I2C hand=#true note="For J_VIO_I2C: 1-2 = 3.3 V, 2-3 = 5 V (also the header's pin 2)"
     place jumper-shunt SH_TERM hand=#true note="For J_TERM: fit on the boards at the ends of the CAN bus only"
+    place xbee-socket HDR_XBEE1 hand=#true note="XBee socket, pins 1-10 row"
+    place xbee-socket HDR_XBEE2 hand=#true note="XBee socket, pins 11-20 row"
 }
