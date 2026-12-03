@@ -32,7 +32,7 @@ design amidala_shield {
     // held high at reset. `stackup check` reports it as unverifiable because GPIO16 can drive
     // the net. Enabling the ESP32's internal pull-up broke XBee cold boot (issue #185), so the
     // fix is a resistor in the next board revision.
-    place xbee3-zigbee XBee3 designator="XBee3" footprint="Xbee3:XB324Z8UTJ" value="XB3-24Z8UT-J" {
+    place xbee3-zigbee XBee3 designator="XBee3" footprint="AmidalaShield:XB324Z8UTJ" value="XB3-24Z8UT-J" {
         without supply     // the board's own C2–C7 decouple the 3.3 V rail
         without bootmode   // see above: rev 1.2 has no SPI_ATTN pull-up
     }

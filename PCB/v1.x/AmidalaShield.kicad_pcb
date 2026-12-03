@@ -2581,9 +2581,20 @@
 			(uuid "2c7c2d78-97f9-457c-800f-a8dbfa59bb9b")
 		)
 		(embedded_fonts no)
-		(model "XB3-24Z8UT-J.stp"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.00mm.3dshapes/PinSocket_1x10_P2.00mm_Vertical.step"
 			(offset
-				(xyz 11.02000029 -6.099999813 2.749999959)
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.00mm.3dshapes/PinSocket_1x10_P2.00mm_Vertical.step"
+			(offset
+				(xyz 22 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
