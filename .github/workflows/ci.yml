@@ -11,19 +11,26 @@ jobs:
   # PRs only run the jobs relevant to what they change: a PCB-only PR skips
   # the firmware tests and builds, a firmware-only PR skips the Stackup check.
   # Pushes to main always run everything. Editing this workflow counts as both.
-  # Outputs are 'true'/'false' with the push-to-main override already applied.
+  # `firmware` is 'true'/'false' with the push-to-main override already applied.
+  #
+  # `pcb_versions` is a JSON list of the hardware versions (PCB/<version>/) to
+  # check: those a PR touched, or every version when the PR changes something
+  # they all share (ci/, manifest.kdl, this workflow) and on pushes to main.
+  # Only versions with a Stackup design (PCB/<version>/stackup/board.kdl) are
+  # listed, so a version folder with no design yet is never checked.
   changes:
     name: Detect Changed Areas
     runs-on: ubuntu-latest
     outputs:
       firmware: ${{ github.event_name != 'pull_request' || steps.filter.outputs.firmware == 'true' }}
-      pcb: ${{ github.event_name != 'pull_request' || steps.filter.outputs.pcb == 'true' }}
+      pcb_versions: ${{ steps.pcb.outputs.versions }}
     steps:
       - uses: actions/checkout@v7
 
       - uses: dorny/paths-filter@v3
         id: filter
         with:
+          list-files: json
           filters: |
             firmware:
               - 'src/**'
@@ -38,9 +45,28 @@ jobs:
               - '.github/workflows/ci.yml'
             pcb:
               - 'PCB/**'
+            pcb_shared:
               - 'ci/**'
               - 'manifest.kdl'
               - '.github/workflows/ci.yml'
+
+      - name: List the PCB versions to check
+        id: pcb
+        env:
+          EVENT: ${{ github.event_name }}
+          SHARED: ${{ steps.filter.outputs.pcb_shared }}
+          FILES: ${{ steps.filter.outputs.pcb_files }}
+        run: |
+          designs=$( (ls PCB/*/stackup/board.kdl 2>/dev/null || true) | cut -d/ -f2 | sort -u)
+          if [ "$EVENT" != pull_request ] || [ "$SHARED" = true ]; then
+            versions=$designs
+          else
+            changed=$(echo "${FILES:-[]}" | jq -r '.[]' | cut -d/ -f2 | sort -u)
+            versions=$(comm -12 <(echo "$designs") <(echo "$changed"))
+          fi
+          json=$(printf '%s\n' $versions | jq -R . | jq -sc 'map(select(length > 0))')
+          echo "PCB versions to check: $json"
+          echo "versions=$json" >> "$GITHUB_OUTPUT"
 
   # ── Native unit tests + coverage ──────────────────────────────────────────
   # Runs on macOS so the -isysroot path in platformio.ini matches CI and local
@@ -107,20 +133,26 @@ jobs:
           retention-days: 30
 
   # ── Stackup hardware design ───────────────────────────────────────────────
-  # The V1 shield's electrical design is PCB/v1.x/stackup/board.kdl (Stackup KDL), not
+  # Runs once per hardware version listed by `changes` (PCB/<version>/). Each
+  # version's electrical design is PCB/<version>/stackup/board.kdl (Stackup KDL), not
   # KiCad schematics. This checks the design with the Cargo-locked Stackup CLI
   # (ci/stackup, pinned with the parts library in manifest.kdl), then fails if
   # syncing the committed PCB from the design would change it — so the KDL and
-  # PCB/v1.x/AmidalaShield.kicad_pcb can't drift apart. The sync check applies the
+  # the version's KiCad PCB (the .kicad_pcb named by its .stackup_sch sidecar) can't
+  # drift apart. A version with a design but no linked PCB yet gets the design check only. The sync check applies the
   # Stackup KiCad plugin to the board in memory with KiCad 10's Python and
   # never saves. No `stackup bom` step yet: the parts carry no MPNs (neither
   # did the KiCad schematics), so it would fail on every part.
   stackup:
-    name: Stackup Design + PCB Sync
+    name: Stackup Design + PCB Sync (${{ matrix.version }})
     needs: changes
-    if: needs.changes.outputs.pcb == 'true'
+    if: needs.changes.outputs.pcb_versions != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(needs.changes.outputs.pcb_versions) }}
 
     steps:
       - uses: actions/checkout@v7
@@ -136,7 +168,25 @@ jobs:
         run: rustup toolchain install 1.96.0 --profile minimal
 
       - name: Check Stackup design
-        run: cargo +1.96.0 run --locked --manifest-path ci/stackup/Cargo.toml -- check PCB/v1.x/stackup/board.kdl --locked
+        run: cargo +1.96.0 run --locked --manifest-path ci/stackup/Cargo.toml -- check PCB/${{ matrix.version }}/stackup/board.kdl --locked
+
+      # The PCB is the .kicad_pcb beside the .stackup_sch sidecar that links it to the design.
+      # No sidecar yet means the version has no PCB to keep in sync, so the KiCad steps skip.
+      - name: Find the linked PCB
+        id: board
+        env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          sidecars=(PCB/"$VERSION"/*.stackup_sch)
+          if [ ! -e "${sidecars[0]}" ]; then
+            echo "No .stackup_sch in PCB/$VERSION: design check only."
+            exit 0
+          fi
+          if [ "${#sidecars[@]}" -ne 1 ]; then
+            echo "::error::PCB/$VERSION has more than one .stackup_sch: ${sidecars[*]}"
+            exit 1
+          fi
+          echo "pcb=${sidecars[0]%.stackup_sch}.kicad_pcb" >> "$GITHUB_OUTPUT"
 
       # Only what the sync check needs: pcbnew and its Python module (`kicad`) and the stock
       # footprints (`kicad-footprints`, in case the plugin has to load one). `--install-recommends`
@@ -153,18 +203,21 @@ jobs:
       # A PR can restore main's cache, but main can't restore a PR's.
       # ImageOS is a runner environment variable, not in the `env` context.
       - name: Read runner image
+        if: steps.board.outputs.pcb != ''
         id: image
         run: echo "os=${ImageOS}" >> "$GITHUB_OUTPUT"
 
       - name: Restore KiCad package cache
+        if: steps.board.outputs.pcb != ''
         id: cache
         uses: actions/cache/restore@v6
         with:
           path: ~/apt-cache
-          key: kicad-apt-${{ steps.image.outputs.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: kicad-apt-${{ steps.image.outputs.os }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.version }}
           restore-keys: kicad-apt-${{ steps.image.outputs.os }}-
 
       - name: Install KiCad 10
+        if: steps.board.outputs.pcb != ''
         id: install
         timeout-minutes: 20
         run: ci/install_kicad.sh ~/apt-cache
@@ -174,7 +227,7 @@ jobs:
       # Half-downloaded files in partial/ stay; apt resumes them. apt also leaves root-owned files
       # the cache action can't read.
       - name: Prepare the package cache for saving
-        if: always() && steps.cache.outcome == 'success' && steps.install.outputs.changed != 'false'
+        if: always() && steps.board.outputs.pcb != '' && steps.cache.outcome == 'success' && steps.install.outputs.changed != 'false'
         run: |
           running() { pgrep -x apt-get || pgrep -f '^/usr/lib/apt/methods/'; } > /dev/null
           sudo pkill -x apt-get || true
@@ -185,15 +238,18 @@ jobs:
           sudo chown -R "$USER" ~/apt-cache
 
       - name: Save KiCad package cache
-        if: always() && steps.cache.outcome == 'success' && steps.install.outputs.changed != 'false'
+        if: always() && steps.board.outputs.pcb != '' && steps.cache.outcome == 'success' && steps.install.outputs.changed != 'false'
         uses: actions/cache/save@v6
         with:
           path: ~/apt-cache
           key: ${{ steps.cache.outputs.cache-primary-key }}
 
       - name: Check PCB sync
+        if: steps.board.outputs.pcb != ''
+        env:
+          PCB: ${{ steps.board.outputs.pcb }}
         run: |
-          /usr/bin/python3 ci/check_pcb_sync.py PCB/v1.x/AmidalaShield.kicad_pcb \
+          /usr/bin/python3 ci/check_pcb_sync.py "$PCB" \
             --stackup ci/stackup/target/debug/amidala-stackup-check \
             --plugin-dir stackup-tool/kicad-plugin
 
