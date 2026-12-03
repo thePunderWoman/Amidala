@@ -515,10 +515,12 @@ part xbee-socket {
 // ── SPI peripherals ─────────────────────────────────────────────────────────────────────────
 
 // Hirose DM3AT-SF-PEJM5: push-push microSD socket with card detect, the same socket as V1 (built
-// and working). Contacts 1-8 are the microSD standard's (1 DAT2, 2 DAT3/CD, 3 CMD, 4 VDD, 5 CLK,
-// 6 VSS, 7 DAT0, 8 DAT1); 9 and 10 are the detect switch. KiCad's Hirose footprint names the four
-// shell tabs SH (V1's part mapped them to a pad 11 the footprint doesn't have). Hirose's drawing
-// would not download (2026-12-03): pad positions are KiCad's footprint, unconfirmed against it.
+// and working). Hirose DM3 catalog p. 3 (../datasheets/Hirose.pdf): contacts #1 DAT2, #2 CD/DAT3,
+// #3 CMD, #4 VDD, #5 CLK, #6 VSS, #7 DAT0, #8 DAT1, 0.7 x 1.2 mm pads at 1.1 mm pitch; card
+// detect switch B (pad 9, beside #8) and A (pad 10, left side), open with no card; body 13.85 mm
+// wide. KiCad's footprint matches that pattern and names the four shell tabs SH (V1's part mapped
+// them to a pad 11 the footprint doesn't have). Layout: the pattern's hatched areas under the
+// socket must carry no traces.
 part microsd-dm3at {
     symbol "Connector:Micro_SD_Card_Det_Hirose_DM3AT"
     reference J
