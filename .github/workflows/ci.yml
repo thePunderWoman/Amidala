@@ -129,7 +129,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: stackup-eda/stackup
-          ref: v0.2.0
+          ref: v0.3.0
           path: stackup-tool
 
       - name: Install Rust 1.96

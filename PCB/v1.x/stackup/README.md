@@ -27,9 +27,9 @@ Commit the synced PCB together with the KDL change. CI checks the design with th
 in `ci/stackup/` and fails if syncing would change the committed PCB. Each footprint records the
 `board.kdl` line it came from, so even a change that only moves lines needs a resync.
 
-Install the same CLI version CI uses with `cargo install stackup-eda --version 0.2.0 --locked`, and
+Install the same CLI version CI uses with `cargo install stackup-eda --version 0.3.0 --locked`, and
 the KiCad plugin from a checkout of [stackup-eda/stackup](https://github.com/stackup-eda/stackup)
-at `v0.2.0` with `python3 kicad-plugin/install.py`.
+at `v0.3.0` with `python3 kicad-plugin/install.py`.
 
 ## Known gaps carried over from the schematics
 
