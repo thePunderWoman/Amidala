@@ -1,0 +1,450 @@
+                                                                                            Share Feedback                     DATA SHEET
+                                                                                            Your Opinion Matters          www.onsemi.com
+
+
+Zener Voltage Regulators
+500 mW SOD−123 Surface Mount
+                                                                                                               SOD−123
+MMSZ52xxxT1G Series,                                                                                           CASE 425
+                                                                                                               STYLE 1
+SZMMSZ52xxxT1G Series
+  Three complete series of Zener diodes are offered in the convenient,                                 1                        2
+surface mount plastic SOD−123 package. These devices provide                                        Cathode                   Anode
+a convenient alternative to the leadless 34−package style. Zener
+voltage in this series are specified with device junction in thermal                                   MARKING DIAGRAM
+equilibrium.
+
+Features                                                                                                             XXMG
+                                                                                                          1
+                                                                                                                       G
+• 500 mW Rating on FR−4 or FR−5 Board
+• Wide Zener Reverse Voltage Range − 2.4 V to 110 V @ Thermal
+  Equilibrium*                                                                                   XX     = Device Code (Refer to page 3)
+• Package Designed for Optimal Automated Board Assembly                                          M      = Date Code
+                                                                                                 G      = Pb−Free Package
+• Small Package Size for High Density Applications
+                                                                                                (Note: Microdot may be in either location)
+• General Purpose, Medium Current
+• ESD Rating of Class 3 (> 16 kV) per Human Body Model                                             ORDERING INFORMATION
+• SZ Prefix for Automotive and Other Applications Requiring Unique
+  Site and Control Change Requirements; AEC−Q101 Qualified and                                 Device             Package          Shipping†
+  PPAP Capable                                                                          MMSZ52xxBT1G,            SOD−123            3,000 /
+                                                                                        SZMMSZ52xxBT1G           (Pb−Free)        Tape & Reel
+• These are Pb−Free Devices
+                                                                                        MMSZ52xxCT1G,            SOD−123            3,000 /
+Mechanical Characteristics:                                                             SZMMSZ52xxCT1G           (Pb−Free)        Tape & Reel
+CASE: Void-free, transfer-molded, thermosetting plastic case                            MMSZ52xxBT3G,            SOD−123            10,000 /
+FINISH: Corrosion resistant finish, easily solderable                                   SZMMSZ52xxBT3G           (Pb−Free)        Tape & Reel
+MAXIMUM CASE TEMPERATURE FOR SOLDERING PURPOSES:                                        MMSZ52xxCT3G,            SOD−123            10,000 /
+  260°C for 10 Seconds                                                                  SZMMSZ52xxCT3G           (Pb−Free)        Tape & Reel
+POLARITY: Cathode indicated by polarity band
+                                                                                        †For information on tape and reel specifications,
+FLAMMABILITY RATING: UL 94 V−0                                                           including part orientation and tape sizes, please
+                                                                                         refer to our Tape and Reel Packaging Specifications
+                                                                                         Brochure, BRD8011/D.
+MAXIMUM RATINGS
+                     Rating                        Symbol        Max            Units         DEVICE MARKING INFORMATION
+ Total Power Dissipation on FR−5 Board,              PD                                 See specific marking information in the device marking
+   (Note 1) @ TL = 75°C                                          500             mW     column of the Electrical Characteristics table on page 3 of
+   Derated above 75°C                                            6.7            mW/°C   this data sheet.
+
+ Thermal Resistance, Junction−to−Ambient            RqJA         340            °C/W
+ (Note 2)
+
+ Thermal Resistance, Junction−to−Lead               RqJL         150            °C/W
+ (Note 2)
+
+ Junction and Storage Temperature Range            TJ, Tstg   −55 to +150        °C
+Stresses exceeding those listed in the Maximum Ratings table may damage the
+device. If any of these limits are exceeded, device functionality should not be
+assumed, damage may occur and reliability may be affected.
+1. FR−5 = 3.5 X 1.5 inches, using the minimum recommended footprint.
+2. Thermal Resistance measurement obtained via infrared Scan Method.
+*For additional info on thermal equilibrium, please download, onsemi TVS/Zener
+ Theory and Design Considerations Handbook, HBD854/D.
+
+
+
+
+© Semiconductor Components Industries, LLC, 2015                            1                                       Publication Order Number:
+March, 2024 − Rev. 17                                                                                                        MMSZ5221BT1/D
+                            MMSZ52xxxT1G Series, SZMMSZ52xxxT1G Series
+
+ELECTRICAL CHARACTERISTICS (TA = 25°C unless                                  I
+otherwise noted, VF = 0.95 V Max. @ IF = 10 mA)
+                                                                         IF
+ Symbol                     Parameter
+   VZ     Reverse Zener Voltage @ IZT
+   IZT    Reverse Current
+  ZZT     Maximum Zener Impedance @ IZT                       VZ VR
+                                                                                                V
+                                                                              IR VF
+   IZK    Reverse Current                                                     IZT
+  ZZK     Maximum Zener Impedance @ IZK
+   IR     Reverse Leakage Current @ VR
+   VR     Reverse Voltage
+   IF     Forward Current
+   VF     Forward Voltage @ IF                                    Zener Voltage Regulator
+
+
+
+
+                                             www.onsemi.com                           Share Feedback
+                                                   2                                  Your Opinion Matters
+                             MMSZ52xxxT1G Series, SZMMSZ52xxxT1G Series
+
+5% TOLERANCE FG ELECTRICAL CHARACTERISTICS (TA = 25°C unless otherwise noted, VF = 0.9 V Max. @ IF = 10 mA)
+                                                                                                                        Leakage Cur-
+                                              Zener Voltage (Notes 3 and 4)            Zener Impedance (Note 5)             rent
+                                                   VZ (Volts)             @ IZT      ZZT @ IZT        ZZK @ IZK            IR @ VR
+                              Device
+         Device*              Marking       Min       Nom        Max       mA            W           W       mA           mA      Volts
+ MMSZ5221BT1G                    C1         2.28       2.4       2.52       20          30         1200      0.25        100         1
+ MMSZ5222BT1G                    C2         2.38       2.5       2.63       20          30         1250      0.25        100         1
+ MMSZ5223BT1G                    C3         2.57       2.7       2.84       20          30         1300      0.25        75          1
+ MMSZ5224BT1G                    C4         2.66       2.8       2.94       20          30         1400      0.25        75          1
+ MMSZ5225BT1G                    C5         2.85       3.0       3.15       20          29         1600      0.25        50          1
+ MMSZ5226BT1G                    D1         3.14       3.3       3.47       20          28         1600      0.25         25         1
+ MMSZ5227BT1G                    D2         3.42       3.6       3.78       20          24         1700      0.25         15         1
+ MMSZ5228BT1G                    D3         3.71       3.9       4.10       20          23         1900      0.25         10         1
+ MMSZ5229BT1G                    D4         4.09       4.3       4.52       20          22         2000      0.25         5          1
+ MMSZ5230BT1G                    D5         4.47       4.7       4.94       20          19         1900      0.25         5          2
+ MMSZ5231BT1G                    E1         4.85       5.1       5.36       20          17         1600      0.25          5        2
+ MMSZ5232BT1G                    E2         5.32       5.6       5.88       20          11         1600      0.25          5        3
+ MMSZ5233BT1G                    E3         5.70       6.0       6.30       20           7         1600      0.25          5       3.5
+ MMSZ5234BT1G                    E4         5.89       6.2       6.51       20           7         1000      0.25          5        4
+ MMSZ5235BT1G                    E5         6.46       6.8       7.14       20           5         750       0.25          3        5
+ MMSZ5236BT1G                    F1         7.13       7.5      7.88        20          6           500      0.25          3        6
+ MMSZ5237BT1G                    F2         7.79       8.2      8.61        20          8           500      0.25          3       6.5
+ MMSZ5238BT1G                    F3         8.27       8.7      9.14        20          8           600      0.25          3       6.5
+ MMSZ5239BT1G                    F4         8.65       9.1      9.56        20          10          600      0.25          3        7
+ MMSZ5240BT1G                    F5         9.50       10       10.50       20          17          600      0.25          3        8
+ MMSZ5241BT1G                    H1        10.45       11       11.55       20          22          600      0.25          2       8.4
+ MMSZ5242BT1G/T3G                H2        11.40       12       12.60       20          30          600      0.25          1       9.1
+ MMSZ5243BT1G                    H3        12.35       13       13.65       9.5         13          600      0.25         0.5      9.9
+ MMSZ5244BT1G                    H4        13.30       14       14.70       9.0         15          600      0.25         0.1      10
+ MMSZ5245BT1G                    H5        14.25       15       15.75       8.5         16          600      0.25         0.1      11
+ MMSZ5246BT1G                    J1        15.20       16       16.80       7.8         17          600      0.25         0.1      12
+ MMSZ5247BT1G                    J2        16.15       17       17.85       7.4         19          600      0.25         0.1      13
+ MMSZ5248BT1G                    J3        17.10       18       18.90       7.0         21          600      0.25         0.1      14
+ MMSZ5249BT1G                    J4        18.05       19       19.95       6.6         23          600      0.25         0.1      14
+ MMSZ5250BT1G                    J5        19.00       20       21.00       6.2         25          600      0.25         0.1      15
+ MMSZ5251BT1G                    K1        20.90       22       23.10       5.6         29          600      0.25         0.1      17
+ MMSZ5252BT1G                    K2        22.80       24       25.20       5.2         33          600      0.25         0.1      18
+ MMSZ5253BT1G                    K3        23.75       25       26.25       5.0         35          600      0.25         0.1      19
+ MMSZ5254BT1G/T3G                K4        25.65       27       28.35       4.6         41          600      0.25         0.1      21
+ MMSZ5255BT1G                    K5        26.60       28       29.40       4.5         44          600      0.25         0.1      21
+ MMSZ5256BT1G                   M1         28.50       30       31.50       4.2         49          600      0.25         0.1      23
+ MMSZ5257BT1G                   M2         31.35       33       34.65       3.8         58          700      0.25         0.1      25
+ MMSZ5258BT1G/T3G               M3         34.20       36       37.80       3.4         70          700      0.25         0.1      27
+ MMSZ5259BT1G                   M4         37.05       39       40.95       3.2         80          800      0.25         0.1      30
+ MMSZ5260BT1G                   M5         40.85       43       45.15       3.0         93          900      0.25         0.1      33
+ MMSZ5261BT1G                    N1        44.65       47       49.35       2.7         105        1000      0.25         0.1      36
+ MMSZ5262BT1G                    N2        48.45       51       53.55       2.5         125        1100      0.25         0.1      39
+ MMSZ5263BT1G                    N3        53.20       56       58.80       2.2         150        1300      0.25         0.1      43
+ MMSZ5264BT1G                    N4        57.00       60       63.00       2.1         170        1400      0.25         0.1      46
+ MMSZ5265BT1G                    N5        58.90       62       65.10       2.0         185        1400      0.25         0.1      47
+ MMSZ5266BT1G                    P1        64.60       68       71.40       1.8         230        1600      0.25         0.1      52
+ MMSZ5267BT1G                    P2        71.25       75       78.75       1.7         270        1700      0.25         0.1      56
+ MMSZ5268BT1G                    P3        77.90       82       86.10       1.5         330        2000      0.25         0.1      62
+ MMSZ5269BT1G                    P4        82.65       87       91.35       1.4         370        2200      0.25         0.1      68
+ MMSZ5270BT1G                    P5        86.45       91       95.55       1.4         400        2300      0.25         0.1      69
+ MMSZ5272BT1G/T3G                R2        104.5      110       115.5       1.1         750        3000      0.25         0.1      84
+*Includes SZ-prefix devices where applicable.
+3. “B” Suffix Type numbers shown have a standard tolerance of ±5% on the nominal Zener voltages.
+4. Nominal Zener voltage is measured with the device junction in thermal equilibrium at TL = 30°C ±1°C.
+5. ZZT and ZZK are measured by dividing the AC voltage drop across the device by the ac current applied.
+    The specified limits are for IZ(AC) = 0.1 IZ(dc) with the AC frequency = 1 kHz.
+
+
+                                                         www.onsemi.com                                             Share Feedback
+                                                                   3                                                Your Opinion Matters
+                             MMSZ52xxxT1G Series, SZMMSZ52xxxT1G Series
+
+2% TOLERANCE FG ELECTRICAL CHARACTERISTICS (TA = 25°C unless otherwise noted, VF = 0.9 V Max. @ IF = 10 mA)
+                                                                                                                        Leakage Cur-
+                                              Zener Voltage (Notes 6 and 7)            Zener Impedance (Note 8)             rent
+                                                   VZ (Volts)             @ IZT      ZZT @ IZT        ZZK @ IZK            IR @ VR
+                              Device
+         Device*              Marking       Min       Nom        Max       mA            W           W       mA           mA      Volts
+ MMSZ5226CT1G                    TD        3.234       3.3      3.366       20          28         1600      0.25         25         1
+ MMSZ5231CT1G                   TG         4.998       5.1      5.202       20          17         1600      0.25          5         2
+ MMSZ5232CT1G                    TH        5.488       5.6      5.712       20          11         1600      0.25          5         3
+ MMSZ5245CT1G                    TK        14.70       15       15.30       8.5         16          600      0.25         0.1        11
+ MMSZ5248CT1G                    TL        17.64       18       18.36       7.0         21          600      0.25         0.1      14
+ MMSZ5250CT1G                    TN        19.60       20       20.40       6.2         25          600      0.25         0.1      15
+ MMSZ5252CT1G                   TQ         23.52       24       24.48       5.2         33          600      0.25         0.1      18
+ MMSZ5256CT1G                   TW         29.40       30       30.60       4.2         49          600      0.25         0.1      23
+ MMSZ5258CT1G                    TX        35.28       36       36.72       3.4         70          700      0.25         0.1      27
+6. “C” Suffix Type numbers shown have a standard tolerance of ±2% on the nominal Zener voltages.
+7. Nominal Zener voltage is measured with the device junction in thermal equilibrium at TL = 30°C ±1°C.
+8. ZZT and ZZK are measured by dividing the AC voltage drop across the device by the ac current applied.
+    The specified limits are for IZ(AC) = 0.1 IZ(dc) with the AC frequency = 1 kHz.
+*Includes SZ-prefix devices where applicable.
+
+
+
+
+                                                         www.onsemi.com                                             Share Feedback
+                                                                   4                                                Your Opinion Matters
+                                                                        MMSZ52xxxT1G Series, SZMMSZ52xxxT1G Series
+
+                                                                                             TYPICAL CHARACTERISTICS
+
+
+
+
+  qVZ, TEMPERATURE COEFFICIENT (mV/°C)                                                                               qVZ, TEMPERATURE COEFFICIENT (mV/°C)
+                                          8                                                                                                       1000
+                                          7                                                                                                                            TYPICAL TC VALUES
+                                                     TYPICAL TC VALUES
+                                                                                                                                                                       FOR MMSZ52xxBT1G SERIES,
+                                          6          FOR MMSZ52xxBT1G SERIES,
+                                                                                                                                                                       SZMMSZ52xxBT1G SERIES
+                                          5          SZMMSZ52xxBT1G SERIES
+                                                                                                                                                            100
+                                          4                                                 VZ @ IZT
+                                          3
+                                          2                                                                                                                                                        VZ @ IZT
+                                          1
+                                                                                                                                                            10
+                                          0
+                                         −1
+                                         −2
+                                         −3                                                                                                                  1
+                                               2       3       4    5   6    7    8   9   10              11   12                                             10                                       100                200
+                                                               VZ, NOMINAL ZENER VOLTAGE (V)                                                                                   VZ, NOMINAL ZENER VOLTAGE (V)
+
+                                                             Figure 1. Temperature Coefficients                                                                            Figure 2. Temperature Coefficients
+                                                           (Temperature Range − 55°C to +150°C)                                                                          (Temperature Range − 55°C to +150°C)
+
+
+                                         1.2                                                                                            1000
+
+
+
+
+PD, POWER DISSIPATION (WATTS)                                                                                        Ppk, PEAK SURGE POWER (WATTS)
+                                                                                                                                                                                                   RECTANGULAR
+                                         1.0
+                                                                                                                                                                                                   WAVEFORM, TA = 25°C
+
+                                         0.8                        PD versus TL                                                                      100
+
+
+                                         0.6         PD versus TA
+
+                                         0.4                                                                                                                10
+
+
+                                         0.2
+
+                                          0                                                                                                                  1
+                                               0            25       50     75     100              125        150                                               0.1             1           10           100             1000
+                                                                    T, TEMPERATURE (°C)                                                                                              PW, PULSE WIDTH (ms)
+
+                                                           Figure 3. Steady State Power Derating                                                                   Figure 4. Maximum Nonrepetitive Surge Power
+
+
+                  1000                                                                                                                  1000
+                                                                                   TJ = 25°C                                                                                  75 V (MMSZ5267BT1G)
+
+
+
+
+ ZZT, DYNAMIC IMPEDANCE (W)                                                                                           IF, FORWARD CURRENT (mA)
+                                                                                   IZ(AC) = 0.1 IZ(DC)                                                                        91 V (MMSZ5270BT1G)
+                                                   IZ = 1 mA                       f = 1 kHz
+
+                                 100                                                                                                                  100
+                                                      5 mA
+
+                                                     20 mA
+                                         10                                                                                                                 10
+
+
+
+                                                                                                                                                                  150°C         75°C 25°C    0°C
+                                          1                                                                                                                  1
+                                               1                             10                                100                                               0.4    0.5      0.6     0.7 0.8   0.9   1.0        1.1    1.2
+                                                                 VZ, NOMINAL ZENER VOLTAGE                                                                                         VF, FORWARD VOLTAGE (V)
+
+                                                            Figure 5. Effect of Zener Voltage on                                                                              Figure 6. Typical Forward Voltage
+                                                                     Zener Impedance
+
+
+
+                                                                                                         www.onsemi.com                                                                                  Share Feedback
+                                                                                                                    5                                                                                    Your Opinion Matters
+                                                       MMSZ52xxxT1G Series, SZMMSZ52xxxT1G Series
+
+                                                                                                         TYPICAL CHARACTERISTICS
+
+         1000                                                                                                                                             1000
+
+
+
+
+                                                                                                                               IR, LEAKAGE CURRENT (mA)
+                                                                                                            TA = 25°C
+                                   0 V BIAS                                                                                                                     100
+                                   1 V BIAS
+
+
+
+
+C, CAPACITANCE (pF)
+                                                                                                                                                                    10
+                  100
+                                                                                                                                                                      1
+
+                                         BIAS AT                                                                                                                    0.1                                         +150°C
+                                         50% OF VZ NOM
+                                                                                                                                                            0.01
+                         10
+                                                                                                                                                    0.001                                                        + 25°C
+
+                                                                                                                                          0.0001                                                                 −55°C
+
+                          1                                                                                                      0.00001
+                               1                            10                                                            100                                             0      10    20    30   40   50   60   70       80    90
+                                              VZ, NOMINAL ZENER VOLTAGE (V)                                                                                                            VZ, NOMINAL ZENER VOLTAGE (V)
+
+                                              Figure 7. Typical Capacitance                                                                                                           Figure 8. Typical Leakage Current
+
+
+                      100                                                                                                                                     100
+                                                                                                             TA = 25°C                                                                                              TA = 25°C
+
+
+
+
+IZ, ZENER CURRENT (mA)                                                                                                                     IZ, ZENER CURRENT (mA)
+                         10                                                                                                                                         10
+
+
+
+                          1                                                                                                                                          1
+
+
+
+                         0.1                                                                                                                                        0.1
+
+
+
+               0.01                                                                                                                                       0.01
+                               0          2         4       6      8                                             10           12                                          10           30          50        70            90
+                                                  VZ, ZENER VOLTAGE (V)                                                                                                                     VZ, ZENER VOLTAGE (V)
+
+                                    Figure 9. Zener Voltage versus Zener Current                                                                                              Figure 10. Zener Voltage versus Zener Current
+                                                   (VZ Up to 12 V)                                                                                                                            (12 V to 91 V)
+
+
+                                                                                           1.015
+
+
+
+
+                                                          VZ, ZENER VOLTAGE (NORMALIZED)
+                                                                                                                 VZ = 3.0 V
+                                                                                           1.010
+
+                                                                                           1.005
+                                                                                           1.000
+
+                                                                                           0.995
+                                                                                           0.990
+
+                                                                                           0.985
+                                                                                           0.980
+                                                                                                              47 V
+                                                                                           0.975
+                                                                                                                  91 V
+                                                                                           0.970
+                                                                                                   1        10          100                               1K                   10K      100K     1M
+                                                                                                                       PW, PULSE WIDTH (ms)
+                                                                                                       Figure 11. SOD−123 (plastic) 500 Watt Device
+
+
+
+
+                                                                                                                      www.onsemi.com                                                                          Share Feedback
+                                                                                                                                   6                                                                          Your Opinion Matters
+                                                                                                                   MECHANICAL CASE OUTLINE
+                                                                                                                                                   PACKAGE DIMENSIONS
+
+
+
+                                                                  SOD−123 2−LEAD, 1.60x2.69x1.16
+                                                                            CASE 425
+                                                                            ISSUE H
+                                                                                                                                                                DATE 29 FEB 2024
+
+
+
+
+                                                                                                                                         Ө1
+                                                                                                  Ө1
+
+
+
+
+                          GENERIC
+                      MARKING DIAGRAM*
+
+                                      XXXMG
+                        1
+                                        G
+
+
+                   XXX = Specific Device Code
+                   M    = Date Code
+                   G    = Pb−Free Package
+            (Note: Microdot may be in either location)
+          *This information is generic. Please refer to
+           device data sheet for actual part marking.
+           Pb−Free indicator, “G” or microdot “G”, may
+                                                                                       STYLE 1:
+           or may not be present. Some products may                                      PIN 1. CATHODE
+           not follow the Generic Marking.                                                   2. ANODE
+
+
+                                                                                         Electronic versions are uncontrolled except when accessed directly from the Document Repository.
+ DOCUMENT NUMBER:                          98ASB42927B                                   Printed versions are uncontrolled except when stamped “CONTROLLED COPY” in red.
+
+             DESCRIPTION:                  SOD−123 2−LEAD, 1.60x2.69x1.16                                                                                              PAGE 1 OF 1
+
+ onsemi and               are trademarks of Semiconductor Components Industries, LLC dba onsemi or its subsidiaries in the United States and/or other countries. onsemi reserves
+ the right to make changes without further notice to any products herein. onsemi makes no warranty, representation or guarantee regarding the suitability of its products for any particular
+ purpose, nor does onsemi assume any liability arising out of the application or use of any product or circuit, and specifically disclaims any and all liability, including without limitation
+ special, consequential or incidental damages. onsemi does not convey any license under its patent rights nor the rights of others.
+
+
+
+© Semiconductor Components Industries, LLC, 2019                                                                                                                       www.onsemi.com
+ onsemi,                , and other names, marks, and brands are registered and/or common law trademarks of Semiconductor Components Industries, LLC dba “onsemi” or its affiliates
+ and/or subsidiaries in the United States and/or other countries. onsemi owns the rights to a number of patents, trademarks, copyrights, trade secrets, and other intellectual property.
+ A listing of onsemi’s product/patent coverage may be accessed at www.onsemi.com/site/pdf/Patent−Marking.pdf. onsemi reserves the right to make changes at any time to any
+ products or information herein, without notice. The information herein is provided “as−is” and onsemi makes no warranty, representation or guarantee regarding the accuracy of the
+ information, product features, availability, functionality, or suitability of its products for any particular purpose, nor does onsemi assume any liability arising out of the application or use
+ of any product or circuit, and specifically disclaims any and all liability, including without limitation special, consequential or incidental damages. Buyer is responsible for its products
+ and applications using onsemi products, including compliance with all laws, regulations and safety requirements or standards, regardless of any support or applications information
+ provided by onsemi. “Typical” parameters which may be provided in onsemi data sheets and/or specifications can and do vary in different applications and actual performance may
+ vary over time. All operating parameters, including “Typicals” must be validated for each customer application by customer’s technical experts. onsemi does not convey any license
+ under any of its intellectual property rights nor the rights of others. onsemi products are not designed, intended, or authorized for use as a critical component in life support systems
+ or any FDA Class 3 medical devices or medical devices with a same or similar classification in a foreign jurisdiction or any devices intended for implantation in the human body. Should
+ Buyer purchase or use onsemi products for any such unintended or unauthorized application, Buyer shall indemnify and hold onsemi and its officers, employees, subsidiaries, affiliates,
+ and distributors harmless against all claims, costs, damages, and expenses, and reasonable attorney fees arising out of, directly or indirectly, any claim of personal injury or death
+ associated with such unintended or unauthorized use, even if such claim alleges that onsemi was negligent regarding the design or manufacture of the part. onsemi is an Equal
+ Opportunity/Affirmative Action Employer. This literature is subject to all applicable copyright laws and is not for resale in any manner.
+
+
+ADDITIONAL INFORMATION
+    TECHNICAL PUBLICATIONS:                                                                               ONLINE SUPPORT: www.onsemi.com/support
+    Technical Library: www.onsemi.com/design/resources/technical−documentation                            For additional information, please contact your local Sales Representative at
+    onsemi Website: www.onsemi.com                                                                        www.onsemi.com/support/sales
+
+
+
+
+

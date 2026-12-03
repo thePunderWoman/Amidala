@@ -1,0 +1,118 @@
+// Amidala V2 project parts: parts the pinned @stackup library doesn't have. Every pin and pad
+// below is checked against the manufacturer's datasheet in ../datasheets/ (cited per part).
+
+// DMP2045U-7: Diodes Inc. -20 V P-channel MOSFET, SOT-23, the reverse-polarity switch on the
+// WAGO 5 V input. RDS(on) <= 45 mΩ at VGS = -4.5 V and <= 58 mΩ at -2.5 V; VGS(th) -0.3 to
+// -1.0 V; VGSS ±8 V absolute maximum; ID -4.3 A at 25 °C (DMP2045U.pdf p. 1-2). SOT-23 pin 1
+// gate, 2 source, 3 drain (p. 1 top-view drawing), the same as KiCad's SOT-23 pads 1-3.
+part dmp2045u {
+    symbol "Transistor_FET:Q_PMOS_GSD"
+    reference Q
+    value "DMP2045U"
+    datasheet "https://www.diodes.com/assets/Datasheets/DMP2045U.pdf"
+    description "-20V Vds, -4.3A Id, P-Channel MOSFET, 45mOhm at -4.5V, SOT-23"
+    manufacturer "Diodes Incorporated"
+    order mpn="DMP2045U-7" mouser="621-DMP2045U-7" lcsc=C459541
+
+    pin GATE input symbol=G
+    pin SOURCE passive symbol=S
+    pin DRAIN passive symbol=D
+
+    package sot23 footprint="Package_TO_SOT_SMD:SOT-23" {
+        pad GATE 1
+        pad SOURCE 2
+        pad DRAIN 3
+    }
+
+    port gate pin=GATE
+    port source pin=SOURCE
+    port drain pin=DRAIN
+}
+
+// TLV1117LV33DCYR: TI 1 A, 3.3 V fixed LDO, SOT-223 (DCY). VIN 2-5.5 V recommended, 6 V
+// absolute maximum; dropout 365 mV typical at 800 mA; output ±1.5 % for VOUT > 2 V; IQ 100 µA
+// maximum; current limit 1.1 A minimum (TLV1117LV.pdf p. 1, 4-5). Pins: GND 1, OUT 2 and tab,
+// IN 3 (Table 5-1). KiCad has no TLV1117LV symbol; AMS1117-3.3 has the same pin order. A
+// 1 µF ceramic output capacitor is required, with > 0.5 µF effective after bias (§8.2.2.1).
+part tlv1117lv33 {
+    symbol "Regulator_Linear:AMS1117-3.3"
+    reference U
+    value "TLV1117LV33"
+    datasheet "https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf"
+    description "1A LDO, 3.3V fixed, SOT-223"
+    manufacturer "Texas Instruments"
+    order mpn="TLV1117LV33DCYR" mouser="595-TLV1117LV33DCYR" digikey="296-TLV1117LV33DCYRCT-ND" lcsc=C48937499
+
+    pin GND power_in
+    pin OUT power_out
+    pin IN power_in
+
+    // SOT-223-3_TabPin2: the tab is pad 2, the same net as pin 2 (OUT).
+    package sot223 footprint="Package_TO_SOT_SMD:SOT-223-3_TabPin2" {
+        pad GND 1
+        pad OUT 2
+        pad IN 3
+    }
+
+    port in type=power {
+        require net.voltage min="2V" max="5.5V"
+        add net.draw "out.draw + 100µA"
+        line rail pin=IN
+        line gnd pin=GND
+    }
+
+    port out type=power {
+        set net.voltage "3.3V" tolerance="1.5%"
+        assert "draw <= 1A" message="the TLV1117LV is rated for 1A; its loads draw {draw}"
+        line rail pin=OUT
+        line gnd pin=GND
+    }
+}
+
+// SS14: MDD 40 V, 1 A Schottky, SMA. VF <= 0.55 V at 1 A (SS14.pdf p. 1 table); the band marks
+// the cathode, KiCad D_SMA pad 1. Same part and LCSC number as DroidCANBridge's OR diodes.
+part ss14 {
+    symbol "Device:D_Schottky"
+    reference D
+    value SS14
+    description "Schottky diode, 40 V, 1 A, SMA"
+    datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf"
+    manufacturer "MDD (Microdiode Semiconductor)"
+    order mpn=SS14 lcsc=C2480
+
+    pin K passive
+    pin A passive
+    port a pin=A
+    port b pin=K
+
+    package sma footprint="Diode_SMD:D_SMA" {
+        pad K 1
+        pad A 2
+    }
+}
+
+// SMAJ6.0A: Bourns 400 W unidirectional TVS, SMA. VRWM 6.0 V, VBR 6.67-7.37 V at 10 mA, IR
+// <= 800 µA at VRWM, VC 10.3 V at IPP 38.8 A (SMAJ.pdf p. 2 table, SMAJ6.0A row). The band marks
+// the cathode (p. 1), KiCad D_SMA pad 1. Unidirectional, unlike the library's bidirectional
+// `tvs`: it sits after the reverse-polarity switch, so it never sees a reversed input, and it
+// clamps a negative spike at a diode drop. The 6.0 V standoff sits above the 5.25 V maximum
+// input; a 5.0 V part would be below it.
+part smaj6a {
+    symbol "Diode:SMAJ6.0A"
+    reference D
+    value "SMAJ6.0A"
+    datasheet "https://www.bourns.com/docs/Product-Datasheets/SMAJ.pdf"
+    description "400W unidirectional TVS, 6.0V standoff, SMA"
+    manufacturer "Bourns"
+    order mpn="SMAJ6.0A"
+
+    pin K passive
+    pin A passive
+    port a pin=A
+    port b pin=K
+
+    package sma footprint="Diode_SMD:D_SMA" {
+        pad K 1
+        pad A 2
+    }
+}

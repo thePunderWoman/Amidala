@@ -1,0 +1,134 @@
+// Amidala V2: an integrated droid-control board with an ESP32-S3-WROOM-1-N16R8 module on board,
+// 5 V in from a DroidPowerSense board on a WAGO terminal, classic CAN, a socketed XBee, an SD
+// card, native I2S audio and JST-XH connectors. Built up one sheet at a time; this revision has
+// the power sheet. Datasheets are in ../datasheets/.
+//
+// Sheets (sections below): power, comms, radio, spi, io + servos, ui.
+
+use "@stackup/passives"
+use "@stackup/connector/terminal-block"
+use "@stackup/connector/usb-c"
+use "@stackup/discrete/diode/zener"
+use "./parts.kdl"
+
+// Purchasing: one part number per value, the same as the Vocalizer CAN board where the value is
+// shared (stock checked 2026-12-03; UNI-ROYAL and Samsung passives stock at LCSC and JLCPCB).
+mpn "CC0603KRX7R9BB104" manufacturer="YAGEO" kind=capacitor value="100nF" rated_voltage="50V" {
+    catalog lcsc="C14663"
+}
+mpn "CL10A105KB8NNNC" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="1µF" rated_voltage="50V" {
+    catalog lcsc="C15849"
+}
+// 0805 X5R 25 V. At 5 V bias it keeps well over the TLV1117LV's 0.5 µF effective minimum.
+mpn "CL21A106KAYNNNE" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="10µF" rated_voltage="25V" {
+    catalog lcsc="C15850"
+}
+mpn "0603WAF5101T5E" manufacturer="UNI-ROYAL" kind=resistor value="5.1kΩ" {
+    catalog lcsc="C23186"
+}
+mpn "0603WAF1002T5E" manufacturer="UNI-ROYAL" kind=resistor value="10kΩ" {
+    catalog lcsc="C25804"
+}
+
+design amidala_v2 {
+    stock { packages imperial="0603" }
+
+    match placement {
+        when kind=capacitor
+        when value="100nF"
+        set mpn="CC0603KRX7R9BB104"
+    }
+    match placement {
+        when kind=capacitor
+        when value="1µF"
+        set mpn="CL10A105KB8NNNC"
+    }
+    match placement {
+        when kind=capacitor
+        when value="10µF"
+        set mpn="CL21A106KAYNNNE"
+    }
+    match placement {
+        when kind=resistor
+        when value="5.1kΩ"
+        set mpn="0603WAF5101T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="10kΩ"
+        set mpn="0603WAF1002T5E"
+    }
+
+    // ── Power ────────────────────────────────────────────────────────────────────────────
+    // 5 V in on a WAGO terminal from DroidPowerSense, which owns the battery, buck, switch and
+    // e-stop. The WAGO feeds the +5V rail (servo headers, level-shifter high sides, hall supply)
+    // through Q_REV, and the 3.3 V LDO through D_5V. USB-C feeds only the LDO, through D_USB, so
+    // a computer never powers the servo headers and the WAGO never back-feeds VBUS.
+    place wago-2601-1102 J_PWR hand=#true value="WAGO 2601-1102" note="5 V in: pin 1 +5V, pin 2 GND"
+    set J_PWR.1 net.voltage min="4.75V" max="5.25V"   // 5 V ±5 %, the stated input
+    circuit J_PWR.1 Q_REV.DRAIN name="+5V_IN"
+
+    // Reverse polarity: high-side P-MOSFET, drain to the input, source to the rail, gate pulled to
+    // GND. Powered the right way, the body diode lifts the source and VGS = -VIN (-4.75 to -5.25 V)
+    // turns it fully on: RDS(on) <= 45 mΩ at -4.5 V (DMP2045U p. 2), about 63 mΩ hot (Fig. 6, ×1.4
+    // at 125 °C), so 0.13 V and 0.25 W at a 2 A ceiling. The rail carries the LDO (<= ~0.9 A peak)
+    // plus small 5 V loads; the servo headers carry PWM to motor controllers, not servo power.
+    // Reversed, the body diode blocks and VGS = 0, so the FET stays off.
+    place dmp2045u Q_REV
+    place resistor R_REV_G value="10kΩ" note="Q_REV gate to GND"
+    circuit Q_REV.GATE R_REV_G J_PWR.2
+    // Gate clamp: VGSS is ±8 V (DMP2045U p. 2), and a surge clamped by D_TVS5 reaches 10.3 V. The
+    // zener (anode at the gate, cathode at the source) holds VGS to its 5.89-6.51 V VZ (MMSZ5234B
+    // table, 5 % B grade), with R_REV_G taking the rest. At 5.25 V in it sits below VZ and leaks
+    // under its 5 µA IR at 4 V-class bias, a few tens of mV across R_REV_G at most.
+    place zener D_REV_G package=sod123 value="MMSZ5234B" manufacturer="onsemi" mpn="MMSZ5234BT1G" lcsc=C194181 \
+        note="Q_REV gate-source clamp, 6.2 V"
+    circuit Q_REV.GATE D_REV_G Q_REV.SOURCE
+    set Q_REV.GATE net.name "Q_REV_GATE"
+
+    // +5V: the input less Q_REV's drop. Bounds: 4.75 - 0.13 to 5.25 V.
+    circuit Q_REV.SOURCE D_TVS5.b C_5V_BULK.a D_5V name="+5V"
+    set Q_REV.SOURCE net.voltage min="4.6V" max="5.25V"
+    // Surge and ESD clamp across +5V, after Q_REV so a reversed input never reaches it. VRWM 6.0 V
+    // sits above the 5.25 V maximum; it clamps at 10.3 V at 38.8 A (SMAJ6.0A row).
+    place smaj6a D_TVS5 note="+5V surge clamp, cathode to +5V"
+    circuit D_TVS5.a J_PWR.2
+    place capacitor C_5V_BULK value="10µF" intent=bulk footprint="Capacitor_SMD:C_0805_2012Metric" \
+        note="+5V bulk, beside J_PWR"
+    circuit C_5V_BULK.b J_PWR.2
+
+    // OR-ing onto VSYS, the LDO input: D_5V from +5V and D_USB from VBUS, both SS14 (VF <= 0.55 V
+    // at 1 A, MDD SS14). VSYS is the higher source less one drop. Bounds: 4.6 - 0.55 V (the +5V
+    // floor at the full 1 A) to 5.25 V. The SS14 on the +5V side also keeps a reversed WAGO input
+    // off the logic, as a second barrier behind Q_REV.
+    place ss14 D_5V
+    place ss14 D_USB
+    circuit D_5V U_3V3.in.rail
+    circuit J_USB.vbus.rail D_USB U_3V3.in.rail
+    set J_USB.vbus.rail net.name "VBUS"
+    set U_3V3.in.rail net.name "VSYS"
+    set U_3V3.in.rail net.voltage min="4.05V" max="5.25V"
+    place decouple C_VSYS node=U_3V3.in.rail rail=U_3V3.in value="10µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_3V3.IN note="LDO input, after the OR diodes"
+
+    // 3.3 V LDO. Peak budget about 850 mA (S3 Wi-Fi TX 355 mA, XBee about 250 mA, SD writes about
+    // 150 mA, CAN 60 mA, DAC 25 mA); typical 250-400 mA. Dissipation (VSYS - 3.3 V) × I: about
+    // 0.45 W typical, about 1 W at a sustained peak, 62.9 °C/W (TLV1117LV thermal table) on the
+    // JEDEC board, so give the tab copper. Headroom: dropout 365 mV typical at 800 mA, so VSYS
+    // needs about 3.7 V at the peak; the 4.05 V floor clears it.
+    place tlv1117lv33 U_3V3
+    set U_3V3.out.rail net.name "+3V3"
+    place decouple C_3V3 node=U_3V3.out.rail rail=U_3V3.out value="10µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_3V3.OUT note="LDO output; required >= 1 µF"
+
+    // USB-C: power and programming. A sink needs 5.1 kΩ from each CC line to GND to be given VBUS
+    // (library usb-c note). D+/D- go to the S3's native USB on the comms sheet. SHIELD is tied to
+    // GND. SBU is unused on USB 2.0.
+    place usb-c-receptacle J_USB package=usb4105
+    place pull-down R_CC1 node=J_USB.CC1 rail=J_USB.vbus value="5.1kΩ"
+    place pull-down R_CC2 node=J_USB.CC2 rail=J_USB.vbus value="5.1kΩ"
+    nc J_USB.SBU1 J_USB.SBU2 note="USB 2.0 only: sideband use pins unused"
+
+    // ── Ground ───────────────────────────────────────────────────────────────────────────
+    circuit J_PWR.2 U_3V3.GND J_USB.GND J_USB.SHIELD name="GND"
+}

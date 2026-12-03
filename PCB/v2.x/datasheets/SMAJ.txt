@@ -1,0 +1,474 @@
+                                                                Features                                                         Applications
+                                                                ■ RoHS compliant*                                                ■ IEC 61000-4-2 ESD (Min. Level 4)
+                                                                ■ Surface Mount SMA package                                      ■ IEC 61000-4-4 EFT
+                                                                ■ Standoff Voltage: 5.0 to 495 volts                             ■ IEC 61000-4-5 Surge
+                                                                ■ Power Dissipation: 400 watts
+                                                                ■ UL Recognized
+
+
+
+
+                                                                SMAJ Transient Voltage Suppressor Diode Series
+     General Information                                                                                                            Additional Information
+The markets of portable communications, computing and video equipment are challenging                                            Click these links for more information:
+the semiconductor industry to develop increasingly smaller electronic components.
+
+Bourns offers Transient Voltage Suppressor Diodes for surge and ESD protection
+applications, in compact chip package DO-214AC (SMA) size format. The Transient
+                                                                                                                                   PRODUCT TECHNICAL INVENTORY SAMPLES           CONTACT
+Voltage Suppressor series offers a choice of Working Peak Reverse Voltage from 5 V up                                              SELECTOR LIBRARY
+to 495 V and Breakdown Voltage up to 550 V. Typical fast response times are less than
+1.0 picoseconds for unidirectional devices and less than 5.0 picoseconds for bidirectional
+                                                                                                                                    Agency Recognition
+devices from 0 V to Minimum Breakdown Voltage.
+                                                                                                                                                     Description
+Bourns® Chip Diodes conform to JEDEC standards, are easy to handle with standard pick
+and place equipment and the flat configuration minimizes roll away.                                                                   UL             File Number: E153537
+
+
+     Electrical Characteristics (@ TA = 25 °C Unless Otherwise Noted)
+
+ Parameter                                                                                                                Symbol                   Value                   Unit
+ Minimum Peak Pulse Power Dissipation (TP                   = 1 ms) (Note 1,2)                                               PPK                    400                   Watts
+ Peak Forward Surge Current
+ 8.3 ms Single Half Sine Wave Superimposed on Rated Load                                                                     IFSM                    40                   Amps
+ (JEDEC Method) (Note 3)
+ Steady State Power Dissipation @ TL = 75 °C                                                                               PM(AV)                    1.0                  Watts
+ Maximum Instantaneous Forward Voltage @ IPP = 35 A                               SMAJ5.0A ~ SMAJ90A                                                 3.5
+                                                                                                                              VF                                           Volts
+ (For Unidirectional Units Only)                                                  SMAJ100A ~ SMAJ495A                                                5.0
+ Operating Temperature Range                                                                                                  TJ               -55 to +150                  °C
+ Storage Temperature Range                                                                                                  TSTG               -55 to +150                  °C
+1.    Non-repetitive current pulse, per Pulse Waveform graph and derated above TA = 25 °C per Pulse Derating Curve.
+2.    Thermal Resistance Junction to Lead.
+3.    8.3 ms Single Half-Sine Wave duty cycle = 4 pulses maximum per minute (unidirectional units only).
+
+
+                                                                                                   How to Order
+                                                                                                                                                            SMAJ 5.0 CA - H
+                                                                                                Package
+                                                                                                   SMAJ = SMA/DO-214AC
+Asia-Pacific:
+                                                                                                Working Peak Reverse Voltage
+Tel: +886-2 2562-4117                                                                              5.0 = 5.0 VRWM (Volts)
+Email: asiacus@bourns.com                                                                       Suffix
+EMEA:                                                                                               A = 5 % Tolerance Unidirectional Device
+Tel: +36 88 885 877                                                                                 CA = 5 % Tolerance Bidirectional Device
+Email: eurocus@bourns.com                                                                       Reel
+                                                                                                   (blank) = 13 inch reel
+The Americas:                                                                                      -H = 7 inch reel
+Tel: +1-951 781-5500
+Email: americus@bourns.com
+www.bourns.com
+
+
+
+
+             WARNING Cancer and Reproductive Harm - www.P65Warnings.ca.gov
+*RoHS Directive 2015/863, Mar 31, 2015 and Annex.
+Specifications are subject to change without notice.
+Users should verify actual device performance in their specific applications.
+The products described herein and this document are subject to specific legal disclaimers as set forth on the last page of this document, and at www.bourns.com/docs/legal/disclaimer.pdf.
+       SMAJ Transient Voltage Suppressor Diode Series
+  Electrical Characteristics (@ TA = 25 °C Unless Otherwise Noted)
+
+                                                                                                                           Maximum         Maximum         Maximum         Maximum
+                                                                                            Working        Maximum
+                                                                                                                           Clamping          Peak          Clamping          Peak
+     Unidirectional                                            Breakdown Voltage             Peak          Reverse
+                                Bidirectional Device                                                                        Voltage          Pulse          Voltage          Pulse
+        Device                                                    VBR (Volts)               Reverse        Leakage
+                                                                                                                             @ Ipp          Current          @ Ipp          Current
+                                                                                            Voltage        @ VRWM
+                                                                                                                           (10/1000 μs)    (10/1000 μs)      (8/20 μs)       (8/20 μs)
+
+                                                                                  @ IT        VRWM             IR              Vc              Ipp             Vc              Ipp
+  Part No.      Marking         Part No.        Marking Min.            Max.
+                                                                                  (mA)         (V)            (μA)             (V)             (A)             (V)             (A)
+SMAJ5.0A        HE      SMAJ5.0CA          TE       6.40 7.00       10       5.0          800           9.2         43.5           12.0           217.5
+SMAJ6.0A        HG      SMAJ6.0CA         TG        6.67 7.37       10       6.0          800          10.3         38.8           13.4           194.0
+SMAJ6.5A        HK      SMAJ6.5CA          TK       7.22 7.98       10       6.5          500          11.2         35.7           14.6           178.5
+SMAJ7.0A        HM      SMAJ7.0CA         TM        7.78 8.60       10       7.0          200          12.0         33.3           15.6           166.5
+SMAJ7.5A        HP      SMAJ7.5CA          TP       8.33 9.21       1.0      7.5          100          12.9         31.0           16.8           155.0
+SMAJ8.0A        HR      SMAJ8.0CA         TR        8.89 9.83       1.0      8.0           50          13.6         29.4           17.7           147.0
+SMAJ8.5A        HT      SMAJ8.5CA          TT       9.44 10.4       1.0      8.5           20          14.4         27.8           18.7           139.0
+SMAJ9.0A        HV      SMAJ9.0CA         TV        10.0    11.1    1.0      9.0           10          15.4         26.0           20.0           130.0
+SMAJ10A         HX      SMAJ10CA          TX        11.1    12.3    1.0       10            5          17.0         23.5           22.1           117.5
+SMAJ11A         HZ      SMAJ11CA           TZ       12.2 13.5       1.0       11           1.0         18.2         22.0           23.7           110.0
+SMAJ12A         IE      SMAJ12CA          UE        13.3 14.7       1.0       12           1.0         19.9         20.1           25.9           100.5
+SMAJ13A         IG      SMAJ13CA          UG        14.4 15.9       1.0       13           1.0         21.5         18.6           28.0            93.0
+SMAJ14A         IK      SMAJ14CA          UK        15.6 17.2       1.0       14           1.0         23.2         17.2           30.2            86.0
+SMAJ15A         IM      SMAJ15CA          UM        16.7 18.5       1.0       15           1.0         24.4         16.4           31.7            82.0
+SMAJ16A         IP      SMAJ16CA          UP        17.8 19.7       1.0       16           1.0         26.0         15.4           33.8            77.0
+SMAJ17A         IR      SMAJ17CA          UR        18.9 20.9       1.0       17           1.0         27.6         14.5           35.9            72.5
+SMAJ18A          IT     SMAJ18CA          UT        20.0 22.1       1.0       18           1.0         29.2         13.7           38.0            68.5
+SMAJ20A         IV      SMAJ20CA          UV        22.2 24.5       1.0       20           1.0         32.4         12.3           42.1            61.5
+SMAJ22A         IX      SMAJ22CA          UX        24.4 26.9       1.0       22           1.0         35.5         11.3           46.2            56.5
+SMAJ24A         IZ      SMAJ24CA          UZ        26.7 29.5       1.0       24           1.0         38.9         10.3           50.6            51.5
+SMAJ26A         JE      SMAJ26CA          VE        28.9 31.9       1.0       26          1.0          42.1          9.5           54.7            47.5
+SMAJ28A         JG      SMAJ28CA          VG        31.1 34.4       1.0       28          1.0          45.4          8.8           59.0            44.0
+SMAJ30A         JK      SMAJ30CA          VK        33.3 36.8       1.0       30          1.0          48.4          8.3           62.9            41.5
+SMAJ33A         JM      SMAJ33CA          VM        36.7 40.6       1.0       33          1.0          53.3          7.5           69.3            37.5
+SMAJ36A         JP      SMAJ36CA          VP         40     44.2    1.0       36           1.0         58.1          6.9           75.5            34.5
+SMAJ40A         JR      SMAJ40CA          VR        44.4 49.1       1.0       40           1.0         64.5          6.2           83.9            31.0
+SMAJ43A         JT      SMAJ43CA           VT       47.8 52.8       1.0       43           1.0         69.4          5.8           90.2            29.0
+SMAJ45A         JV      SMAJ45CA          VV         50     55.3    1.0       45           1.0         72.7          5.5           94.5            27.5
+SMAJ48A         JX      SMAJ48CA          VX        53.3 58.9       1.0       48           1.0         77.4          5.2          100.6            26.0
+SMAJ51A         JZ      SMAJ51CA          VZ        56.7 62.7       1.0       51           1.0         82.4          4.9          107.1            24.5
+SMAJ54A         RE      SMAJ54CA          WE         60     66.3    1.0       54           1.0         87.1          4.6          113.2            23.0
+SMAJ58A         RG      SMAJ58CA          WG        64.4 71.2       1.0       58           1.0         93.6          4.3          121.7            21.5
+SMAJ60A         RK      SMAJ60CA          WK        66.7 73.7       1.0       60           1.0         96.8          4.1          125.8            20.5
+SMAJ64A         RM      SMAJ64CA          WM        71.1 78.6       1.0       64           1.0          103          3.9          133.9            19.5
+SMAJ70A         RP      SMAJ70CA          WP        77.8 86.0       1.0       70          1.0           113          3.5          146.9            17.5
+SMAJ75A         RR      SMAJ75CA          WR        83.3 92.1       1.0       75          1.0           121          3.3          157.3            16.5
+SMAJ78A         RT      SMAJ78CA          WT        86.7 95.8       1.0       78          1.0           126          3.2          163.8            16.0
+SMAJ85A         RV      SMAJ85CA          WV        94.4    104     1.0       85          1.0           137          2.9          178.1            14.5
+SMAJ90A         RX      SMAJ90CA          WX        100     111     1.0       90          1.0           146          2.7          189.8            13.5
+SMAJ100A        RZ      SMAJ100CA         WZ        111     123     1.0      100          1.0           162          2.5          210.6            12.5
+SMAJ110A        SE      SMAJ110CA         XE        122     135     1.0      110          1.0           177          2.3          230.1            11.5
+SMAJ120A        SG      SMAJ120CA         XG        133     147     1.0      120          1.0           193          2.1          250.9            10.5
+SMAJ130A        SK      SMAJ130CA         XK        144     159     1.0      130          1.0           209          1.9          271.7            9.5
+SMAJ150A        SM      SMAJ150CA         XM        167     185     1.0      150          1.0           243          1.6          315.9            8.0
+SMAJ160A        SP      SMAJ160CA         XP        178     197     1.0      160          1.0           259          1.5          336.7            7.5
+SMAJ170A        SR      SMAJ170CA         XR        189     209     1.0      170          1.0           275          1.5          357.5            7.5
+SMAJ180A        ST      SMAJ180CA         XT        201     222     1.0      180          1.0           292          1.4          379.6            7.0
+SMAJ200A        SV      SMAJ200CA         XV        224     247     1.0      200          1.0           324          1.2          421.2            6.0
+SMAJ220A        SX      SMAJ220CA         XX        246     272     1.0      220          1.0           356          1.1          462.8            5.5
+SMAJ250A        SZ      SMAJ250CA         XZ        279     309     1.0      250          1.0           405          1.0          526.5            5.0
+SMAJ300A        FE      SMAJ300CA         GE        335     371     1.0      300          1.0           486          0.8          631.8            4.0
+SMAJ350A        FG      SMAJ350CA         GG        391     432     1.0      350          1.0           567          0.7          737.1            3.5
+SMAJ400A        FK      SMAJ400CA         GK        447     494     1.0      400          1.0           648          0.6          842.4            3.0
+SMAJ434A      434U SMAJ434CA             434D       485     535     1.0      434          1.0           698          0.6          907.4            2.9
+SMAJ440A        FM      SMAJ440CA         GM        492     543     1.0      440           1.0          713          0.6          926.9             3.0
+SMAJ495A      495U SMAJ495CA             495D       522     578     1.0      495           1.0          760          0.5          988.0             2.6
+Notes: 1. Suffix ‘A’ denotes a 5 % tolerance unidirectional device.     3. For bidirectional devices with a VR of 10 volts or less, the IR limit is double.
+       2. Suffix ‘CA’ denotes a 5 % tolerance bidirectional device.
+
+Specifications are subject to change without notice.
+Users should verify actual device performance in their specific applications.
+The products described herein and this document are subject to specific legal disclaimers as set forth on the last page of this document, and at www.bourns.com/docs/legal/disclaimer.pdf.
+       SMAJ Transient Voltage Suppressor Diode Series
+  Product Dimensions                                                                               Recommended Footprint
+
+                                               A                                                                                              A
+
+
+
+
+           B                                                                    C                                                                                                         B
+
+
+
+
+                                                                                                                                                                       C
+
+
+           G
+                                                                                                                Dimension                    SMA (DO-214AC)
+                                                                                                                                                   2.70
+                                                                                                                  A (Max.)
+                                                                                                                                                 (0.106)
+                                           F                                   D
+                                                                                                                                                   2.10
+                          H                                                                                        B (Min.)
+                                                                                                                                                 (0.083)
+                                                   E
+                                                                                                                                                   1.27
+                                                                                                                   C (Min.)
+                                                                                                                                                 (0.050)
+               Dimension                  SMA (DO-214AC)
+                                             3.99 - 4.50                                                                                              MM
+                      A                                                                                                         DIMENSIONS:
+                                                                                                                                                   (INCHES)
+                                           (0.157 - 0.177)
+                                             2.54 - 2.79
+                      B
+                                           (0.100 - 0.110)
+                                                                                                   Physical Specifications
+                                             1.25 - 1.65
+                      C
+                                           (0.049 - 0.065)                                      Case ...........................................Molded plastic per UL Class 94V-0
+                                             0.15 - 0.31                                        Polarity....................... Cathode band indicates unidirectional device
+                      D                                                                                                      No cathode band indicates bidirectional device
+                                           (0.006 - 0.012)
+                                              4.93 - 5.28                                       Weight ...........................................................................0.064 grams
+                      E
+                                           (0.194 - 0.208)
+                                             0.203                                                 Typical Part Marking
+                      F                              MAX.
+                                            (0.008)
+                                                                                                         MANUFACTURER’S                                              DATE CODE:
+                                              1.98 - 2.29                                                                                                              Y = LAST
+                      G                                                                                  TRADEMARK
+                                           (0.078 - 0.090)                                                                                                                 DIGIT OF
+                                                                                                                                                                           YEAR
+                                              0.76 - 1.52
+                      H                                                                                                                                              WW = WEEK
+                                           (0.030 - 0.060)                                                                                YWW                              NUMBER
+                                                                                                                                          XXXX
+                                                      MM
+                               DIMENSIONS:
+                                                   (INCHES)
+                                                                                                                                                              DEVICE ID
+
+
+
+
+Specifications are subject to change without notice.
+Users should verify actual device performance in their specific applications.
+The products described herein and this document are subject to specific legal disclaimers as set forth on the last page of this document, and at www.bourns.com/docs/legal/disclaimer.pdf.
+                  SMAJ Transient Voltage Suppressor Diode Series
+  Rating & Characteristic Curves
+
+  Pulse Derating Curve                                                                                                                                           Maximum Non-Repetitive Surge Current
+                                                                  100                                                                                                                                                                60
+
+
+
+
+                                                                                                                                                                                                Peak Forward Surge Current (Amps)
+                   Peak Pulse Derating in Percent of
+                                                                                                                                                                                                                                     50
+                                                                  75
+                                                                                                                                                                                                                                    40
+
+                                                                  50                                                                                                                                                                30
+
+
+
+
+                        Peak Power or Current
+                                                                                                                                                                                                                                    20
+                                                                  25
+                                                                                                                                                                                                                                                     Pulse Width 8.3 ms
+                                                                            10 x 1000 Waveform as Defined                                                                                                                           10              Single Half Sine-Wave
+                                                                                      by R.E.A.
+                                                                   0                                                                                                                                                                 0
+                                                                       0         25       50       75     100      125     150     175      200                                                                                           1         2               5            10        20            50            100
+                                                                                            Ambient Temperature (°C)                                                                                                                                                    Number of Cycles at 60 Hz
+
+
+  Pulse Waveform                                                                                                                                                 Typical Junction Capacitance
+                                                                                                                                                                                                                                    10000
+                                                                                  TR=10 µs                                                                                                                                                                          Bidirectional
+                                                                                      Peak value (IRSM)                                                                                                                                                                 v-0v
+                                                                  100
+
+
+
+
+                                                                                                                                                                                                  CJ - Junction Capacitance (pF)
+                                                                                                         IRSM                                                                                                                       1000
+                                                                                           Half value=
+                                                                                                           2
+
+
+
+
+                                     IP, Peak Pulse Current (%)
+                                                                                                                                                                                                                                                  Unidirectional                                      Unidirectional
+                                                                                                                                                                                                                                                      @ VR                                                v-0v
+                                                                                                                     Pulse width (TP)
+                                                                                                                 is defined as that point                                                                                            100
+                                                                                                                 where the peak current
+                                                                   50                                           decays to 50 % of IPSM.
+                                                                                                                  10 x 1000 waveform                                                                                                              TJ = 25 °C
+                                                                              TA=25 °C                            as defined by R.E.A.                                                                                                   10       f = 1.0 MHz
+                                                                                 TP                                                                                                                                                               Vsig = 50 mVp-p                     Bidirectional
+                                                                                                                                                                                                                                                                                         @ VR
+
+
+                                                                    0                                                                                                                                                                     1
+                                                                        0                 1.0             2.0              3.0              4.0                                                                                               1                         10                    100                  1000
+                                                                                                         T, Time (ms)                                                                                                                                      VBR - Reverse Breakdown Voltage (V)
+
+
+  Pulse Rating Curve                                                                                                                                             Steady State Power Derating Curve
+                                                 10                                                                                                                                                          1.0
+
+
+
+
+                                                                                                                                                    RM(AV) Steady State Power Dissipation (W)
+      PPPM - Peak Pulse Power (kW)
+                                                                                                                                                                                                                    0.8
+
+
+                                                                                                                                                                                                                    0.6
+
+                                           1.0
+                                                                                                                                                                                                                    0.4
+                                                                                      TA = 25 °C
+
+                                                                                Non-repetitive                                                                                                                      0.2
+                                                                               Pulse Waveform                                                                                                                                                                60 Hz Resistive or
+                                                                        Shown in Pulse Waveform Graph                                                                                                                                                         Inductive Load
+                                           0.1                                                                                                                                                                      0.0
+                                              0.1 µs                            1.0 µs          10 µs       100 µs          1.0 ms          10 ms                                                                                    0            25        50           75     100         125       150      175           200
+
+                                                                                               Td, Pulse Width (Seconds)                                                                                                                                           TL, Lead Temperature (°C)
+
+Specifications are subject to change without notice.
+Users should verify actual device performance in their specific applications.
+The products described herein and this document are subject to specific legal disclaimers as set forth on the last page of this document, and at www.bourns.com/docs/legal/disclaimer.pdf.
+         SMAJ Transient Voltage Suppressor Diode Series
+  Packaging Information
+The product will be dispensed in tape and reel format (see diagram below).
+
+                              P
+                               0
+                              P                                     E                              T
+                               1
+                                          d    Index Hole
+
+                                                                                                                                                              120 °
+                                                                        F                                                                                             D2
+                                                                            W
+     B
+                                                                                                                                                                                   D1 D
+
+
+
+                             P                         A
+                                                                                     C
+                                    Unidirectional
+                   Trailer                Product          Device                             Leader
+                                      Orientation
+
+                     .......              .......               .......              .......                                                                                      W1
+  End                                                                                                             Start
+                   .......                   .......              .......               .......                                                 MM
+                                                                                                                            DIMENSIONS:
+                                                                                                                                             (INCHES)
+               10 pitches (min.)                                                         10 pitches (min.)
+                                                                                                                           Devices are packed in accordance with EIA 481
+                                                                                                                           standard specifications shown here.
+                                                                                         Direction of Feed
+
+
+                             Item                                           Symbol                                        SMA (DO-214AC)
+                                                                                                         7 Inch Reel                           13 Inch Reel
+                                                                                                                             2.90 ± 0.20
+                             Carrier Width                                      A
+                                                                                                                           (0.114 ± 0.008)
+                                                                                                                             5.50 ± 0.20
+                             Carrier Length                                     B
+                                                                                                                           (0.217 ± 0.008)
+                                                                                                                             2.26 ± 0.20
+                             Carrier Depth                                      C
+                                                                                                                           (0.089 ± 0.008)
+                                                                                                                             1.50 ± 0.10
+                             Sprocket Hole                                      d
+                                                                                                                           (0.061 ± 0.004)
+                                                                                                               178                                  330
+                             Reel Outside Diameter                              D
+                                                                                                             (7.008)                              (12.992)
+                                                                                                                                 50.0
+                             Reel Inner Diameter                                D1                                                      MIN.
+                                                                                                                                (1.969)
+                                                                                                                             13.0 ± 0.20
+                             Feed Hole Diameter                                 D2
+                                                                                                                           (0.512 ± 0.008)
+                                                                                                                             1.75 ± 0.10
+                             Sprocket Hole Position                             E
+                                                                                                                           (0.069 ± 0.004)
+                                                                                                                             5.50 ± 0.05
+                             Punch Hole Position                                F
+                                                                                                                           (0.217 ± 0.002)
+                                                                                                                             4.00 ± 0.10
+                             Punch Hole Pitch                                   P
+                                                                                                                           (0.157 ± 0.004)
+                                                                                                                             4.00 ± 0.10
+                             Sprocket Hole Pitch                                P0
+                                                                                                                           (0.157 ± 0.004)
+                                                                                                                             2.00 ± 0.05
+                             Embossment Center                                  P1
+                                                                                                                           (0.079 ± 0.002)
+                                                                                                                             0.30 ± 0.10
+                             Overall Tape Thickness                             T
+                                                                                                                           (0.012 ± 0.004)
+                                                                                                                            12.00 ± 0.30
+                             Tape Width                                         W
+                                                                                                                           (0.472 ± 0.012)
+                                                                                                                                 18.4
+                             Reel Width                                         W1                                                     MAX.
+                                                                                                                               (0.724)
+                             Quantity per Reel                                  --                           1,000                                 5,000
+
+
+REV. 09/20
+Specifications are subject to change without notice.
+Users should verify actual device performance in their specific applications.
+The products described herein and this document are subject to specific legal disclaimers as set forth on the last page of this document, and at www.bourns.com/docs/legal/disclaimer.pdf.
+     Legal Disclaimer Notice
+This legal disclaimer applies to purchasers and users of Bourns® products manufactured by or on behalf of Bourns, Inc. and
+P[ZHɉSPH[LZJVSSLJ[P]LS`¸)V\YUZ¹
+
+Unless otherwise expressly indicated in writing, Bourns® products and data sheets relating thereto are subject to change
+^P[OV\[UV[PJL<ZLYZZOV\SKJOLJRMVYHUKVI[HPU[OLSH[LZ[YLSL]HU[PUMVYTH[PVUHUK]LYPM`[OH[Z\JOPUMVYTH[PVUPZJ\YYLU[
+and complete before placing orders for Bourns® products.
+
+The characteristics and parameters of a Bourns® product set forth in its data sheet are based on laboratory conditions, and
+statements regarding the suitability of products for certain types of applications are based on Bourns’ knowledge of typical
+requirements in generic applications. The characteristics and parameters of a Bourns®WYVK\J[PUH\ZLYHWWSPJH[PVUTH`]HY`
+MYVT[OLKH[HZOLL[JOHYHJ[LYPZ[PJZHUKWHYHTL[LYZK\L[VP[OLJVTIPUH[PVUVM[OL)V\YUZ® product with other components
+PU[OL\ZLY»ZHWWSPJH[PVUVYPP[OLLU]PYVUTLU[VM[OL\ZLYHWWSPJH[PVUP[ZLSM;OLJOHYHJ[LYPZ[PJZHUKWHYHTL[LYZVMH)V\YUZ®
+WYVK\J[HSZVJHUHUKKV]HY`PUKPɈLYLU[HWWSPJH[PVUZHUKHJ[\HSWLYMVYTHUJLTH`]HY`V]LY[PTL<ZLYZZOV\SKHS^H`Z]LYPM`
+the actual performance of the Bourns®WYVK\J[PU[OLPYZWLJPÄJKL]PJLZHUKHWWSPJH[PVUZHUKTHRL[OLPYV^UPUKLWLUKLU[
+Q\KNTLU[ZYLNHYKPUN[OLHTV\U[VMHKKP[PVUHS[LZ[THYNPU[VKLZPNUPU[V[OLPYKL]PJLVYHWWSPJH[PVU[VJVTWLUZH[LMVY
+KPɈLYLUJLZIL[^LLUSHIVYH[VY`HUKYLHS^VYSKJVUKP[PVUZ
+
+<USLZZ)V\YUZOHZL_WSPJP[S`KLZPNUH[LKHUPUKP]PK\HS)V\YUZ® product as meeting the requirements of a particular industry
+Z[HUKHYKLN0:6;:  VYHWHY[PJ\SHYX\HSPÄJH[PVULN<3SPZ[LKVYYLJVNUPaLK)V\YUZPZUV[YLZWVUZPISLMVYHU`
+MHPS\YLVMHUPUKP]PK\HS)V\YUZ®WYVK\J[[VTLL[[OLYLX\PYLTLU[ZVMZ\JOPUK\Z[Y`Z[HUKHYKVYWHY[PJ\SHYX\HSPÄJH[PVU<ZLYZ
+of Bourns® products are responsible for ensuring compliance with safety-related requirements and standards applicable to
+[OLPYKL]PJLZVYHWWSPJH[PVUZ
+
+Bourns®WYVK\J[ZHYLUV[YLJVTTLUKLKH\[OVYPaLKVYPU[LUKLKMVY\ZLPUU\JSLHYSPMLZH]PUNSPMLJYP[PJHSVYSPMLZ\Z[HPUPUN
+HWWSPJH[PVUZUVYPUHU`V[OLYHWWSPJH[PVUZ^OLYLMHPS\YLVYTHSM\UJ[PVUTH`YLZ\S[PUWLYZVUHSPUQ\Y`KLH[OVYZL]LYLWYVWLY[`
+VYLU]PYVUTLU[HSKHTHNL<USLZZL_WYLZZS`HUKZWLJPÄJHSS`HWWYV]LKPU^YP[PUNI`[^VH\[OVYPaLK)V\YUZYLWYLZLU[H[P]LZ
+on a case-by-case basis, use of any Bourns®WYVK\J[ZPUZ\JO\UH\[OVYPaLKHWWSPJH[PVUZTPNO[UV[ILZHMLHUK[O\ZPZH[
+[OL\ZLY»ZZVSLYPZR3PMLJYP[PJHSHWWSPJH[PVUZPUJS\KLKL]PJLZPKLU[PÄLKI`[OL<:-VVKHUK+Y\N(KTPUPZ[YH[PVUHZ*SHZZ000
+KL]PJLZHUKNLULYHSS`LX\P]HSLU[JSHZZPÄJH[PVUZV\[ZPKLVM[OL<UP[LK:[H[LZ
+
+)V\YUZL_WYLZZS`PKLU[PÄLZ[OVZL)V\YUZ®Z[HUKHYKWYVK\J[Z[OH[HYLZ\P[HISLMVY\ZLPUH\[VTV[P]LHWWSPJH[PVUZVUZ\JO
+WYVK\J[Z»KH[HZOLL[ZPU[OLZLJ[PVULU[P[SLK¸(WWSPJH[PVUZ¹<USLZZL_WYLZZS`HUKZWLJPÄJHSS`HWWYV]LKPU^YP[PUNI`[^V
+H\[OVYPaLK)V\YUZYLWYLZLU[H[P]LZVUHJHZLI`JHZLIHZPZ\ZLVMHU`V[OLY)V\YUZ®Z[HUKHYKWYVK\J[ZPUHUH\[VTV[P]L
+HWWSPJH[PVUTPNO[UV[ILZHMLHUK[O\ZPZUV[YLJVTTLUKLKH\[OVYPaLKVYPU[LUKLKHUKPZH[[OL\ZLY»ZZVSLYPZR0M)V\YUZ
+L_WYLZZS`PKLU[PÄLZHZ\IJH[LNVY`VMH\[VTV[P]LHWWSPJH[PVUPU[OLKH[HZOLL[MVYP[ZZ[HUKHYKWYVK\J[ZZ\JOHZPUMV[HPUTLU[
+VYSPNO[PUNZ\JOPKLU[PÄJH[PVUTLHUZ[OH[)V\YUZOHZYL]PL^LKP[ZZ[HUKHYKWYVK\J[HUKOHZKL[LYTPULK[OH[PMZ\JO)V\YUZ®
+Z[HUKHYKWYVK\J[PZJVUZPKLYLKMVYWV[LU[PHS\ZLPUH\[VTV[P]LHWWSPJH[PVUZP[ZOV\SKVUS`IL\ZLKPUZ\JOZ\IJH[LNVY`VM
+H\[VTV[P]LHWWSPJH[PVUZ(U`YLMLYLUJL[V)V\YUZ®Z[HUKHYKWYVK\J[PU[OLKH[HZOLL[HZJVTWSPHU[^P[O[OL(,*8Z[HUKHYK
+VY¸H\[VTV[P]LNYHKL¹KVLZUV[I`P[ZLSMTLHU[OH[)V\YUZOHZHWWYV]LKZ\JOWYVK\J[MVY\ZLPUHUH\[VTV[P]LHWWSPJH[PVU
+
+Bourns®Z[HUKHYKWYVK\J[ZHYLUV[[LZ[LK[VJVTWS`^P[O<UP[LK:[H[LZ-LKLYHS(]PH[PVU(KTPUPZ[YH[PVUZ[HUKHYKZNLULYHSS`
+VYHU`V[OLYNLULYHSS`LX\P]HSLU[NV]LYUTLU[HSVYNHUPaH[PVUZ[HUKHYKHWWSPJHISL[VWYVK\J[ZKLZPNULKVYTHU\MHJ[\YLKMVY
+\ZLPUHPYJYHM[VYZWHJLHWWSPJH[PVUZ)V\YUZL_WYLZZS`PKLU[PÄLZ)V\YUZ® standard products that are suitable for use in aircraft
+VYZWHJLHWWSPJH[PVUZVUZ\JOWYVK\J[Z»KH[HZOLL[ZPU[OLZLJ[PVULU[P[SLK¸(WWSPJH[PVUZ¹<USLZZL_WYLZZS`HUKZWLJPÄJHSS`
+HWWYV]LKPU^YP[PUNI`[^VH\[OVYPaLK)V\YUZYLWYLZLU[H[P]LZVUHJHZLI`JHZLIHZPZ\ZLVMHU`V[OLY)V\YUZ® standard
+WYVK\J[PUHUHPYJYHM[VYZWHJLHWWSPJH[PVUTPNO[UV[ILZHMLHUK[O\ZPZUV[YLJVTTLUKLKH\[OVYPaLKVYPU[LUKLKHUKPZH[
+the user’s sole risk.
+
+;OL\ZLHUKSL]LSVM[LZ[PUNHWWSPJHISL[V)V\YUZ® custom products shall be negotiated on a case-by-case basis by Bourns
+and the user for which such Bourns®J\Z[VTWYVK\J[ZHYLZWLJPHSS`KLZPNULK(IZLU[H^YP[[LUHNYLLTLU[IL[^LLU)V\YUZ
+HUK[OL\ZLYYLNHYKPUN[OL\ZLHUKSL]LSVMZ\JO[LZ[PUN[OLHIV]LWYV]PZPVUZHWWSPJHISL[V)V\YUZ® standard products shall
+also apply to such Bourns® custom products.
+
+Users shall not sell, transfer, export or re-export any Bourns®WYVK\J[ZVY[LJOUVSVN`MVY\ZLPUHJ[P]P[PLZ^OPJOPU]VS]L[OL
+KLZPNUKL]LSVWTLU[WYVK\J[PVU\ZLVYZ[VJRWPSPUNVMU\JSLHYJOLTPJHSVYIPVSVNPJHS^LHWVUZVYTPZZPSLZUVYZOHSS[OL`\ZL
+Bourns®WYVK\J[ZVY[LJOUVSVN`PUHU`MHJPSP[`^OPJOLUNHNLZPUHJ[P]P[PLZYLSH[PUN[VZ\JOKL]PJLZ;OLMVYLNVPUNYLZ[YPJ[PVUZ
+HWWS`[VHSS\ZLZHUKHWWSPJH[PVUZ[OH[]PVSH[LUH[PVUHSVYPU[LYUH[PVUHSWYVOPIP[PVUZPUJS\KPUNLTIHYNVZVYPU[LYUH[PVUHS
+YLN\SH[PVUZ-\Y[OLY)V\YUZ® products and Bourns technology and technical data may not under any circumstance be
+exported or re-exported to countries subject to international sanctions or embargoes. Bourns® products may not, without
+WYPVYH\[OVYPaH[PVUMYVT)V\YUZHUKVY[OL<:.V]LYUTLU[ILYLZVSK[YHUZMLYYLKVYYLL_WVY[LK[VHU`WHY[`UV[LSPNPISL
+[VYLJLP]L<:JVTTVKP[PLZZVM[^HYLHUK[LJOUPJHSKH[H
+
+;V[OLTH_PT\TL_[LU[WLYTP[[LKI`HWWSPJHISLSH^)V\YUZKPZJSHPTZPHU`HUKHSSSPHIPSP[`MVYZWLJPHSW\UP[P]LJVUZLX\LU[PHS
+PUJPKLU[HSVYPUKPYLJ[KHTHNLZVYSVZ[YL]LU\LZVYSVZ[WYVÄ[ZHUKPPHU`HUKHSSPTWSPLK^HYYHU[PLZPUJS\KPUNPTWSPLK^HYYHU[PLZ
+VMÄ[ULZZMVYWHY[PJ\SHYW\YWVZLUVUPUMYPUNLTLU[HUKTLYJOHU[HIPSP[`
+)RU\RXUFRQYHQLHQFHFRSLHVRIWKLV/HJDO'LVFODLPHU1RWLFHZLWK*HUPDQ6SDQLVK-DSDQHVH7UDGLWLRQDO&KLQHVHDQG6LPSOLÀHG&KLQHVH
+bilingual versions are available at:
+                     Web Page: http://www.bourns.com/legal/disclaimers-terms-and-policies
+                         PDF: http://www.bourns.com/docs/Legal/disclaimer.pdf
+                                                                                                                          *9
+
