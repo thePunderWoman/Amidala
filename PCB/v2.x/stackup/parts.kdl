@@ -699,3 +699,26 @@ part pj-327a {
         pad TIP_SW 5
     }
 }
+
+// Diodes Inc. BAT54WS-7-F: single 30 V Schottky, SOD-323. VF <= 320 mV at 1 mA, <= 400 mV at
+// 10 mA; IR <= 2 µA at 25 V; 10 pF (BAT54WS.pdf p. 2 table). Cathode band (p. 1); KiCad's
+// D_SOD-323 pad 1 is the cathode. Used as a clamp from an input to +3V3.
+part bat54ws {
+    symbol "Device:D_Schottky"
+    reference D
+    value "BAT54WS"
+    datasheet "https://www.diodes.com/datasheet/download/BAT54WS.pdf"
+    description "Schottky diode, 30 V, 200 mA, SOD-323"
+    manufacturer "Diodes Incorporated"
+    order mpn="BAT54WS-7-F" digikey="BAT54WS-FDICT-ND" lcsc=C124205
+
+    pin K passive
+    pin A passive
+    port a pin=A
+    port b pin=K
+
+    package sod323 footprint="Diode_SMD:D_SOD-323" {
+        pad K 1
+        pad A 2
+    }
+}
