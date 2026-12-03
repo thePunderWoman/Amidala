@@ -60,7 +60,7 @@ The AmidalaShield is a carrier/breakout board for the **ESP32-S3 N16R8 DevKit**.
 | `stackup/parts.kdl` | Parts the Stackup library doesn't have (DevKitC, microSD socket, screw terminal, 3-way jumper) |
 | `AmidalaShield.kicad_pcb` | PCB layout, synced from the Stackup design |
 | `gerbers/` | Production-ready Gerber files |
-| `libraries/` | Project-specific KiCad symbol/footprint libraries |
+| `libraries/AmidalaShield.pretty/` | Project footprints (the ESP32-S3 DevKit socket and the XBee3), exported from the board so it opens without outside libraries |
 | `images/` | Board renders and screenshots |
 
 ---
