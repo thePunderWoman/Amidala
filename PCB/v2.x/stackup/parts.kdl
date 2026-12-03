@@ -1,6 +1,9 @@
 // Amidala V2 project parts: parts the pinned @stackup library doesn't have. Every pin and pad
 // below is checked against the manufacturer's datasheet in ../datasheets/ (cited per part).
 
+use "@stackup/passives"
+use "@stackup/types"
+
 // DMP2045U-7: Diodes Inc. -20 V P-channel MOSFET, SOT-23, the reverse-polarity switch on the
 // WAGO 5 V input. RDS(on) <= 45 mΩ at VGS = -4.5 V and <= 58 mΩ at -2.5 V; VGS(th) -0.3 to
 // -1.0 V; VGSS ±8 V absolute maximum; ID -4.3 A at 25 °C (DMP2045U.pdf p. 1-2). SOT-23 pin 1
@@ -114,5 +117,356 @@ part smaj6a {
     package sma footprint="Diode_SMD:D_SMA" {
         pad K 1
         pad A 2
+    }
+}
+
+// ── ESP32-S3-WROOM-1-N16R8 ──────────────────────────────────────────────────────────────────
+// The library's esp32-s3-wroom-1 (@stackup/micro/esp32s3 at the pinned rev) is the N8R2. This is
+// the same module body and pad map with the N16R8's order data: 16 MB quad flash, 8 MB octal
+// PSRAM, -40 to 65 °C ambient (ESP32-S3-WROOM-1.pdf p. 3 ordering table). IO35-IO37 are wired to
+// the octal PSRAM and are not available (Table 3-1 note b, p. 11), so they are passive pins left
+// out of every peripheral row. VDD_SPI is 3.3 V on this variant, so IO45 must still rest low.
+// Pads checked against Table 3-1: 1 GND, 2 3V3, 3 EN, 4-7 IO4-IO7, 8-11 IO15-IO18, 12 IO8,
+// 13/14 IO19/IO20 (USB D-/D+), 15 IO3, 16 IO46, 17-22 IO9-IO14, 23 IO21, 24/25 IO47/IO48,
+// 26 IO45, 27 IO0, 28-30 IO35-IO37, 31-35 IO38-IO42, 36 RXD0 (IO44), 37 TXD0 (IO43), 38 IO2,
+// 39 IO1, 40 GND, 41 the EPAD (GND). Supply decoupling follows the module's peripheral
+// schematic (p. 41: 22 µF + 0.1 µF on 3V3, EN RC 10 kΩ / 1 µF).
+part esp32-s3-wroom-1-n16r8 {
+    symbol "RF_Module:ESP32-S3-WROOM-1"
+    reference U
+    value "ESP32-S3-WROOM-1-N16R8"
+    datasheet "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf"
+    description "ESP32-S3 Wi-Fi + Bluetooth LE module, 16 MB quad flash, 8 MB octal PSRAM, PCB antenna"
+    manufacturer "Espressif Systems"
+    order mpn=ESP32-S3-WROOM-1-N16R8 lcsc=C2913202
+
+    // Supply
+
+    pin "3V3" power_in
+    pin GND power_in
+
+    // Use the datasheet’s 500 mA supply budget to accommodate radio transmit bursts.
+    port v3v3 type=power {
+        require net.voltage min="3.0V" max="3.6V"
+        add net.draw "500mA"
+        line rail pin="3V3"
+        line gnd pin=GND
+    }
+
+    // Reset and straps
+
+    pin EN input required {
+        role reset active=low pull=none
+        require net.rest not=low
+    }
+    port en pin=EN
+
+    pin IO0 bidirectional once {
+        role strap sampled=reset pull=internal-up \
+            note="boot mode — high is SPI boot, low is download; a GPIO afterwards"
+        require net.rest high
+    }
+    port boot pin=IO0
+
+    pin IO3 bidirectional once {
+        role strap sampled=reset pull=none \
+            note="JTAG source — low selects external pins, high selects USB Serial/JTAG; no external bias required"
+    }
+
+    pin IO45 bidirectional once {
+        role strap sampled=reset pull=internal-down \
+            note="VDD_SPI — low selects 3.3 V; high selects 1.8 V, incompatible with this module's flash"
+        require net.rest not=high
+    }
+
+    pin IO46 bidirectional once {
+        role strap sampled=reset pull=internal-down \
+            note="ROM message control — high with IO0 low is an invalid boot combination; use the internal pull-down"
+        require net.rest not=high
+    }
+
+    // GPIO pins
+
+    pin IO1 bidirectional once
+    pin IO2 bidirectional once
+    pin IO4 bidirectional once
+    pin IO5 bidirectional once
+    pin IO6 bidirectional once
+    pin IO7 bidirectional once
+    pin IO8 bidirectional once
+    pin IO9 bidirectional once
+    pin IO10 bidirectional once
+    pin IO11 bidirectional once
+    pin IO12 bidirectional once
+    pin IO13 bidirectional once
+    pin IO14 bidirectional once
+    pin IO15 bidirectional once
+    pin IO16 bidirectional once
+    pin IO17 bidirectional once
+    pin IO18 bidirectional once
+    pin USB_D- bidirectional once
+    pin USB_D+ bidirectional once
+    pin IO21 bidirectional once
+    // Wired to the octal PSRAM inside the module (Table 3-1 note b): declare them `nc`.
+    pin IO35 passive
+    pin IO36 passive
+    pin IO37 passive
+    pin IO38 bidirectional once
+    pin IO39 bidirectional once
+    pin IO40 bidirectional once
+    pin IO41 bidirectional once
+    pin IO42 bidirectional once
+    pin RXD0 bidirectional once
+    pin TXD0 bidirectional once
+    pin IO47 bidirectional once
+    pin IO48 bidirectional once
+
+    // Fixed USB full-speed pair, shared by ROM USB Serial/JTAG and the OTG PHY.
+    port usb type=usb {
+        line dp pin=USB_D+
+        line dm pin=USB_D-
+    }
+
+    // Grounded thermal pad 41. KiCad’s footprint includes a large pad and nine plated holes,
+    // all numbered 41.
+    package module footprint="RF_Module:ESP32-S3-WROOM-1" {
+        pad GND 1
+        pad "3V3" 2
+        pad EN 3
+        pad IO4 4
+        pad IO5 5
+        pad IO6 6
+        pad IO7 7
+        pad IO15 8
+        pad IO16 9
+        pad IO17 10
+        pad IO18 11
+        pad IO8 12
+        pad USB_D- 13
+        pad USB_D+ 14
+        pad IO3 15
+        pad IO46 16
+        pad IO9 17
+        pad IO10 18
+        pad IO11 19
+        pad IO12 20
+        pad IO13 21
+        pad IO14 22
+        pad IO21 23
+        pad IO47 24
+        pad IO48 25
+        pad IO45 26
+        pad IO0 27
+        pad IO35 28
+        pad IO36 29
+        pad IO37 30
+        pad IO38 31
+        pad IO39 32
+        pad IO40 33
+        pad IO41 34
+        pad IO42 35
+        pad RXD0 36
+        pad TXD0 37
+        pad IO2 38
+        pad IO1 39
+        pad GND 40
+        pad GND 41
+    }
+
+    // Application circuit
+
+    // Bulk capacitance for radio transmit bursts, with local bypassing.
+    block supply {
+        default
+        place bulk Cbulk1 anchor="3V3" node="3V3" rail=v3v3 value="10µF" footprint="Capacitor_SMD:C_0805_2012Metric" \
+            note="bulk for radio transmit bursts (Espressif's 22 µF, as two 10 µF)"
+        place bulk Cbulk2 anchor="3V3" node="3V3" rail=v3v3 value="10µF" footprint="Capacitor_SMD:C_0805_2012Metric" \
+            note="bulk for radio transmit bursts (Espressif's 22 µF, as two 10 µF)"
+        place decouple Cbypass node="3V3" anchor="3V3" rail=v3v3 value="100nF"
+    }
+
+    // EN reset delay: the pull-up and capacitor give a 10 ms time constant. A programming
+    // interface can pulse `en` low.
+    block enable {
+        default
+        place pull-up Ren anchor=EN node=EN rail=v3v3 value="10kΩ" note="enable pull-up to release reset"
+        place filter Cen anchor=EN node=EN rail=v3v3 value="1µF" note="reset-release delay"
+    }
+
+    // Pull IO0 high for SPI boot unless an external connection pulls it low.
+    block boot {
+        default
+        place pull-up Rboot anchor=IO0 node=IO0 rail=v3v3 value="10kΩ" \
+            note="boot strap pull-up — SPI boot unless something pulls it low"
+    }
+
+    // Peripherals
+    //
+    // The GPIO matrix allows most functions on most pins, represented by the `io` rows. UART0
+    // uses the fixed ROM-bootloader and default-console pair in this definition.
+
+    peripheral GPIO gpio {
+        io IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18
+        io IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+    }
+
+    peripheral UART0 uart {
+        tx TXD0
+        rx RXD0
+    }
+
+    // UART1/2 and TWAI use the GPIO matrix. The selected pin pair is recorded by the
+    // placement's peripheral binding; either function can use any exposed GPIO.
+    peripheral UART1 uart {
+        tx IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+        rx IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+    }
+    peripheral UART2 uart {
+        tx IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+        rx IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+    }
+    peripheral TWAI can {
+        tx IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+        rx IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+    }
+
+    // I²C and general-purpose SPI signals use the GPIO matrix.
+    peripheral I2C0 i2c {
+        sda IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+        scl IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+    }
+    peripheral I2C1 i2c {
+        sda IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+        scl IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+    }
+    peripheral SPI2 spi {
+        sck IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+        mosi IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+        miso IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+    }
+    peripheral SPI3 spi {
+        sck IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+        mosi IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+        miso IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10 IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18 \
+            IO21 IO38 IO39 IO40 IO41 IO42 IO45 IO46 IO47 IO48 RXD0 TXD0
+    }
+
+    // ADC inputs are fixed: ADC1 uses IO1–IO10 and ADC2 uses IO11–IO20. ADC2 is shared with
+    // Wi-Fi and unavailable while the radio is active. Only ADC1 advertises the capability for
+    // concurrent sampling and radio use.
+    peripheral ADC1 adc {
+        has wifi-safe
+        in IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8 IO9 IO10
+    }
+    peripheral ADC2 adc {
+        in IO11 IO12 IO13 IO14 IO15 IO16 IO17 IO18
+    }
+}
+
+// ── Connectors and loose parts ──────────────────────────────────────────────────────────────
+
+// JST XH 2.50 mm top-entry through-hole headers, 3 and 4 positions. Pin 1 is marked on the
+// housing. Source: JST XH catalog (../datasheets/JST-XH.pdf). The PunderWorks connector family (DroidPowerSense, DroidCANBridge, the
+// Vocalizer CAN board).
+part jst-xh-3 {
+    symbol "Connector_Generic:Conn_01x03"
+    reference J
+    value "JST XH 3-pin"
+    description "JST XH 2.50 mm three-position polarized, top-entry through-hole header"
+    datasheet "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+    manufacturer JST
+    order mpn="B3B-XH-A(LF)(SN)" lcsc=C144394
+
+    pin 1 passive
+    pin 2 passive
+    pin 3 passive
+
+    package vertical footprint="Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical" {
+        pad 1 1
+        pad 2 2
+        pad 3 3
+    }
+}
+
+part jst-xh-4 {
+    symbol "Connector_Generic:Conn_01x04"
+    reference J
+    value "JST XH 4-pin"
+    description "JST XH 2.50 mm four-position polarized, top-entry through-hole header"
+    datasheet "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+    manufacturer JST
+    order mpn="B4B-XH-A(LF)(SN)" lcsc=C144395
+
+    pin 1 passive
+    pin 2 passive
+    pin 3 passive
+    pin 4 passive
+
+    package vertical footprint="Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical" {
+        pad 1 1
+        pad 2 2
+        pad 3 3
+        pad 4 4
+    }
+}
+
+// Bourns MF-NSMF020X-2: PTC resettable fuse, 1206, Style 2 (freeXpansion), between CAN_GND and
+// GND. The PunderWorks CAN standard leaves this part to each board; this is the same part as
+// DroidCANBridge's and the Vocalizer CAN board's, sized for a 5 V board (DroidPowerSense's 1812
+// part is for the battery rail). Source: ../datasheets/MF-NSMF.pdf: Vmax 30 V, Imax 60 A, Ihold 0.20 A, Itrip 0.40 A,
+// Rmin 0.60 ohm, R1max 3.3 ohm, max time to trip 0.6 s at 1.0 A, tripped dissipation 0.6 W (p. 1);
+// Ihold 0.10 A at 85 °C (p. 3); Style 2 body 3.00-3.40 x 1.40-1.80 mm, recommended pads
+// 1.0 x 1.6 mm, 2.0 mm gap (p. 8). LCSC C210358 (JLCPCB Extended). Non-polarized.
+part ptc-mf-nsmf020x {
+    symbol "Device:Polyfuse"
+    reference F
+    value "MF-NSMF020X-2"
+    description "PTC resettable fuse, 30 V, 60 A max fault, 0.20 A hold, 1206"
+    datasheet "https://www.bourns.com/docs/Product-Datasheets/mf-nsmf.pdf"
+    manufacturer "Bourns"
+    order mpn="MF-NSMF020X-2" lcsc=C210358 mouser="652-MF-NSMF020X-2" digikey="MF-NSMF020X-2CT-ND"
+
+    pin 1 passive
+    pin 2 passive
+    port a pin=1
+    port b pin=2
+
+    package smd-1206 footprint="AmidalaV2:Bourns_MF-NSMF_1206_Style2" {
+        pad 1 1
+        pad 2 2
+    }
+}
+
+// ── Loose parts (BOM only) ───────────────────────────────────────────────────────────────────
+// Bought with the board but not placed on it: no pins, an outline-only footprint, and `hand=#true`
+// on the placement, so they are in the purchasing BOM, marked DNP for the assembler, and left out of
+// the placement file (as on DroidPowerSense and the Vocalizer CAN board).
+
+// Würth 60900213421: 2.54 mm closed-top jumper shunt for the J_VIO level jumpers and J_TERM
+// (the PunderWorks CAN standard's TERM shunt, as on DroidPowerSense).
+part jumper-shunt {
+    symbol "Connector_Generic:Conn_01x02"
+    reference SH
+    value "Jumper shunt for 2.54mm PinHeader"
+    description "2.54 mm pitch 2-position jumper shunt, closed top"
+    manufacturer "Würth Elektronik"
+    order mpn="60900213421" mouser="710-60900213421" digikey="732-2678-ND"
+
+    package shunt footprint="AmidalaV2:BOM_Only_JumperShunt" {
     }
 }

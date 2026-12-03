@@ -1,13 +1,19 @@
 // Amidala V2: an integrated droid-control board with an ESP32-S3-WROOM-1-N16R8 module on board,
 // 5 V in from a DroidPowerSense board on a WAGO terminal, classic CAN, a socketed XBee, an SD
 // card, native I2S audio and JST-XH connectors. Built up one sheet at a time; this revision has
-// the power sheet. Datasheets are in ../datasheets/.
+// the power and comms sheets. Datasheets are in ../datasheets/; the GPIO map is in the V2 plan.
 //
 // Sheets (sections below): power, comms, radio, spi, io + servos, ui.
 
 use "@stackup/passives"
 use "@stackup/connector/terminal-block"
+use "@stackup/types"
 use "@stackup/connector/usb-c"
+use "@stackup/connector/header"
+use "@stackup/connector/jumper"
+use "@stackup/bus/can/tcan334g"
+use "@stackup/discrete/fet/bss138"
+use "@stackup/discrete/diode/usblc6"
 use "@stackup/discrete/diode/zener"
 use "./parts.kdl"
 
@@ -31,6 +37,12 @@ mpn "0603WAF1002T5E" manufacturer="UNI-ROYAL" kind=resistor value="10kΩ" {
 }
 mpn "0603WAF1004T5E" manufacturer="UNI-ROYAL" kind=resistor value="1MΩ" {
     catalog lcsc="C22935"
+}
+mpn "0603WAF4701T5E" manufacturer="UNI-ROYAL" kind=resistor value="4.7kΩ" {
+    catalog lcsc="C23162"
+}
+mpn "0805W8F1200T5E" manufacturer="UNI-ROYAL" kind=resistor value="120Ω" {
+    catalog lcsc="C17437"
 }
 // USB shield capacitor: 1206 X7R, 1 kV. Second source KEMET C1206C472KDRACTU (Mouser).
 mpn "1206B472K102NT" manufacturer="FH (Guangdong Fenghua)" kind=capacitor value="4.7nF" rated_voltage="1kV" {
@@ -64,6 +76,16 @@ design amidala_v2 {
         when kind=resistor
         when value="10kΩ"
         set mpn="0603WAF1002T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="4.7kΩ"
+        set mpn="0603WAF4701T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="120Ω"
+        set mpn="0805W8F1200T5E"
     }
     match placement {
         when kind=resistor
@@ -139,7 +161,7 @@ design amidala_v2 {
         footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_3V3.OUT note="LDO output; required >= 1 µF"
 
     // USB-C: power and programming. A sink needs 5.1 kΩ from each CC line to GND to be given VBUS
-    // (library usb-c note). D+/D- go to the S3's native USB on the comms sheet. SHIELD reaches
+    // (library usb-c note). D+/D- go to the S3's native USB (comms, below). SHIELD reaches
     // GND through R_SHIELD || C_SHIELD (below). SBU is unused on USB 2.0.
     place usb-c-receptacle J_USB package=usb4105
     place pull-down R_CC1 node=J_USB.CC1 rail=J_USB.vbus value="5.1kΩ"
@@ -158,6 +180,169 @@ design amidala_v2 {
     circuit J_USB.SHIELD R_SHIELD.a C_SHIELD.a name="USB_SHIELD"
     circuit R_SHIELD.b C_SHIELD.b J_PWR.2
 
+    // ── MCU ──────────────────────────────────────────────────────────────────────────────
+    // ESP32-S3-WROOM-1-N16R8 on +3V3. The part's default blocks add its bulk and bypass
+    // capacitors, the EN pull-up and 1 µF reset delay (Espressif's 10 kΩ / 1 µF), and the IO0
+    // pull-up. The reset and BOOT buttons go on the ui sheet. IO45 and IO46 rest on their internal
+    // pull-downs until the audio and ui sheets put their pull-down loads on them.
+    place esp32-s3-wroom-1-n16r8 U_MCU v3v3=U_3V3.out
+    nc U_MCU.IO35 U_MCU.IO36 U_MCU.IO37 note="wired to the octal PSRAM inside the module"
+
+    // ── USB data ─────────────────────────────────────────────────────────────────────────
+    // USB-C D+/D- straight to the S3's native USB (Serial/JTAG for programming, GPIO19/20),
+    // with a USBLC6-2SC6 across the pair and VBUS at the connector. Route the pair as 90 Ω
+    // differential, short, with the ESD array next to J_USB.
+    connect usb from=J_USB to=U_MCU
+    place usblc6 U_USB_ESD package=sot23-6 lcsc=C7519 vbus=J_USB.vbus
+    connect usb from=J_USB to=U_USB_ESD
+    set U_MCU.USB_D+ net.name "USB_DP"
+    set U_MCU.USB_D- net.name "USB_DM"
+
+    // ── UARTs ────────────────────────────────────────────────────────────────────────────
+    // Each port, as on the Vocalizer CAN board: a JST-XH (1 GND, 2 RX into this board, 3 TX
+    // out), a jumper choosing its logic level (shunt 1-2 = 3.3 V, 2-3 = 5 V from +5V), and a
+    // BSS138 shifter on each line: gate at 3.3 V, source on the S3 side with a 10 kΩ pull-up to
+    // 3.3 V, drain on the connector with a 4.7 kΩ pull-up to the chosen level. The S3's pins
+    // never see more than 3.3 V, and with the S3 unpowered each FET is off and its body diode
+    // blocks the connector. A shunt must be fitted: without one the connector lines have no
+    // pull-up. On USB power alone the +5V rail is off, so a port jumpered to 5 V is idle then.
+    // Rise time on the connector side is about 2.2 × 4.7 kΩ × the cable's capacitance: about
+    // 1 µs at 100 pF, fine for 115200 baud and CRSF's 420 kbaud on short cables.
+
+    // UART0, body comms: TX TXD0, RX RXD0 (GPIO43/44; carries the ROM boot log at every reset).
+    place jst-xh-3 J_UART0 hand=#true note="UART0, body comms: 1 GND, 2 RX (in), 3 TX (out)"
+    place conn-1x3 J_VIO_UART0 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | UART0_VIO | 5V"
+    circuit U_3V3.out.rail J_VIO_UART0.1
+    circuit J_VIO_UART0.3 Q_REV.SOURCE
+    set J_VIO_UART0.2 net.name "UART0_VIO"
+    place bss138 Q_UART0_TX manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_UART0_TX_LV node=U_MCU.TXD0 rail=U_3V3.out value="10kΩ"
+    place resistor R_UART0_TX_HV value="4.7kΩ" intent=pull-up
+    circuit U_3V3.out.rail Q_UART0_TX.GATE
+    circuit U_MCU.TXD0 Q_UART0_TX.SOURCE name="UART0_TX_3V3"
+    circuit Q_UART0_TX.DRAIN J_UART0.3 name="UART0_TX"
+    circuit J_VIO_UART0.2 R_UART0_TX_HV J_UART0.3
+    place bss138 Q_UART0_RX manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_UART0_RX_LV node=U_MCU.RXD0 rail=U_3V3.out value="10kΩ"
+    place resistor R_UART0_RX_HV value="4.7kΩ" intent=pull-up
+    circuit U_3V3.out.rail Q_UART0_RX.GATE
+    circuit J_UART0.2 Q_UART0_RX.DRAIN name="UART0_RX"
+    circuit Q_UART0_RX.SOURCE U_MCU.RXD0 name="UART0_RX_3V3"
+    circuit J_VIO_UART0.2 R_UART0_RX_HV J_UART0.2
+
+    // UART1, RoboClaw: TX IO39, RX IO40 (GPIO39/40, no power-up glitch on TX).
+    place jst-xh-3 J_UART1 hand=#true note="UART1, RoboClaw: 1 GND, 2 RX (in), 3 TX (out)"
+    place conn-1x3 J_VIO_UART1 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | UART1_VIO | 5V"
+    circuit U_3V3.out.rail J_VIO_UART1.1
+    circuit J_VIO_UART1.3 Q_REV.SOURCE
+    set J_VIO_UART1.2 net.name "UART1_VIO"
+    place bss138 Q_UART1_TX manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_UART1_TX_LV node=U_MCU.IO39 rail=U_3V3.out value="10kΩ"
+    place resistor R_UART1_TX_HV value="4.7kΩ" intent=pull-up
+    circuit U_3V3.out.rail Q_UART1_TX.GATE
+    circuit U_MCU.IO39 Q_UART1_TX.SOURCE name="UART1_TX_3V3"
+    circuit Q_UART1_TX.DRAIN J_UART1.3 name="UART1_TX"
+    circuit J_VIO_UART1.2 R_UART1_TX_HV J_UART1.3
+    place bss138 Q_UART1_RX manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_UART1_RX_LV node=U_MCU.IO40 rail=U_3V3.out value="10kΩ"
+    place resistor R_UART1_RX_HV value="4.7kΩ" intent=pull-up
+    circuit U_3V3.out.rail Q_UART1_RX.GATE
+    circuit J_UART1.2 Q_UART1_RX.DRAIN name="UART1_RX"
+    circuit Q_UART1_RX.SOURCE U_MCU.IO40 name="UART1_RX_3V3"
+    circuit J_VIO_UART1.2 R_UART1_RX_HV J_UART1.2
+
+    // UART2, AUX/CRSF: TX IO41, RX IO42 (GPIO41/42, no power-up glitch on TX).
+    place jst-xh-3 J_UART2 hand=#true note="UART2, AUX/CRSF: 1 GND, 2 RX (in), 3 TX (out)"
+    place conn-1x3 J_VIO_UART2 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | UART2_VIO | 5V"
+    circuit U_3V3.out.rail J_VIO_UART2.1
+    circuit J_VIO_UART2.3 Q_REV.SOURCE
+    set J_VIO_UART2.2 net.name "UART2_VIO"
+    place bss138 Q_UART2_TX manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_UART2_TX_LV node=U_MCU.IO41 rail=U_3V3.out value="10kΩ"
+    place resistor R_UART2_TX_HV value="4.7kΩ" intent=pull-up
+    circuit U_3V3.out.rail Q_UART2_TX.GATE
+    circuit U_MCU.IO41 Q_UART2_TX.SOURCE name="UART2_TX_3V3"
+    circuit Q_UART2_TX.DRAIN J_UART2.3 name="UART2_TX"
+    circuit J_VIO_UART2.2 R_UART2_TX_HV J_UART2.3
+    place bss138 Q_UART2_RX manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_UART2_RX_LV node=U_MCU.IO42 rail=U_3V3.out value="10kΩ"
+    place resistor R_UART2_RX_HV value="4.7kΩ" intent=pull-up
+    circuit U_3V3.out.rail Q_UART2_RX.GATE
+    circuit J_UART2.2 Q_UART2_RX.DRAIN name="UART2_RX"
+    circuit Q_UART2_RX.SOURCE U_MCU.IO42 name="UART2_RX_3V3"
+    circuit J_VIO_UART2.2 R_UART2_RX_HV J_UART2.2
+
+    // ── I2C ──────────────────────────────────────────────────────────────────────────────
+    // SDA GPIO8, SCL GPIO9 (as on V1). JST-XH-4 in Qwiic order, 1 GND, 2 VIO, 3 SDA, 4 SCL,
+    // where pin 2 supplies the level J_VIO_I2C selects (3.3 V or 5 V) to the attached device.
+    // The same BSS138 shifter as the UARTs, but with 4.7 kΩ on both sides, so the bus has its
+    // pull-ups even with nothing attached. With the S3 pulling a line low it sinks about
+    // 3.3 V / 4.7 kΩ + 5 V / 4.7 kΩ ≈ 1.8 mA, plus whatever the device's own pull-ups add.
+    // Firmware defaults to 100 kHz; 400 kHz works on short cables only.
+    place jst-xh-4 J_I2C hand=#true note="I2C: 1 GND, 2 VIO (3.3 V or 5 V, J_VIO_I2C), 3 SDA, 4 SCL"
+    place conn-1x3 J_VIO_I2C footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | I2C_VIO | 5V"
+    circuit U_3V3.out.rail J_VIO_I2C.1
+    circuit J_VIO_I2C.3 Q_REV.SOURCE
+    set J_VIO_I2C.2 net.name "I2C_VIO"
+    circuit J_VIO_I2C.2 J_I2C.2
+    place bss138 Q_I2C_SDA manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_I2C_SDA_LV node=U_MCU.IO8 rail=U_3V3.out value="4.7kΩ"
+    place resistor R_I2C_SDA_HV value="4.7kΩ" intent=pull-up
+    circuit U_3V3.out.rail Q_I2C_SDA.GATE
+    circuit U_MCU.IO8 Q_I2C_SDA.SOURCE name="I2C_SDA_3V3"
+    circuit Q_I2C_SDA.DRAIN J_I2C.3 name="I2C_SDA"
+    circuit J_VIO_I2C.2 R_I2C_SDA_HV J_I2C.3
+    place bss138 Q_I2C_SCL manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_I2C_SCL_LV node=U_MCU.IO9 rail=U_3V3.out value="4.7kΩ"
+    place resistor R_I2C_SCL_HV value="4.7kΩ" intent=pull-up
+    circuit U_3V3.out.rail Q_I2C_SCL.GATE
+    circuit U_MCU.IO9 Q_I2C_SCL.SOURCE name="I2C_SCL_3V3"
+    circuit Q_I2C_SCL.DRAIN J_I2C.4 name="I2C_SCL"
+    circuit J_VIO_I2C.2 R_I2C_SCL_HV J_I2C.4
+
+    // ── CAN ──────────────────────────────────────────────────────────────────────────────
+    // Classic CAN 2.0 on the S3's TWAI (PunderWorks CAN standard); the transceiver is FD-capable
+    // for V3. TX GPIO48 and RX GPIO38: neither glitches at power-up, so no false dominant bit on
+    // a live bus. STB and SHDN are left to the TCAN334G's internal pull-downs: normal mode always.
+    place tcan334g U_CAN footprint="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" lcsc=C189939 \
+        vcc=U_3V3.out
+    nc U_CAN.STB U_CAN.SHDN note="internal pull-downs hold normal mode (TCAN334 Table 4-1)"
+    circuit U_MCU.IO48 U_CAN.TXD name="CAN_TX"
+    circuit U_CAN.RXD U_MCU.IO38 name="CAN_RX"
+
+    // PunderWorks CAN bus standard (reference design DroidPowerSense v1): two 3-pin JST-XH in
+    // parallel for daisy-chaining, 1 CAN_GND, 2 CANL, 3 CANH; no power on the CAN connector.
+    // CAN_GND passes straight from J_CAN1 to J_CAN2 so the bus ground daisy-chains, and reaches
+    // this board's GND only through F_CAN_GND, so it can never carry a load's return current (if
+    // this board's power ground comes off with a CAN cable still connected, the PTC limits it).
+    place jst-xh-3 J_CAN1 hand=#true note="CAN in: 1 CAN_GND, 2 CANL, 3 CANH"
+    place jst-xh-3 J_CAN2 hand=#true note="CAN out (daisy chain): 1 CAN_GND, 2 CANL, 3 CANH"
+    circuit U_CAN.CANH J_CAN1.3 J_CAN2.3 name="CANH"
+    circuit U_CAN.CANL J_CAN1.2 J_CAN2.2 name="CANL"
+    place ptc-mf-nsmf020x F_CAN_GND note="CAN bus ground to board GND (PTC limits fault current)"
+    circuit J_CAN1.1 J_CAN2.1 F_CAN_GND.1 name="CAN_GND"
+
+    // Termination: fit the shunt on J_TERM when this node is at an end of the bus.
+    place resistor R_TERM value="120Ω" footprint="Resistor_SMD:R_0805_2012Metric" \
+        note="bus terminator; 0805 for dissipation margin"
+    place jumper J_TERM footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-02P" lcsc=C492401 hand=#true value="TERM"
+    circuit U_CAN.CANH R_TERM J_TERM U_CAN.CANL
+
     // ── Ground ───────────────────────────────────────────────────────────────────────────
-    circuit J_PWR.2 U_3V3.GND J_USB.GND name="GND"
+    circuit J_PWR.2 U_3V3.GND J_USB.GND J_UART0.1 J_UART1.1 J_UART2.1 J_I2C.1 F_CAN_GND.2 \
+        name="GND"
+
+    // ── Loose parts (BOM only) ───────────────────────────────────────────────────────────
+    // Ordered with the board, fitted by hand, not placed by the assembler. Without a shunt on a
+    // J_VIO jumper that port's connector-side pull-ups have no supply.
+    place jumper-shunt SH_VIO_UART0 hand=#true note="For J_VIO_UART0: 1-2 = 3.3 V, 2-3 = 5 V"
+    place jumper-shunt SH_VIO_UART1 hand=#true note="For J_VIO_UART1: 1-2 = 3.3 V, 2-3 = 5 V"
+    place jumper-shunt SH_VIO_UART2 hand=#true note="For J_VIO_UART2: 1-2 = 3.3 V, 2-3 = 5 V"
+    place jumper-shunt SH_VIO_I2C hand=#true note="For J_VIO_I2C: 1-2 = 3.3 V, 2-3 = 5 V (also the header's pin 2)"
+    place jumper-shunt SH_TERM hand=#true note="For J_TERM: fit on the boards at the ends of the CAN bus only"
 }

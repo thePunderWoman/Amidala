@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "AmidalaV2") (type "KiCad") (uri "${KIPRJMOD}/libraries/AmidalaV2.pretty") (options "") (descr "Amidala V2 project footprints"))
+)

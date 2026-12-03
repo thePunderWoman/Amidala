@@ -1,9 +1,42 @@
 {
+  "BSS138": {
+    "fetched": "2026-11-05",
+    "file": "BSS138.pdf",
+    "note": "downloaded by hand in a browser (site blocks automated fetches); copied from DroidCANBridge",
+    "sha256": "49616ccb1c7db6415391f12a707d3b26f51e096be3b84a789f4289e9075eb82f",
+    "url": "https://www.onsemi.com/pub/Collateral/BSS138-D.PDF"
+  },
   "DMP2045U": {
     "fetched": "2026-12-03",
     "file": "DMP2045U.pdf",
     "sha256": "4e685368ee04f706cc214309c65a310d0a16c13cf09e3add26a8b19d16c4c60b",
     "url": "https://www.diodes.com/assets/Datasheets/DMP2045U.pdf"
+  },
+  "ESP32-S3": {
+    "fetched": "2026-12-03",
+    "file": "ESP32-S3.pdf",
+    "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+  },
+  "ESP32-S3-WROOM-1": {
+    "fetched": "2026-12-03",
+    "file": "ESP32-S3-WROOM-1.pdf",
+    "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf"
+  },
+  "JST-XH": {
+    "fetched": "2026-11-05",
+    "file": "JST-XH.pdf",
+    "note": "copied from DroidCANBridge",
+    "sha256": "9426b136902f11900825077535e5c65032b7fbc31ffb59c5e9e1f463bb20fb90",
+    "url": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+  },
+  "MF-NSMF": {
+    "fetched": "2026-11-18",
+    "file": "MF-NSMF.pdf",
+    "note": "copied from DroidCANBridge",
+    "sha256": "1e98bb9b863b43db0264681e6fd7683c0ecd033b63683fd8e3d7cab3e9c69bcb",
+    "url": "https://www.bourns.com/docs/Product-Datasheets/mf-nsmf.pdf"
   },
   "MMSZ5234B": {
     "fetched": "2026-12-03",
@@ -24,6 +57,13 @@
     "sha256": "1c2e8ca38c0a1afef95e4e329afc215094264244d161999f40765f5ef79d5720",
     "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf"
   },
+  "TCAN334": {
+    "fetched": "2026-11-05",
+    "file": "TCAN334.pdf",
+    "note": "copied from DroidCANBridge",
+    "sha256": "bb89f067e6a7902867bf6b82eaab762167f403ae8464a29ec4f318ab0c71628f",
+    "url": "https://www.ti.com/lit/ds/symlink/tcan334.pdf"
+  },
   "TLV1117LV": {
     "fetched": "2026-12-03",
     "file": "TLV1117LV.pdf",
@@ -35,6 +75,12 @@
     "file": "USB4105.pdf",
     "sha256": "fb331fbabee8392ed2937ed757c1610cb0f174b84625147c0b580a18eea8c0e5",
     "url": "https://gct.co/files/drawings/usb4105.pdf"
+  },
+  "USBLC6-2": {
+    "fetched": "2026-12-03",
+    "file": "USBLC6-2.pdf",
+    "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+    "url": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
   },
   "WAGO-2601": {
     "fetched": "2026-11-05",
