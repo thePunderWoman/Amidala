@@ -29,6 +29,13 @@ mpn "0603WAF5101T5E" manufacturer="UNI-ROYAL" kind=resistor value="5.1kΩ" {
 mpn "0603WAF1002T5E" manufacturer="UNI-ROYAL" kind=resistor value="10kΩ" {
     catalog lcsc="C25804"
 }
+mpn "0603WAF1004T5E" manufacturer="UNI-ROYAL" kind=resistor value="1MΩ" {
+    catalog lcsc="C22935"
+}
+// USB shield capacitor: 1206 X7R, 1 kV. Second source KEMET C1206C472KDRACTU (Mouser).
+mpn "1206B472K102NT" manufacturer="FH (Guangdong Fenghua)" kind=capacitor value="4.7nF" rated_voltage="1kV" {
+    catalog lcsc="C9192"
+}
 
 design amidala_v2 {
     stock { packages imperial="0603" }
@@ -57,6 +64,16 @@ design amidala_v2 {
         when kind=resistor
         when value="10kΩ"
         set mpn="0603WAF1002T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="1MΩ"
+        set mpn="0603WAF1004T5E"
+    }
+    match placement {
+        when kind=capacitor
+        when value="4.7nF"
+        set mpn="1206B472K102NT"
     }
 
     // ── Power ────────────────────────────────────────────────────────────────────────────
@@ -122,13 +139,25 @@ design amidala_v2 {
         footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_3V3.OUT note="LDO output; required >= 1 µF"
 
     // USB-C: power and programming. A sink needs 5.1 kΩ from each CC line to GND to be given VBUS
-    // (library usb-c note). D+/D- go to the S3's native USB on the comms sheet. SHIELD is tied to
-    // GND. SBU is unused on USB 2.0.
+    // (library usb-c note). D+/D- go to the S3's native USB on the comms sheet. SHIELD reaches
+    // GND through R_SHIELD || C_SHIELD (below). SBU is unused on USB 2.0.
     place usb-c-receptacle J_USB package=usb4105
     place pull-down R_CC1 node=J_USB.CC1 rail=J_USB.vbus value="5.1kΩ"
     place pull-down R_CC2 node=J_USB.CC2 rail=J_USB.vbus value="5.1kΩ"
     nc J_USB.SBU1 J_USB.SBU2 note="USB 2.0 only: sideband use pins unused"
 
+    // Shield to GND through 1 MΩ || 4.7 nF, not directly: a mains-powered laptop's earth then
+    // never carries the droid's ground-return current through the cable shield, which keeps that
+    // loop out of the audio. The 1 MΩ bleeds static charge off the shield; the 4.7 nF passes ESD
+    // and RF to GND. A 150 pF / 8 kV HBM discharge leaves about 255 V on 4.7 nF
+    // (8 kV × 150 / 4850), so the capacitor is a 1 kV part. For a direct tie, fit a 0 Ω 1206 in
+    // C_SHIELD's place.
+    place resistor R_SHIELD value="1MΩ" note="USB shield bleed to GND"
+    place capacitor C_SHIELD value="4.7nF" footprint="Capacitor_SMD:C_1206_3216Metric" \
+        note="USB shield to GND, 1 kV; fit 0 Ω here for a direct tie"
+    circuit J_USB.SHIELD R_SHIELD.a C_SHIELD.a name="USB_SHIELD"
+    circuit R_SHIELD.b C_SHIELD.b J_PWR.2
+
     // ── Ground ───────────────────────────────────────────────────────────────────────────
-    circuit J_PWR.2 U_3V3.GND J_USB.GND J_USB.SHIELD name="GND"
+    circuit J_PWR.2 U_3V3.GND J_USB.GND name="GND"
 }
