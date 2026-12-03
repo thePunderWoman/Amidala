@@ -215,10 +215,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:50"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:50"
 			(at -2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -226,6 +227,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -237,6 +239,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -504,10 +507,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:26"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:26"
 			(at 0 2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -515,6 +519,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -763,10 +768,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:44"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:44"
 			(at 2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -774,6 +780,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -928,10 +935,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:42"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:42"
 			(at 2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -939,6 +947,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1093,10 +1102,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:41"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:41"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1104,6 +1114,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1115,6 +1126,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1494,10 +1506,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:68"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:68"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1505,6 +1518,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1866,10 +1880,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:43"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:43"
 			(at 2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1877,6 +1892,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2096,6 +2112,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2107,6 +2124,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2118,10 +2136,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:35"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:35"
 			(at 2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2129,6 +2148,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2634,10 +2654,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:48"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:48"
 			(at 2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2645,6 +2666,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2656,6 +2678,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2810,10 +2833,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:66"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:66"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2821,6 +2845,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3069,10 +3094,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:67"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:67"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3080,6 +3106,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3329,10 +3356,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:19"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:19"
 			(at 0 2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3340,6 +3368,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3703,10 +3732,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:49"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:49"
 			(at -2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3714,6 +3744,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3725,6 +3756,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3992,10 +4024,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:28"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:28"
 			(at 0 2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4003,6 +4036,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4252,10 +4286,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:20"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:20"
 			(at 2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4263,6 +4298,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4274,6 +4310,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4477,10 +4514,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:65"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:65"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4488,6 +4526,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4737,10 +4776,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:22"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:22"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4748,6 +4788,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4996,10 +5037,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:40"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:40"
 			(at 0 2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5007,6 +5049,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5288,10 +5331,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:51"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:51"
 			(at -2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5299,6 +5343,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5310,6 +5355,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5464,10 +5510,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:54"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:54"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5475,6 +5522,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5723,10 +5771,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:62"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:62"
 			(at 0 2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5734,6 +5783,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5982,10 +6032,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:56"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:56"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5993,6 +6044,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6240,6 +6292,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6251,10 +6304,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:14"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:14"
 			(at -2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6262,6 +6316,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7736,6 +7791,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7747,10 +7803,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:39"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:39"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7758,6 +7815,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8572,10 +8630,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:46"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:46"
 			(at 2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8583,6 +8642,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8737,10 +8797,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:25"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:25"
 			(at 0 2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8748,6 +8809,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9007,10 +9069,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:45"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:45"
 			(at 2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9018,6 +9081,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9172,10 +9236,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:59"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:59"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9183,6 +9248,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9431,10 +9497,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:55"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:55"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9442,6 +9509,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9690,10 +9758,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:27"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:27"
 			(at 0 2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9701,6 +9770,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9949,10 +10019,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:58"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:58"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9960,6 +10031,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -10366,10 +10438,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:57"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:57"
 			(at 0 -2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10377,6 +10450,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -10625,10 +10699,11 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
-		(property "Stackup Source" "PCB/stackup/board.kdl:47"
+		(property "Stackup Source" "PCB/v1.x/stackup/board.kdl:47"
 			(at 2 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10636,6 +10711,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)

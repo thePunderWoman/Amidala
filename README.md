@@ -11,7 +11,7 @@
   </a>
 </p>
 
-**Amidala** is an ESP32-S3 firmware for controlling your droids. It runs on the [Amidala PCB](PCB/) — a PCB designed to make wiring a full-featured droid build straightforward — on the ESP32-S3 N16R8 module (16 MB flash, 8 MB PSRAM). Amidala is designed to pair with [Snips Controllers](https://github.com/thePunderWoman/SnipsControllers), coming soon, but can work with older Stealth controllers, bluetooth, or RC.
+**Amidala** is an ESP32-S3 firmware for controlling your droids. It runs on the [Amidala PCB](PCB/v1.x/) — a PCB designed to make wiring a full-featured droid build straightforward — on the ESP32-S3 N16R8 module (16 MB flash, 8 MB PSRAM). Amidala is designed to pair with [Snips Controllers](https://github.com/thePunderWoman/SnipsControllers), coming soon, but can work with older Stealth controllers, bluetooth, or RC.
 
 > **Building from source?** Amidala only supports the ESP32-S3 N16R8 module (16 MB flash, 8 MB Octal PSRAM); flash size and PSRAM mode are baked into the firmware image at build time. Build and upload with `pio run -t upload` (the `esp32s3-n16r8` environment is the default). Just want to flash a droid rather than develop firmware? The **Firmware Installer** wizard below flashes a prebuilt image over USB — no toolchain needed.
 
@@ -87,7 +87,7 @@ The Amidala PCB is a purpose-built carrier for the ESP32-S3, designed to consoli
 >
 > Likewise, UART1 and UART2 default to the dome drive and drive system's serial link respectively (matching the reference wiring), but either can be reassigned to the other from the web UI's Serial Ports page — e.g. if your build's wiring swaps which header the RoboClaw is actually connected to. UART0 always carries the primary serial-out / WCB mesh path and isn't reassignable.
 
-> **[PCB details, Stackup circuit design, and BOM →](PCB/)**
+> **[PCB details, Stackup circuit design, and BOM →](PCB/v1.x/)**
 
 ---
 
