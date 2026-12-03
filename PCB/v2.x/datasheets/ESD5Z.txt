@@ -1,0 +1,287 @@
+                                                                                        Share Feedback                     DATA SHEET
+                                                                                        Your Opinion Matters           www.onsemi.com
+
+
+ESD Protection Diode
+                                                                                                           SOD−523
+Micro−Packaged Diodes for ESD Protection                                                                   CASE 502
+                                                                                                           STYLE 1
+
+ESD5Z2.5T1G Series,
+SZESD5Z2.5T1G Series                                                                               1                        2
+  The ESD5Z Series is designed to protect voltage sensitive                                     Cathode                   Anode
+components from ESD and transient voltage events. Excellent
+clamping capability, low leakage, and fast response time, make these
+                                                                                                   MARKING DIAGRAM
+parts ideal for ESD protection on designs where board space is at a
+premium. Because of its small size, it is suited for use in cellular
+phones, portable devices, digital cameras, power supplies and many                                             XX   M
+                                                                                                                    G
+other portable applications.
+                                                                                                       1           G      2
+Specification Features:
+                                                                                                 XX = Specific Device Code
+ Low Clamping Voltage                                                                           M = Date Code
+ Small Body Outline Dimensions:                                                                 G  = Pb−Free Package
+              0.047 x 0.032 (1.20 mm x 0.80 mm)                                         (Note: Microdot may be in either location)
+ Low Body Height: 0.028 (0.7 mm)                                                       *Date Code orientation may vary
+ Stand−off Voltage: 2.5 V − 12 V                                                         depending upon manufacturing location.
+
+ Peak Power up to 240 Watts @ 8 x 20 ms Pulse
+ Low Leakage                                                                                  ORDERING INFORMATION
+ Response Time is Typically < 1 ns
+                                                                                           Device             Package          Shipping†
+ ESD Rating of Class 3 (> 16 kV) per Human Body Model
+                                                                                    SZ/ESD5ZxxxT1G            SOD−523           3000 /
+ IEC61000−4−2 Level 4 ESD Protection                                                                         Pb−Free         Tape & Reel
+ IEC61000−4−4 Level 4 EFT Protection
+                                                                                    SZ/ESD5ZxxxT5G            SOD−523           8000 /
+ SZ Prefix for Automotive and Other Applications Requiring Unique                                            Pb−Free         Tape & Reel
+  Site and Control Change Requirements; AEC−Q101 Qualified and                      †For information on tape and reel specifications,
+  PPAP Capable                                                                       including part orientation and tape sizes, please
+ These Devices are Pb−Free and are RoHS Compliant*                                  refer to our Tape and Reel Packaging Specifications
+                                                                                     Brochure, BRD8011/D.
+Mechanical Characteristics:
+CASE: Void-free, transfer-molded, thermosetting plastic
+                                                                                          DEVICE MARKING INFORMATION
+Epoxy Meets UL 94 V−0                                                               See specific marking information in the device marking
+LEAD FINISH: 100% Matte Sn (Tin)                                                    column of the Electrical Characteristics tables starting on
+                                                                                    page 3 of this data sheet.
+MOUNTING POSITION: Any
+QUALIFIED MAX REFLOW TEMPERATURE: 260C
+Device Meets MSL 1 Requirements
+
+
+
+
+*For additional information on our Pb−Free strategy and soldering details, please
+ download the onsemi Soldering and Mounting Techniques Reference Manual,
+ SOLDERRM/D.
+
+
+ Semiconductor Components Industries, LLC, 2014                       1                                        Publication Order Number:
+February, 2024 − Rev. 16                                                                                                    ESD5Z2.5T1/D
+                                  ESD5Z2.5T1G Series, SZESD5Z2.5T1G Series
+
+ MAXIMUM RATINGS
+                                      Rating                                             Symbol                 Value              Unit
+ IEC 61000−4−2 (ESD)                                                                                                                kV
+   Contact                                                                                                        30
+   Air                                                                                                            30
+ IEC 61000−4−4 (EFT)                                                                                              40                A
+ ESD Voltage                                                                                                                        kV
+  Per Human Body Model                                                                                            16                 V
+  Per Machine Model                                                                                               400
+ Total Power Dissipation on FR−4 Board (Note 1) @ TA = 25C                                PD                   500              mW
+ Junction and Storage Temperature Range                                                   TJ, Tstg          −55 to +150             C
+ Lead Solder Temperature − Maximum (10 Second Duration)                                     TL                    260               C
+Stresses exceeding those listed in the Maximum Ratings table may damage the device. If any of these limits are exceeded, device functionality
+should not be assumed, damage may occur and reliability may be affected.
+1. FR−4 printed circuit board, single−sided copper, mounting pad 1 cm2.
+See Application Note AND8308/D for further description of survivability specs.
+
+ELECTRICAL CHARACTERISTICS
+(TA = 25C unless otherwise noted)
+                                                                                                            I
+ Symbol                          Parameter
+                                                                                                       IF
+    IPP      Maximum Reverse Peak Pulse Current
+    VC       Clamping Voltage @ IPP
+  VRWM       Working Peak Reverse Voltage
+    IR       Maximum Reverse Leakage Current @ VRWM                                VC VBR VRWM
+                                                                                                                                    V
+                                                                                                            IR VF
+   VBR       Breakdown Voltage @ IT                                                                         IT
+    IT       Test Current
+    IF       Forward Current
+    VF       Forward Voltage @ IF                                                                           IPP
+    Ppk      Peak Power Dissipation
+    C        Max. Capacitance @VR = 0 and f = 1 MHz                                                  Uni−Directional
+
+ *See Application Note AND8308/D for detailed explanations of
+  datasheet parameters.
+
+
+
+
+                                                           www.onsemi.com                                                 Share Feedback
+                                                                     2                                                    Your Opinion Matters
+                                  ESD5Z2.5T1G Series, SZESD5Z2.5T1G Series
+
+ ELECTRICAL CHARACTERISTICS (TA = 25C unless otherwise noted, VF = 1.1 V Max. @ IF = 10 mA for all types)
+                                                        VBR (V)            VC (V)
+                                   VRWM     IR (mA)       @ IT             @ IPP =     VC (V) @     IPP     Ppk     C
+                                    (V)     @ VRWM      (Note 2)    IT     5.0 A†      Max IPP†    (A)†    (W)†    (pF)          VC
+                                                                                                                                Per
+                        Device                                                                                             IEC61000−4−2
+       Device*          Marking     Max       Max         Min      mA        Typ         Max       Max     Max     Typ        (Note 3)
+ ESD5Z2.5T1G/T5G           ZD        2.5      6.0         4.0       1.0      6.5         10.9      11.0    120     145     Figures 1 and 2
+                                                                                                                             See Below
+ ESD5Z3.3T1G/T5G           ZE        3.3      0.05        5.0       1.0      8.4         14.1      11.2    158     105        (Note 4)
+ ESD5Z5.0T1G/T5G           ZF        5.0      0.05        6.2       1.0      11.6        18.6       9.4    174      80
+ ESD5Z6.0T1G/T5G           ZG        6.0      0.01        6.8       1.0      12.4        20.5       8.8    181      70
+ ESD5Z7.0T1G/T5G           ZH        7.0      0.01        7.5       1.0      13.5        22.7       8.8    200      65
+ ESD5Z12T1G/T5G            ZM        12       0.01        14.1      1.0       17          25        9.6    240      55
+Product parametric performance is indicated in the Electrical Characteristics for the listed test conditions, unless otherwise noted. Product
+performance may not be indicated by the Electrical Characteristics if operated under different conditions.
+* Includes SZ-prefix devices where applicable.
+†Surge current waveform per Figure 5.
+2. VBR is measured with a pulse test current IT at an ambient temperature of 25C.
+3. For test procedure see Figures 3 and 4 and Application Note AND8307/D.
+4. ESD5Z5.0T1G shown below. Other voltages available upon request.
+
+
+
+
+      Figure 1. ESD Clamping Voltage Screenshot                                    Figure 2. ESD Clamping Voltage Screenshot
+        Positive 8 kV contact per IEC 61000−4−2                                     Negative 8 kV contact per IEC 61000−4−2
+
+
+
+
+                                                           www.onsemi.com                                             Share Feedback
+                                                                     3                                                Your Opinion Matters
+                                 ESD5Z2.5T1G Series, SZESD5Z2.5T1G Series
+
+                                                                                                                 IEC61000−4−2 Waveform
+ IEC 61000−4−2 Spec.
+                                                                                                         Ipeak
+                        First Peak
+           Test Volt-    Current                        Current at                 Current at            100%
+  Level    age (kV)         (A)                         30 ns (A)                  60 ns (A)              90%
+    1          2           7.5                                   4                     2
+    2          4           15                                    8                     4                   I @ 30 ns
+    3          6          22.5                                   12                    6
+    4          8           30                                    16                    8                   I @ 60 ns
+
+
+                                                                                                          10%
+
+                                                                                                                              tP = 0.7 ns to 1 ns
+
+
+                                                                               Figure 3. IEC61000−4−2 Spec
+
+          ESD Gun                                                                           Oscilloscope
+
+
+
+                                                                         50 W
+                                                                         Cable                   50 W
+
+
+
+
+                                                                         Figure 4. Diagram of ESD Test Setup
+
+The following is taken from Application Note                                                             systems such as cell phones or laptop computers it is not
+AND8308/D − Interpretation of Datasheet Parameters                                                       clearly defined in the spec how to specify a clamping voltage
+for ESD Devices.                                                                                         at the device level. onsemi has developed a way to examine
+                                                                                                         the entire voltage waveform across the ESD protection
+ESD Voltage Clamping
+   For sensitive circuit elements it is important to limit the                                           diode over the time domain of an ESD pulse in the form of
+voltage that an IC will be exposed to during an ESD event                                                an oscilloscope screenshot, which can be found on the
+to as low a voltage as possible. The ESD clamping voltage                                                datasheets for all ESD protection diodes. For more
+is the voltage drop across the ESD protection diode during                                               information on how onsemi creates these screenshots and
+an ESD event per the IEC61000−4−2 waveform. Since the                                                    how to interpret them please refer to AND8307/D.
+IEC61000−4−2 was written as a pass/fail spec for larger
+
+                                                               100
+                                                                         tr           PEAK VALUE IRSM @ 8 ms
+                                                               90
+
+
+
+
+                                     % OF PEAK PULSE CURRENT
+                                                               80                                       PULSE WIDTH (tP) IS DEFINED
+                                                                                                        AS THAT POINT WHERE THE
+                                                               70                                       PEAK CURRENT DECAY = 8 ms
+                                                               60
+                                                                                                HALF VALUE IRSM/2 @ 20 ms
+                                                               50
+                                                               40
+                                                               30
+                                                                              tP
+                                                               20
+                                                               10
+                                                                0
+                                                                     0                 20              40              60             80
+                                                                                                  t, TIME (ms)
+                                                                              Figure 5. 8 X 20 ms Pulse Waveform
+
+
+                                                                                        www.onsemi.com                                              Share Feedback
+                                                                                                    4                                               Your Opinion Matters
+                                                                                                                   MECHANICAL CASE OUTLINE
+                                                                                                                                                   PACKAGE DIMENSIONS
+
+
+
+                                                                          SOD−523−2 1.20x0.80x0.60
+                                                                                CASE 502
+                                                                                 ISSUE G
+                                                                                                                                                                DATE 18 NOV 2026
+
+
+
+
+                               GENERIC
+                           MARKING DIAGRAM*
+
+
+                             XX   M                     XX   M
+                    1                    2      1                     2
+                        STYLE 1                       STYLE 2
+
+                          XX        = Specific Device Code
+                          M         Date Code
+
+              *This information is generic. Please refer to
+               device data sheet for actual part marking.
+               Pb−Free indicator, “G” or microdot “G”, may
+               or may not be present. Some products may
+               not follow the Generic Marking.
+               STYLE 1:                                 STYLE 2:
+                 PIN 1. CATHODE (POLARITY BAND)                    NO POLARITY
+                     2. ANODE
+
+                                                                                         Electronic versions are uncontrolled except when accessed directly from the Document Repository.
+ DOCUMENT NUMBER:                            98AON11524D                                 Printed versions are uncontrolled except when stamped “CONTROLLED COPY” in red.
+
+             DESCRIPTION:                    SOD−523−2 1.20x0.80x0.60                                                                                                  PAGE 1 OF 1
+
+ onsemi and               are trademarks of Semiconductor Components Industries, LLC dba onsemi or its subsidiaries in the United States and/or other countries. onsemi reserves
+ the right to make changes without further notice to any products herein. onsemi makes no warranty, representation or guarantee regarding the suitability of its products for any particular
+ purpose, nor does onsemi assume any liability arising out of the application or use of any product or circuit, and specifically disclaims any and all liability, including without limitation
+ special, consequential or incidental damages. onsemi does not convey any license under its patent rights nor the rights of others.
+
+
+
+© Semiconductor Components Industries, LLC, 2019                                                                                                                       www.onsemi.com
+ onsemi,                , and other names, marks, and brands are registered and/or common law trademarks of Semiconductor Components Industries, LLC dba “onsemi” or its affiliates
+ and/or subsidiaries in the United States and/or other countries. onsemi owns the rights to a number of patents, trademarks, copyrights, trade secrets, and other intellectual property.
+ A listing of onsemi’s product/patent coverage may be accessed at www.onsemi.com/site/pdf/Patent−Marking.pdf. onsemi reserves the right to make changes at any time to any
+ products or information herein, without notice. The information herein is provided “as−is” and onsemi makes no warranty, representation or guarantee regarding the accuracy of the
+ information, product features, availability, functionality, or suitability of its products for any particular purpose, nor does onsemi assume any liability arising out of the application or use
+ of any product or circuit, and specifically disclaims any and all liability, including without limitation special, consequential or incidental damages. Buyer is responsible for its products
+ and applications using onsemi products, including compliance with all laws, regulations and safety requirements or standards, regardless of any support or applications information
+ provided by onsemi. “Typical” parameters which may be provided in onsemi data sheets and/or specifications can and do vary in different applications and actual performance may
+ vary over time. All operating parameters, including “Typicals” must be validated for each customer application by customer’s technical experts. onsemi does not convey any license
+ under any of its intellectual property rights nor the rights of others. onsemi products are not designed, intended, or authorized for use as a critical component in life support systems
+ or any FDA Class 3 medical devices or medical devices with a same or similar classification in a foreign jurisdiction or any devices intended for implantation in the human body. Should
+ Buyer purchase or use onsemi products for any such unintended or unauthorized application, Buyer shall indemnify and hold onsemi and its officers, employees, subsidiaries, affiliates,
+ and distributors harmless against all claims, costs, damages, and expenses, and reasonable attorney fees arising out of, directly or indirectly, any claim of personal injury or death
+ associated with such unintended or unauthorized use, even if such claim alleges that onsemi was negligent regarding the design or manufacture of the part. onsemi is an Equal
+ Opportunity/Affirmative Action Employer. This literature is subject to all applicable copyright laws and is not for resale in any manner.
+
+
+ADDITIONAL INFORMATION
+    TECHNICAL PUBLICATIONS:                                                                               ONLINE SUPPORT: www.onsemi.com/support
+    Technical Library: www.onsemi.com/design/resources/technical−documentation                            For additional information, please contact your local Sales Representative at
+    onsemi Website: www.onsemi.com                                                                        www.onsemi.com/support/sales
+
+
+
+
+

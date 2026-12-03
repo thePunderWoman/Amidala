@@ -1,0 +1,3271 @@
+Digi XBee® 3
+RF Module
+
+
+
+
+Hardware Reference Manual
+      Revision history—90001543
+
+       Revision     Date            Description
+       S            July 2020       Added graphics of attaching a device to a board. Added information
+                                    on over-voltage detection.
+       T            July 2021       Added safety instructions and UKCA labeling requirements.
+       U            September       Updated Mexican certifications.
+                    2021
+       V            March 2022      Added translated safety instructions.
+       W            June 2026       Added value for receiver sensitivity at 1 Mbps (BLE) to Power,
+                                    sensitivity, and performance specifications.
+                                    Updated to be in line with Bluetooth® SIG branding
+                                    guidelines: changed references from "BLE" to "Bluetooth® Low
+                                    Energy (LE)," verified all instances of "Bluetooth" included the
+                                    registered trademark and are uppercase, removed any instances of
+                                    "-enabled."
+
+
+
+Trademarks and copyright
+      Digi, Digi International, and the Digi logo are trademarks or registered trademarks in the United
+      States and other countries worldwide. All other trademarks mentioned in this document are the
+      property of their respective owners.
+      © 2017-2026 Digi International Inc. All rights reserved.
+
+
+Disclaimers
+      Information in this document is subject to change without notice and does not represent a
+      commitment on the part of Digi International. Digi provides this document “as is,” without warranty
+      of any kind, expressed or implied, including, but not limited to, the implied warranties of fitness or
+      merchantability for a particular purpose. Digi may make improvements and/or changes in this
+      manual or in the product(s) and/or the program(s) described in this manual at any time.
+
+
+Warranty
+      To view product warranty information, go to the following website:
+             www.digi.com/howtobuy/terms
+
+
+Customer support
+      Gather support information: Before contacting Digi technical support for help, gather the following
+      information:
+           Product name and model
+           Product serial number (s)
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                           2
+         Firmware version
+         Operating system/browser (if applicable)
+         Logs (from time of reported issue)
+         Trace (if possible)
+         Description of issue
+         Steps to reproduce
+      Contact Digi technical support: Digi offers multiple technical support plans and service packages.
+      Contact us at +1 952.912.3444 or visit us at www.digi.com/support.
+
+
+Feedback
+      To provide feedback on this document, email your comments to
+            techcomm@digi.com
+      Include the document title and part number (Digi XBee® 3 RF Module Hardware Reference
+      Manual, 90001543 W) in the subject line of your email.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                      3
+      Contents
+
+         Digi XBee® 3 RF Module Hardware Reference Manual
+
+         Safety instructions
+         Safety instructions                                10
+             XBee modules                                   10
+         Инструкции за безопасност                          10
+             XBee модули                                    10
+         Sigurnosne upute                                   11
+             XBee moduli                                    11
+         Bezpečnostní instrukce                             11
+             moduly XBee                                    11
+         Sikkerhedsinstruktioner                            12
+             XBee moduler                                   12
+         Veiligheidsinstructies                             12
+             XBee-modules                                   12
+         Ohutusjuhised                                      13
+             XBee moodulid                                  13
+         Turvallisuusohjeet                                 14
+             XBee moduulit                                  14
+         Consignes de sécurité                              14
+             Modules XBee                                   14
+         Sicherheitshinweise                                15
+             XBee-Module                                    15
+         Οδηγίες ασφαλείας                                  15
+             Μονάδες XBee                                   15
+         Biztonsági utasítások                              16
+             XBee modulok                                   16
+         Istruzioni di sicurezza                            17
+             Moduli XBee                                    17
+         Drošības instrukcijas                              17
+             XBee moduļi                                    17
+         Saugos instrukcijos                                18
+             XBee moduliai                                  18
+         Sikkerhetsinstruksjoner                            18
+             XBee-moduler                                   18
+         Instrukcje bezpieczeństwa                          19
+             Moduły XBee                                    19
+         Instruções de segurança                            20
+             Módulos XBee                                   20
+         Instructiuni de siguranta                          20
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual            4
+            module XBee                                            20
+         Bezpečnostné inštrukcie                                   21
+            moduly XBee                                            21
+         Varnostna navodila                                        21
+            XBee moduli                                            21
+         Instrucciones de seguridad                                22
+            Módulos XBee                                           22
+         Säkerhets instruktioner                                   22
+            XBee-moduler                                           22
+
+         General XBee 3 specifications
+         General specifications                                    25
+         Electrical characteristics                                25
+         Power, sensitivity, and performance specifications        26
+         Regulatory conformity summary                             27
+         Serial communication specifications                       28
+            UART pin assignments                                   28
+            SPI pin assignments                                    28
+         Electro Static Discharge (ESD)                            28
+
+         IEEE 802.15.4-specific specifications
+         Networking and security specifications                    30
+         Serial interface specifications                           30
+
+         Mechanical drawings
+         XBee 3 RF Module surface-mount antennas                   32
+            XBee 3 RF Module surface-mount - U.FL/RF pad antenna   32
+            XBee 3 RF Module surface-mount - embedded antenna      33
+         Micro antennas                                            34
+            Micro (U.FL/RF Pad)                                    34
+            Micro (chip antenna)                                   35
+         XBee 3 RF Module through-hole antennas                    36
+            XBee 3 RF Module through-hole - PCB antenna            36
+            XBee 3 RF Module through-hole - U.FL antenna           36
+            XBee 3 RF Module through-hole - RPSMA antenna          37
+
+         Pin signals
+         Pin signals for the surface-mount XBee 3 RF Module        39
+         Pin signals for the micro-mount XBee 3 RF Module          42
+         Pin signals for the through-hole XBee 3 RF Module         45
+         Recommended pin connections                               46
+         Connect the UART for flow control                         46
+
+         Design notes
+         Power supply design                                       52
+         Board layout                                              52
+         Antenna performance                                       52
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                   5
+         Design notes for PCB antenna and chip antenna devices        53
+           Surface-mount embedded antenna keepout area                53
+           Micro chip antenna keepout area                            54
+           Through-hole embedded antenna keepout area                 55
+         Design notes for RF pad devices                              56
+         Copper keepout for test points                               58
+
+         Regulatory information
+         United States (FCC)                                          61
+            OEM labeling requirements                                 61
+            FCC notices                                               61
+            FCC-approved antennas                                     62
+            RF exposure                                               72
+            XBee 3 USB Adapter                                        72
+            FCC publication 996369 related information                72
+            Over-voltage detection                                    73
+         Europe (CE/UKCA)                                             73
+            Maximum power and frequency specifications                73
+            CE and UKCA OEM labeling requirements                     74
+            Declarations of conformity                                75
+            Antennas                                                  75
+         ISED (Innovation, Science and Economic Development Canada)   76
+            Labeling requirements                                     76
+            For XBee 3                                                76
+            RF Exposure                                               76
+         Australia (RCM)/New Zealand                                  77
+         Brazil ANATEL                                                77
+            Modelo: XBee 3                                            77
+         Japan (TELEC)                                                78
+         Mexico (IFETEL)                                              79
+            OEM labeling requirements                                 79
+         South Korea                                                  79
+
+         XBIB-C development boards
+         XBIB-C Micro Mount reference                                 81
+             Incorrect                                                82
+             Correct                                                  83
+         XBIB-C SMT reference                                         86
+         XBIB-CU TH reference                                         88
+         XBIB-C-GPS reference                                         90
+         Interface with the XBIB-C-GPS module                         92
+             I2C communication                                        93
+             UART communication                                       93
+         Attach the XBee 3 RF Module                                  93
+             Micro                                                    93
+             Surface-mount                                            94
+             Through-hole                                             94
+
+         Manufacturing information
+         Recommended solder reflow cycle                              96
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                      6
+         Handling and storage                      96
+         Recommended footprint                     96
+         Flux and cleaning                         98
+         Reworking                                 99
+
+         Troubleshooting
+         Brownout issue                            101
+            Voltage brownout                       101
+            Voltage ramp up discontinuities        101
+            How to distinguish revision B parts    101
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual    7
+      Digi XBee® 3 RF Module Hardware Reference
+      Manual
+      This manual provides information for the XBee 3 RF Module hardware. The XBee 3 RF Module can
+      be any of the following form factors:
+         n   Micro-mount
+         n   Through-hole
+         n   Surface-mount
+      For more information about the operation and programming functions of the device, see:
+         n   XBee 3 DigiMesh RF Module User Guide
+         n   XBee 3 Zigbee RF Module User Guide
+         n   XBee 3 802.15.4 RF Module User Guide
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                               8
+      Safety instructions
+
+      Safety instructions                          10
+      Инструкции за безопасност                    10
+      Sigurnosne upute                             11
+      Bezpečnostní instrukce                       11
+      Sikkerhedsinstruktioner                      12
+      Veiligheidsinstructies                       12
+      Ohutusjuhised                                13
+      Turvallisuusohjeet                           14
+      Consignes de sécurité                        14
+      Sicherheitshinweise                          15
+      Οδηγίες ασφαλείας                            15
+      Biztonsági utasítások                        16
+      Istruzioni di sicurezza                      17
+      Drošības instrukcijas                        17
+      Saugos instrukcijos                          18
+      Sikkerhetsinstruksjoner                      18
+      Instrukcje bezpieczeństwa                    19
+      Instruções de segurança                      20
+      Instructiuni de siguranta                    20
+      Bezpečnostné inštrukcie                      21
+      Varnostna navodila                           21
+      Instrucciones de seguridad                   22
+      Säkerhets instruktioner                      22
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual   9
+Safety instructions                                                                     Safety instructions
+
+
+Safety instructions
+
+       XBee modules
+           n   The XBee radio module cannot be guaranteed operation due to the radio link and so should
+               not be used for interlocks in safety critical devices such as machines or automotive
+               applications.
+           n   The XBee radio module has not been approved for use in (this list is not exhaustive):
+                l   medical devices
+                l   nuclear applications
+                l   explosive or flammable atmospheres
+           n   There are no user serviceable components inside the XBee radio module. Do not remove
+               the shield or modify the XBee in any way. Modifications may exclude the module from any
+               warranty and can cause the XBee radio to operate outside of regulatory compliance for a
+               given country, leading to the possible illegal operation of the radio.
+           n   Use industry standard ESD protection when handling the XBee module.
+           n   Take care while handling to avoid electrical damage to the PCB and components.
+           n   Do not expose XBee radio modules to water or moisture.
+           n   Use this product with the antennas specified in the XBee module user guides.
+           n   The end user must be told how to remove power from the XBee radio module or to locate the
+               antennas 20 cm from humans or animals.
+
+
+Инструкции за безопасност
+
+       XBee модули
+           n   Радио модулът XBee не може да бъде гарантиран за работа поради радиовръзката и
+               затова не трябва да се използва за блокировки в критични за безопасността
+               устройства като машини или автомобилни приложения.
+           n   Радио модулът XBee не е одобрен за използване в (този списък не е изчерпателен):
+                l   медицински изделия
+                l   ядрени приложения
+                l   експлозивна или запалима атмосфера
+           n   В радиомодула XBee няма компоненти, които могат да се обслужват от потребителя.
+               Не премахвайте щита и не модифицирайте XBee по никакъв начин. Модификациите
+               могат да изключат модула от всякаква гаранция и да накарат радиото XBee да
+               работи извън регулаторното съответствие за дадена държава, което води до
+               възможна незаконна работа на радиото.
+           n   Използвайте стандартна ESD защита при работа с XBee модула.
+           n   Внимавайте, докато боравите, за да избегнете електрически повреди на печатната
+               платка и компонентите.
+           n   Не излагайте радиомодулите XBee на вода или влага.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                       10
+Safety instructions                                                                          Sigurnosne upute
+
+
+           n   Използвайте този продукт с антените, посочени в ръководствата за потребителя на
+               модула XBee.
+           n   Крайният потребител трябва да бъде казано как да премахне захранването от
+               радиомодула XBee или да разположи антените на 20 см от хора или животни.
+
+
+Sigurnosne upute
+
+       XBee moduli
+           n   Radio modulu XBee ne može se jamčiti rad zbog radio veze i stoga se ne smije koristiti za
+               blokade u sigurnosnim kritičnim uređajima kao što su strojevi ili automobilske aplikacije.
+           n   XBee radio modul nije odobren za upotrebu u (ovaj popis nije konačan):
+                l   medicinskih uređaja
+                l   nuklearne primjene
+                l   eksplozivne ili zapaljive atmosfere
+           n   Unutar XBee radio modula nema komponenti koje može servisirati korisnik. Nemojte
+               uklanjati štit i ni na koji način modificirati XBee. Izmjene mogu isključiti modul iz bilo kakvog
+               jamstva i mogu uzrokovati rad XBee radija izvan usklađenosti s propisima za određenu
+               zemlju, što može dovesti do mogućeg nezakonitog rada radija.
+           n   Koristite standardnu ESD zaštitu pri rukovanju XBee modulom.
+           n   Budite oprezni tijekom rukovanja kako biste izbjegli električna oštećenja PCB-a i
+               komponenti.
+           n   Ne izlažite XBee radio module vodi ili vlazi.
+           n   Koristite ovaj proizvod s antenama navedenim u korisničkim vodičima za XBee modul.
+           n   Krajnjem korisniku se mora reći kako da isključi napajanje iz XBee radio modula ili da locira
+               antene 20 cm od ljudi ili životinja.
+
+
+Bezpečnostní instrukce
+
+       moduly XBee
+           n   Rádiový modul XBee nemůže zaručit provoz kvůli rádiovému spojení, a proto by neměl být
+               používán pro blokování v zařízeních kritických z hlediska bezpečnosti, jako jsou stroje nebo
+               automobilové aplikace.
+           n   Rádiový modul XBee nebyl schválen pro použití v (tento seznam není vyčerpávající):
+                l   zdravotnické prostředky
+                l   jaderné aplikace
+                l   výbušné nebo hořlavé atmosféry
+           n   Uvnitř rádiového modulu XBee nejsou žádné uživatelsky opravitelné součásti.
+               Neodstraňujte štít ani nijak neupravujte XBee. Úpravy mohou vyjmout modul z jakékoli
+               záruky a mohou způsobit, že rádio XBee bude fungovat mimo zákonnou shodu pro danou
+               zemi, což povede k možnému nezákonnému provozu rádia.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                             11
+Safety instructions                                                                Sikkerhedsinstruktioner
+
+
+           n   Při manipulaci s modulem XBee používejte standardní ochranu ESD.
+           n   Při manipulaci buďte opatrní, aby nedošlo k elektrickému poškození desky plošných spojů a
+               součástí.
+           n   Nevystavujte rádiové moduly XBee vodě nebo vlhkosti.
+           n   Používejte tento produkt s anténami uvedenými v uživatelských příručkách modulu XBee.
+           n   Koncový uživatel musí být informován, jak odpojit napájení rádiového modulu XBee nebo
+               jak umístit antény 20 cm od lidí nebo zvířat.
+
+
+Sikkerhedsinstruktioner
+
+       XBee moduler
+           n   XBee-radiomodulet kan ikke garanteres drift på grund af radioforbindelsen og bør derfor
+               ikke bruges til aflåsninger i sikkerhedskritiske enheder såsom maskiner eller
+               bilapplikationer.
+           n   XBee-radiomodulet er ikke godkendt til brug i (denne liste er ikke udtømmende):
+                l   medicinsk udstyr
+                l   nukleare applikationer
+                l   eksplosive eller brandfarlige atmosfærer
+           n   Der er ingen komponenter, der kan repareres af brugeren, inde i XBee-radiomodulet. Fjern
+               ikke skjoldet eller modificer XBee på nogen måde. Ændringer kan udelukke modulet fra
+               enhver garanti og kan få XBee-radioen til at fungere uden for lovgivningsoverholdelse for et
+               givet land, hvilket kan føre til den mulige ulovlige drift af radioen.
+           n   Brug industristandard ESD-beskyttelse, når du håndterer XBee-modulet.
+           n   Vær forsigtig under håndteringen for at undgå elektrisk beskadigelse af printet og
+               komponenterne.
+           n   Udsæt ikke XBee-radiomoduler for vand eller fugt.
+           n   Brug dette produkt med de antenner, der er specificeret i XBee-modulets
+               brugervejledninger.
+           n   Slutbrugeren skal fortælles, hvordan man fjerner strømmen fra XBee-radiomodulet eller
+               placerer antennerne 20 cm fra mennesker eller dyr.
+
+
+Veiligheidsinstructies
+
+       XBee-modules
+           n   De werking van de XBee-radiomodule kan niet worden gegarandeerd vanwege de
+               radioverbinding en mag daarom niet worden gebruikt voor vergrendelingen in
+               veiligheidskritieke apparaten zoals machines of autotoepassingen.
+           n   De XBee-radiomodule is niet goedgekeurd voor gebruik in (deze lijst is niet uitputtend):
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                          12
+Safety instructions                                                                         Ohutusjuhised
+
+
+                l   o medische apparaten
+                l   o nucleaire toepassingen
+                l   o explosieve of ontvlambare atmosferen
+           n   Er zijn geen door de gebruiker te onderhouden componenten in de XBee-radiomodule.
+               Verwijder het schild niet en wijzig de XBee op geen enkele manier. Modificaties kunnen de
+               module uitsluiten van enige garantie en kunnen ertoe leiden dat de XBee-radio werkt buiten
+               de regelgeving voor een bepaald land, wat kan leiden tot de mogelijke illegale werking van
+               de radio.
+           n   Gebruik industriestandaard ESD-bescherming bij het hanteren van de XBee-module.
+           n   Wees voorzichtig bij het hanteren om elektrische schade aan de printplaat en componenten
+               te voorkomen.
+           n   Stel XBee-radiomodules niet bloot aan water of vocht.
+           n   Gebruik dit product met de antennes die zijn gespecificeerd in de gebruikershandleidingen
+               van de XBee-module.
+           n   De eindgebruiker moet worden verteld hoe de voeding van de XBee-radiomodule moet
+               worden losgekoppeld of hoe de antennes op 20 cm van mensen of dieren moeten worden
+               geplaatst.
+
+
+Ohutusjuhised
+
+       XBee moodulid
+           n   XBee raadiomooduli tööd ei saa raadiolingi tõttu garanteerida ja seetõttu ei tohiks seda
+               kasutada ohutuse seisukohalt oluliste seadmete (nt masinad või autorakendused)
+               blokeerimiseks.
+           n   XBee raadiomoodulit ei ole heaks kiidetud kasutamiseks (see loetelu ei ole ammendav):
+                l   meditsiiniseadmed
+                l   tuumarakendused
+                l   plahvatusohtlik või tuleohtlik keskkond
+           n   XBee raadiomoodulis ei ole kasutaja poolt hooldatavaid komponente. Ärge eemaldage
+               kaitset ega muutke XBee mingil viisil. Muudatused võivad mooduli garantiist välja jätta ja
+               XBee raadio töötab väljaspool antud riigi regulatiivseid vastavusi, põhjustades raadio
+               võimaliku ebaseadusliku kasutamise.
+           n   Kasutage XBee mooduli käsitsemisel tööstusharu standardset ESD-kaitset.
+           n   Olge käsitsemisel ettevaatlik, et vältida PCB ja komponentide elektrikahjustusi.
+           n   Ärge jätke XBee raadiomooduleid vee või niiskuse kätte.
+           n   Kasutage seda toodet XBee mooduli kasutusjuhendis kirjeldatud antennidega.
+           n   Lõppkasutajale tuleb öelda, kuidas XBee raadiomoodulilt toide eemaldada või antennid
+               inimestest või loomadest 20 cm kaugusele paigutada.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                          13
+Safety instructions                                                                        Turvallisuusohjeet
+
+
+Turvallisuusohjeet
+
+       XBee moduulit
+           n   XBee-radiomoduulin toimintaa ei voida taata radiolinkin vuoksi, joten sitä ei tule käyttää
+               turvallisuuden kannalta kriittisten laitteiden, kuten koneiden tai autosovellusten,
+               lukitsemiseen.
+           n   XBee-radiomoduulia ei ole hyväksytty käytettäväksi (tämä luettelo ei ole tyhjentävä):
+                l   lääketieteelliset laitteet
+                l   ydinvoimasovellukset
+                l   räjähdysvaarallisiin tai syttyviin tiloihin
+           n   XBee-radiomoduulin sisällä ei ole käyttäjän huollettavia osia. Älä poista suojusta tai
+               muokkaa XBeetä millään tavalla. Muutokset voivat sulkea moduulin takuun ulkopuolelle ja
+               aiheuttaa sen, että XBee-radio toimii tietyn maan säädöstenmukaisuuden ulkopuolella,
+               mikä johtaa radion mahdolliseen laittomaan käyttöön.
+           n   Käytä alan standardia ESD-suojausta käsitellessäsi XBee-moduulia.
+           n   Ole varovainen käsitellessäsi, jotta vältät piirilevyn ja komponenttien sähkövauriot.
+           n   Älä altista XBee-radiomoduuleja vedelle tai kosteudelle.
+           n   Käytä tätä tuotetta XBee-moduulin käyttöoppaissa määriteltyjen antennien kanssa.
+           n   Loppukäyttäjälle on kerrottava, kuinka XBee-radiomoduulin virta katkaistaan tai antennit
+               sijoitetaan 20 cm:n etäisyydelle ihmisistä tai eläimistä.
+
+
+Consignes de sécurité
+
+       Modules XBee
+           n   Le fonctionnement du module radio XBee ne peut pas être garanti en raison de la liaison
+               radio et ne doit donc pas être utilisé pour les verrouillages dans des dispositifs critiques pour
+               la sécurité tels que des machines ou des applications automobiles.
+           n   Le module radio XBee n'a pas été approuvé pour une utilisation dans (cette liste n'est pas
+               exhaustive) :
+                l   dispositifs médicaux
+                l   applications nucléaires
+                l   atmosphères explosives ou inflammables
+           n   Il n'y a aucun composant réparable par l'utilisateur à l'intérieur du module radio XBee. Ne
+               retirez pas la protection et ne modifiez en aucune façon le XBee. Les modifications peuvent
+               exclure le module de toute garantie et peuvent entraîner le fonctionnement de la radio XBee
+               en dehors de la conformité réglementaire pour un pays donné, ce qui peut entraîner un
+               fonctionnement illégal de la radio.
+           n   Utilisez la protection ESD standard de l'industrie lors de la manipulation du module XBee.
+           n   Soyez prudent lors de la manipulation afin d'éviter des dommages électriques au circuit
+               imprimé et aux composants.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                            14
+Safety instructions                                                                    Sicherheitshinweise
+
+
+           n   N'exposez pas les modules radio XBee à l'eau ou à l'humidité.
+           n   Utilisez ce produit avec les antennes spécifiées dans les guides d'utilisation du module
+               XBee.
+           n   L'utilisateur final doit savoir comment couper l'alimentation du module radio XBee ou placer
+               les antennes à 20 cm des humains ou des animaux.
+
+
+Sicherheitshinweise
+
+       XBee-Module
+           n   Der Betrieb des XBee-Funkmoduls kann aufgrund der Funkverbindung nicht garantiert
+               werden und sollte daher nicht für Verriegelungen in sicherheitskritischen Geräten wie
+               Maschinen oder Automobilanwendungen verwendet werden.
+           n   Das XBee-Funkmodul ist nicht zugelassen für den Einsatz in (diese Liste ist nicht
+               vollständig):
+                l   Medizinprodukte
+                l   nukleare Anwendungen
+                l   explosive oder brennbare Atmosphären
+           n   Das XBee-Funkmodul enthält keine vom Benutzer zu wartenden Komponenten. Entfernen
+               Sie nicht die Abschirmung oder modifizieren Sie das XBee in irgendeiner Weise.
+               Modifikationen können das Modul von jeglicher Garantie ausschließen und dazu führen,
+               dass das XBee-Funkgerät außerhalb der gesetzlichen Vorschriften für ein bestimmtes Land
+               betrieben wird, was zu einem möglichen illegalen Betrieb des Funkgeräts führen kann.
+           n   Verwenden Sie beim Umgang mit dem XBee-Modul ESD-Schutz nach Industriestandard.
+           n   Seien Sie vorsichtig bei der Handhabung, um elektrische Schäden an der Leiterplatte und
+               den Komponenten zu vermeiden.
+           n   XBee-Funkmodule nicht Wasser oder Feuchtigkeit aussetzen.
+           n   Verwenden Sie dieses Produkt mit den in den Benutzerhandbüchern des XBee-Moduls
+               angegebenen Antennen.
+           n   Dem Endbenutzer muss mitgeteilt werden, wie er das XBee-Funkmodul von der
+               Stromversorgung trennt oder die Antennen 20 cm von Menschen oder Tieren entfernt
+               aufstellt.
+
+
+Οδηγίες ασφαλείας
+
+       Μονάδες XBee
+           n   Η μονάδα ραδιοφώνου XBee δεν μπορεί να εγγυηθεί τη λειτουργία της λόγω της
+               ραδιοζεύξης και επομένως δεν πρέπει να χρησιμοποιείται για ασφάλειες σε κρίσιμες για
+               την ασφάλεια συσκευές, όπως μηχανήματα ή εφαρμογές αυτοκινήτου.
+           n   Η μονάδα ραδιοφώνου XBee δεν έχει εγκριθεί για χρήση σε (αυτή η λίστα δεν είναι
+               εξαντλητική):
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                          15
+Safety instructions                                                                 Biztonsági utasítások
+
+
+                l   ιατροτεχνολογικά προϊόντα
+                l   πυρηνικές εφαρμογές
+                l   εκρηκτικές ή εύφλεκτες ατμόσφαιρες
+           n   Δεν υπάρχουν εξαρτήματα που να μπορούν να επισκευαστούν από το χρήστη μέσα στη
+               μονάδα ραδιοφώνου XBee. Μην αφαιρείτε την ασπίδα και μην τροποποιείτε το XBee με
+               κανέναν τρόπο. Οι τροποποιήσεις ενδέχεται να αποκλείουν τη μονάδα από οποιαδήποτε
+               εγγύηση και μπορεί να προκαλέσουν τη λειτουργία του ραδιοφώνου XBee εκτός της
+               συμμόρφωσης με τους κανονισμούς για μια δεδομένη χώρα, οδηγώντας σε πιθανή
+               παράνομη λειτουργία του ραδιοφώνου.
+           n   Χρησιμοποιήστε βιομηχανική προστασία ESD κατά το χειρισμό της μονάδας XBee.
+           n   Προσέχετε κατά το χειρισμό για να αποφύγετε ηλεκτρική βλάβη στο PCB και στα
+               εξαρτήματα.
+           n   Μην εκθέτετε τις μονάδες ραδιοφώνου XBee σε νερό ή υγρασία.
+           n   Χρησιμοποιήστε αυτό το προϊόν με τις κεραίες που καθορίζονται στους οδηγούς χρήσης
+               της μονάδας XBee.
+           n   Πρέπει να ενημερωθεί ο τελικός χρήστης πώς να αφαιρέσει την τροφοδοσία από τη
+               μονάδα ραδιοφώνου XBee ή να εντοπίσει τις κεραίες σε απόσταση 20 cm από ανθρώπους
+               ή ζώα.
+
+
+Biztonsági utasítások
+
+       XBee modulok
+           n   Az XBee rádiómodul működése nem garantálható a rádiókapcsolat miatt, ezért nem
+               használható biztonsági szempontból kritikus eszközök, például gépek vagy autóipari
+               alkalmazások reteszelésére.
+           n   Az XBee rádiómodul nem engedélyezett a következő területeken való használatra (ez a
+               lista nem teljes):
+                l   orvosi eszközök
+                l   nukleáris alkalmazások
+                l   robbanásveszélyes vagy gyúlékony légkör
+           n   Az XBee rádiómodulban nincsenek felhasználó által javítható alkatrészek. Ne távolítsa el a
+               pajzsot, és semmilyen módon ne módosítsa az XBee-t. A módosítások kizárhatják a modult
+               a jótállásból, és az XBee rádió működését az adott ország jogszabályi előírásaitól eltérően
+               okozhatják, ami a rádió esetleges illegális működéséhez vezethet.
+           n   Az XBee modul kezelésekor használjon ipari szabványos ESD védelmet.
+           n   A kezelés során ügyeljen arra, hogy elkerülje a PCB és az alkatrészek elektromos
+               károsodását.
+           n   Ne tegye ki az XBee rádiómodulokat víznek vagy nedvességnek.
+           n   Használja ezt a terméket az XBee modul használati útmutatójában meghatározott
+               antennákkal.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                      16
+Safety instructions                                                                   Istruzioni di sicurezza
+
+
+           n   A végfelhasználót tájékoztatni kell arról, hogyan távolítsa el az XBee rádiómodul
+               áramellátását, vagy hogyan helyezze el az antennákat az emberektől vagy állatoktól 20 cm-
+               re.
+
+
+Istruzioni di sicurezza
+
+       Moduli XBee
+           n   Il funzionamento del modulo radio XBee non può essere garantito a causa del collegamento
+               radio e quindi non deve essere utilizzato per gli interblocchi in dispositivi critici per la
+               sicurezza come macchine o applicazioni automobilistiche.
+           n   Il modulo radio XBee non è stato approvato per l'uso in (questo elenco non è esaustivo):
+                l   dispositivi medici
+                l   applicazioni nucleari
+                l   atmosfere esplosive o infiammabili
+           n   Non ci sono componenti riparabili dall'utente all'interno del modulo radio XBee. Non
+               rimuovere lo scudo o modificare in alcun modo l'XBee. Le modifiche possono escludere il
+               modulo da qualsiasi garanzia e possono causare il funzionamento della radio XBee al di
+               fuori della conformità normativa per un determinato paese, portando al possibile
+               funzionamento illegale della radio.
+           n   Utilizzare la protezione ESD standard del settore durante la manipolazione del modulo
+               XBee.
+           n   Prestare attenzione durante la manipolazione per evitare danni elettrici al PCB e ai
+               componenti.
+           n   Non esporre i moduli radio XBee all'acqua o all'umidità.
+           n   Utilizzare questo prodotto con le antenne specificate nelle guide per l'utente del modulo
+               XBee.
+           n   L'utente finale deve sapere come togliere l'alimentazione al modulo radio XBee o come
+               posizionare le antenne a 20 cm da persone o animali.
+
+
+Drošības instrukcijas
+
+       XBee moduļi
+           n   Radio moduļa XBee darbība nevar tikt garantēta radio savienojuma dēļ, tāpēc to
+               nevajadzētu izmantot bloķēšanai drošības ziņā kritiskās ierīcēs, piemēram, mašīnās vai
+               automobiļos.
+           n   XBee radio modulis nav apstiprināts lietošanai (šis saraksts nav pilnīgs):
+                l   medicīniskās ierīces
+                l   kodolprogrammas
+                l   sprādzienbīstamā vai uzliesmojošā vidē
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                           17
+Safety instructions                                                                      Saugos instrukcijos
+
+
+           n   XBee radio moduļa iekšpusē nav neviena komponenta, ko lietotājs varētu apkopt.
+               Nenoņemiet vairogu un nekādā veidā nepārveidojiet XBee. Modifikācijas rezultātā modulis
+               var tikt izslēgts no jebkādas garantijas un var izraisīt XBee radio darbību, kas neatbilst
+               noteiktās valsts normatīvajiem aktiem, izraisot iespējamu nelegālu radio darbību.
+           n   Strādājot ar XBee moduli, izmantojiet nozares standarta ESD aizsardzību.
+           n   Rīkojoties, rīkojieties uzmanīgi, lai izvairītos no PCB un komponentu elektriskiem
+               bojājumiem.
+           n   Nepakļaujiet XBee radio moduļus ūdens vai mitruma iedarbībai.
+           n   Izmantojiet šo izstrādājumu ar antenām, kas norādītas XBee moduļa lietotāja
+               rokasgrāmatās.
+           n   Galalietotājam ir jāpaskaidro, kā atvienot XBee radio moduļa strāvu vai novietot antenas 20
+               cm attālumā no cilvēkiem vai dzīvniekiem.
+
+
+Saugos instrukcijos
+
+       XBee moduliai
+           n   Negalima garantuoti, kad „XBee“ radijo modulis veiks dėl radijo ryšio, todėl jo neturėtų būti
+               naudojamas blokuoti saugai svarbiuose įrenginiuose, pvz., mašinose ar automobiliuose.
+           n   XBee radijo modulis nebuvo patvirtintas naudoti (šis sąrašas nėra baigtinis):
+                l   medicinos prietaisai
+                l   branduolinės programos
+                l   sprogioje ar degioje aplinkoje
+           n   XBee radijo modulio viduje nėra komponentų, kuriuos vartotojas galėtų prižiūrėti. Jokiu
+               būdu nenuimkite skydo ir nekeiskite XBee. Dėl modifikacijų moduliui gali būti netaikoma
+               jokia garantija, o „XBee“ radijas gali veikti ne pagal tam tikros šalies norminius reikalavimus,
+               o tai gali sukelti neteisėtą radijo naudojimą.
+           n   Dirbdami su XBee moduliu naudokite pramonės standartinę ESD apsaugą.
+           n   Dirbdami būkite atsargūs, kad nepažeistumėte PCB ir komponentų.
+           n   Saugokite XBee radijo modulius nuo vandens ar drėgmės.
+           n   Naudokite šį gaminį su antenomis, nurodytomis XBee modulio vartotojo vadove.
+           n   Galutiniam vartotojui turi būti paaiškinta, kaip atjungti XBee radijo modulio maitinimą arba
+               nustatyti antenas 20 cm atstumu nuo žmonių ar gyvūnų.
+
+
+Sikkerhetsinstruksjoner
+
+       XBee-moduler
+           n   XBee-radiomodulen kan ikke garanteres drift på grunn av radiolinken, og bør derfor ikke
+               brukes til forriglinger i sikkerhetskritiske enheter som maskiner eller bilapplikasjoner.
+           n   XBee-radiomodulen er ikke godkjent for bruk i (denne listen er ikke uttømmende):
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                           18
+Safety instructions                                                              Instrukcje bezpieczeństwa
+
+
+                l   medisinsk utstyr
+                l   kjernefysiske applikasjoner
+                l   eksplosive eller brennbare atmosfærer
+           n   Det er ingen komponenter som kan repareres av brukeren inne i XBee-radiomodulen. Ikke
+               fjern skjoldet eller modifiser XBee på noen måte. Endringer kan ekskludere modulen fra
+               enhver garanti og kan føre til at XBee-radioen fungerer utenfor regelverket for et gitt land,
+               noe som kan føre til ulovlig drift av radioen.
+           n   Bruk industristandard ESD-beskyttelse når du håndterer XBee-modulen.
+           n   Vær forsiktig ved håndtering for å unngå elektrisk skade på PCB og komponenter.
+           n   Ikke utsett XBee radiomoduler for vann eller fuktighet.
+           n   Bruk dette produktet med antennene spesifisert i XBee-modulens brukerveiledninger.
+           n   Sluttbrukeren må bli fortalt hvordan man fjerner strømmen fra XBee-radiomodulen eller
+               plasserer antennene 20 cm fra mennesker eller dyr.
+
+
+Instrukcje bezpieczeństwa
+
+       Moduły XBee
+           n   Moduł radiowy XBee nie może zagwarantować działania ze względu na łącze radiowe,
+               dlatego nie należy go używać do blokad w urządzeniach o krytycznym znaczeniu dla
+               bezpieczeństwa, takich jak maszyny lub aplikacje motoryzacyjne.
+           n   Moduł radiowy XBee nie został dopuszczony do użytku w (lista ta nie jest wyczerpująca):
+                l   wyroby medyczne
+                l   zastosowania nuklearne
+                l   atmosferach wybuchowych lub łatwopalnych
+           n   Wewnątrz modułu radiowego XBee nie ma żadnych elementów, które mogłyby być
+               serwisowane przez użytkownika. Nie zdejmuj osłony ani nie modyfikuj XBee w żaden
+               sposób. Modyfikacje mogą wykluczyć moduł z jakiejkolwiek gwarancji i spowodować, że
+               radio XBee będzie działać niezgodnie z przepisami obowiązującymi w danym kraju, co
+               może prowadzić do nielegalnego działania radia.
+           n   Podczas obsługi modułu XBee należy stosować standardową ochronę ESD.
+           n   Podczas obsługi należy zachować ostrożność, aby uniknąć uszkodzeń elektrycznych PCB i
+               komponentów.
+           n   Nie wystawiaj modułów radiowych XBee na działanie wody lub wilgoci.
+           n   Używaj tego produktu z antenami określonymi w podręcznikach użytkownika modułu XBee.
+           n   Użytkownik końcowy musi zostać poinformowany, jak odłączyć zasilanie modułu radiowego
+               XBee lub zlokalizować anteny w odległości 20 cm od ludzi lub zwierząt.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                         19
+Safety instructions                                                                   Instruções de segurança
+
+
+Instruções de segurança
+
+       Módulos XBee
+           n   O módulo de rádio XBee não pode ter operação garantida devido ao link de rádio e,
+               portanto, não deve ser usado para intertravamentos em dispositivos críticos de segurança,
+               como máquinas ou aplicações automotivas.
+           n   O módulo de rádio XBee não foi aprovado para uso em (esta lista não é exaustiva):
+                l   o dispositivos médicos
+                l   o aplicações nucleares
+                l   o atmosferas explosivas ou inflamáveis
+           n   Não há componentes que possam ser reparados pelo usuário dentro do módulo de rádio
+               XBee. Não remova a blindagem nem modifique o XBee de forma alguma. As modificações
+               podem excluir o módulo de qualquer garantia e fazer com que o rádio XBee opere fora da
+               conformidade regulatória de um determinado país, levando à possível operação ilegal do
+               rádio.
+           n   Use proteção ESD padrão da indústria ao manusear o módulo XBee.
+           n   Tome cuidado ao manusear para evitar danos elétricos à PCB e aos componentes.
+           n   Não exponha os módulos de rádio XBee à água ou umidade.
+           n   Use este produto com as antenas especificadas nos guias do usuário do módulo XBee.
+           n   O usuário final deve ser informado sobre como remover a energia do módulo de rádio XBee
+               ou localizar as antenas a 20 cm de humanos ou animais.
+
+
+Instructiuni de siguranta
+
+       module XBee
+           n   Nu se poate garanta funcționarea modulului radio XBee din cauza conexiunii radio și, prin
+               urmare, nu trebuie utilizat pentru interblocări în dispozitive critice pentru siguranță, cum ar fi
+               mașini sau aplicații auto.
+           n   Modulul radio XBee nu a fost aprobat pentru utilizare în (această listă nu este exhaustivă):
+                l   dispozitive medicale
+                l   aplicații nucleare
+                l   atmosfere explozive sau inflamabile
+           n   Nu există componente care să poată fi reparate de utilizator în interiorul modulului radio
+               XBee. Nu îndepărtați scutul și nu modificați XBee în niciun fel. Modificările pot exclude
+               modulul din orice garanție și pot face ca radioul XBee să funcționeze în afara conformității
+               cu reglementările pentru o anumită țară, ceea ce duce la o posibilă funcționare ilegală a
+               radioului.
+           n   Folosiți protecția ESD standard în industrie când manipulați modulul XBee.
+           n   Aveți grijă în timpul manipulării pentru a evita deteriorarea electrică a PCB-ului și a
+               componentelor.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                             20
+Safety instructions                                                                 Bezpečnostné inštrukcie
+
+
+           n   Nu expuneți modulele radio XBee la apă sau umezeală.
+           n   Utilizați acest produs cu antenele specificate în ghidurile utilizatorului modulului XBee.
+           n   Utilizatorului final trebuie să i se spună cum să scoată alimentarea de la modulul radio XBee
+               sau să găsească antenele la 20 cm de oameni sau animale.
+
+
+Bezpečnostné inštrukcie
+
+       moduly XBee
+           n   Rádiový modul XBee nemôže byť zaručený kvôli rádiovému spojeniu, a preto by sa nemal
+               používať na blokovanie v zariadeniach kritických z hľadiska bezpečnosti, ako sú stroje alebo
+               automobilové aplikácie.
+           n   Rádiový modul XBee nebol schválený na použitie v (tento zoznam nie je úplný):
+                l   zdravotnícke pomôcky
+                l   jadrové aplikácie
+                l   výbušné alebo horľavé atmosféry
+           n   Vo vnútri rádiového modulu XBee sa nenachádzajú žiadne používateľsky opraviteľné
+               komponenty. Neodstraňujte štít ani žiadnym spôsobom neupravujte XBee. Úpravy môžu
+               vyňať modul zo záruky a môžu spôsobiť, že rádio XBee bude fungovať mimo zhody s
+               predpismi pre danú krajinu, čo vedie k možnej nezákonnej prevádzke rádia.
+           n   Pri manipulácii s modulom XBee používajte štandardnú ochranu pred ESD.
+           n   Pri manipulácii buďte opatrní, aby ste predišli elektrickému poškodeniu dosky plošných
+               spojov a komponentov.
+           n   Rádiové moduly XBee nevystavujte vode ani vlhkosti.
+           n   Tento produkt používajte s anténami špecifikovanými v používateľských príručkách modulu
+               XBee.
+           n   Koncový používateľ musí byť informovaný o tom, ako odpojiť napájanie rádiového modulu
+               XBee alebo ako umiestniť antény 20 cm od ľudí alebo zvierat.
+
+
+Varnostna navodila
+
+       XBee moduli
+           n   Radijskega modula XBee ni mogoče zagotoviti delovanja zaradi radijske povezave in ga
+               zato ne smete uporabljati za zaklepanje v varnostno kritičnih napravah, kot so stroji ali
+               avtomobilske aplikacije.
+           n   Radijski modul XBee ni bil odobren za uporabo v (ta seznam ni izčrpen):
+                l   medicinskih pripomočkov
+                l   jedrske aplikacije
+                l   eksplozivne ali vnetljive atmosfere
+           n   V radijskem modulu XBee ni komponent, ki bi jih lahko popravil uporabnik. Ne odstranjujte
+               ščita in na noben način ne spreminjajte XBee. Spremembe lahko modul izključijo iz kakršne
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                            21
+Safety instructions                                                             Instrucciones de seguridad
+
+
+               koli garancije in lahko povzročijo, da radio XBee deluje zunaj zakonske skladnosti za dano
+               državo, kar vodi do možnega nezakonitega delovanja radia.
+           n   Pri ravnanju z modulom XBee uporabite standardno industrijsko zaščito pred ESD.
+           n   Pri rokovanju pazite, da se izognete električnim poškodbam tiskanega vezja in komponent.
+           n   Radijskih modulov XBee ne izpostavljajte vodi ali vlagi.
+           n   Ta izdelek uporabljajte z antenami, navedenimi v uporabniških priročnikih modula XBee.
+           n   Končnemu uporabniku je treba povedati, kako odstraniti napajanje z radijskega modula
+               XBee ali naj locira antene 20 cm od ljudi ali živali.
+
+
+Instrucciones de seguridad
+
+       Módulos XBee
+           n   No se puede garantizar el funcionamiento del módulo de radio XBee debido al enlace de
+               radio y, por lo tanto, no debe usarse para enclavamientos en dispositivos críticos para la
+               seguridad, como máquinas o aplicaciones automotrices.
+           n   El módulo de radio XBee no ha sido aprobado para su uso en (esta lista no es exhaustiva):
+                l   dispositivos médicos
+                l   aplicaciones nucleares
+                l   atmósferas explosivas o inflamables
+           n   No hay componentes reparables por el usuario dentro del módulo de radio XBee. No quite
+               el escudo ni modifique el XBee de ninguna manera. Las modificaciones pueden excluir el
+               módulo de cualquier garantía y pueden hacer que la radio XBee funcione fuera del
+               cumplimiento normativo de un país determinado, lo que puede provocar una operación
+               ilegal de la radio.
+           n   Utilice la protección ESD estándar de la industria al manipular el módulo XBee.
+           n   Tenga cuidado al manipularlo para evitar daños eléctricos en la PCB y los componentes.
+           n   No exponga los módulos de radio XBee al agua ni a la humedad.
+           n   Utilice este producto con las antenas especificadas en las guías de usuario del módulo
+               XBee.
+           n   Se debe indicar al usuario final cómo desconectar la alimentación del módulo de radio XBee
+               o ubicar las antenas a 20 cm de personas o animales.
+
+
+Säkerhets instruktioner
+
+       XBee-moduler
+           n   XBee-radiomodulen kan inte garanteras funktion på grund av radiolänken och bör därför
+               inte användas för förreglingar i säkerhetskritiska enheter som maskiner eller
+               biltillämpningar.
+           n   XBee-radiomodulen har inte godkänts för användning i (denna lista är inte uttömmande):
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                        22
+Safety instructions                                                                  Säkerhets instruktioner
+
+
+                l   medicinsk utrustning
+                l   kärnkraftstillämpningar
+                l   explosiv eller brandfarlig atmosfär
+           n   Det finns inga komponenter som användaren kan reparera inuti XBee-radiomodulen. Ta
+               inte bort skölden eller modifiera XBee på något sätt. Ändringar kan utesluta modulen från
+               alla garantier och kan göra att XBee-radion fungerar utanför bestämmelserna för ett visst
+               land, vilket kan leda till att radion kan användas olagligt.
+           n   Använd industristandard ESD-skydd när du hanterar XBee-modulen.
+           n   Var försiktig vid hanteringen för att undvika elektriska skador på kretskortet och
+               komponenterna.
+           n   Utsätt inte XBee radiomoduler för vatten eller fukt.
+           n   Använd den här produkten med antennerna som specificeras i XBee-modulens
+               användarguider.
+           n   Slutanvändaren måste informeras om hur man kopplar bort strömmen från XBee-
+               radiomodulen eller för att placera antennerna 20 cm från människor eller djur.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                        23
+      General XBee 3 specifications
+      The following tables provide general specifications for the hardware.
+
+      General specifications                                                  25
+      Electrical characteristics                                              25
+      Power, sensitivity, and performance specifications                      26
+      Regulatory conformity summary                                           27
+      Serial communication specifications                                     28
+      Electro Static Discharge (ESD)                                          28
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                              24
+General XBee 3 specifications                                                          General specifications
+
+
+General specifications
+       The following table describes the general specifications for the devices.
+
+
+                                   XBee 3/XBee 3-PRO           XBee 3/XBee 3-            XBee 3/XBee 3-
+        Specification              micro-mount                 PRO surface-mount         PRO through-hole
+        Operating frequency        ISM 2.4 – 2.4835 GHz
+        band
+        Form factor                Micro-mount                 Surface-mount             Through-hole
+        Dimensions                 Micro-mount: 1.36 cm x      Surface-mount:            Through-hole:
+                                   1.93 cm x 0.241 cm          2.199 x 3.4 x 0.368       2.438 x 2.761 cm
+                                   (0.534 in x 0.760 in x      cm (0.866 x 1.33 x        (0.960 x 1.087 in)
+                                   0.095 in)                   0.145 in)
+
+        Weight                     1.2 g                       2.9 g                     3.1 g
+        Operating temperature      -40 to 85 °C (industrial)
+        Antenna options            RF pad, chip antenna, or    RF pad, embedded          RPSMA connector,
+                                   U.FL connector              antenna, or U.FL          embedded
+                                                               connector                 antenna, or U.FL
+                                                                                         connector
+        Analog-to-digital          4 10-bit analog inputs      4 10-bit analog           4 10-bit analog
+        converter (ADC)                                        inputs                    inputs
+
+
+
+Electrical characteristics
+       The following table lists the electrical characteristics for the XBee 3 RF Module. XBee 3 RF
+       Modules have 15 General Purpose Input / Output (GPIO) ports available. The exact list depends on
+       the device configuration as some GPIO pads are used for purposes such as serial communication.
+
+
+        Symbol     Parameter               Condition                   Min       Typical     Max      Units
+        VCC        Voltage - supply                                    2.1                   3.6      V
+        VI         Input pins                                          -0.3                  VCC      V
+                                                                                             +0.3
+        VIL        Input low voltage                                                         0.3 *    V
+                                                                                             VCC
+        VIH        Input high voltage                                  0.7 *                          V
+                                                                       VCC
+        VOL        Output low voltage      Sinking 3 mA VCC = 3.3                            0.2 *    V
+                                           V                                                 VCC
+        VOH        Output high voltage     Sourcing 3 mA VCC = 3.3 0.8 *                              V
+                                           V                       VCC
+        IIN        Input leakage           High Z state I/O                      0.1         100      nA
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                           25
+General XBee 3 specifications                               Power, sensitivity, and performance specifications
+
+
+        Symbol       Parameter                  Condition                  Min     Typical    Max      Units
+                     current                    connected to Ground or
+                                                VCC
+        RPU          Internal pull-up           Enabled                            40                  kΩ
+                     resistor
+        RPD          Internal pull-down         Enabled                            40                  kΩ
+                     resistor
+        IOL          Output source/sink                                                       50       mA
+                     current
+
+        IOLT         Total output current                                                     200      mA
+                     (for GPIO pads)
+
+        * XBee power supply should be designed to operate at 1.8 V or above.
+
+
+
+Power, sensitivity, and performance specifications
+       The following table describes the power, sensitivity, and performance specifications for the XBee 3
+       RF Module.
+
+
+        Specification                   XBee 3                      XBee 3-PRO                 Units
+        Adjustable power                Yes
+        Supply voltage                  2.1 — 3.6                                              VDC
+        Max RF power at 3.3 V           8                           19                         dBm
+        (802.15.4)
+                                        6.3                         79                         mW
+        Max RF power                    8                           8                          dBm
+        (Bluetooth® Low Energy
+        (LE))                           6.3                         6.3                        mW
+
+        Receiver sensitivity            -103                        -103                       dBm
+        (802.15.4)
+        Receiver sensitivity at 1       -94.8                                                  dBm
+        Mbps
+        (Bluetooth LE)
+
+        TX current at 19 dBm                                        140                        mA
+        TX current at 8 dBm             40                                                     mA
+        RX current                      17                                                     mA
+        Sleep current                   2                                                      µA
+        RF data rate                    250,000                     250,000                    b/s
+        (802.15.4)
+        Indoor/urban range              Up to 60 m (200 ft)         Up to 90 m (300 ft)
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                            26
+General XBee 3 specifications                                              Regulatory conformity summary
+
+
+        Specification                XBee 3                      XBee 3-PRO                  Units
+        (802.15.4)
+        Outdoor RF line-of-sight     Up to 1200 m (4000 ft)      Up to 3200 m (2 mi)
+        range
+        (802.15.4)
+
+
+       Note Range figure estimates are based on free-air terrain with limited sources of interference.
+       Actual range will vary based on transmitting power, orientation of transmitter and receiver, height of
+       transmitting antenna, height of receiving antenna, weather conditions, interference sources in the
+       area, and terrain between receiver and transmitter, including indoor and outdoor structures such as
+       walls, trees, buildings, hills, and mountains.
+
+
+
+Regulatory conformity summary
+        Approval                                               XBee 3                  XBee 3-PRO
+        United States (FCC Part 15.247)                        FCC ID: MCQ-            FCC ID: MCQ-
+                                                               XBEE3                   XBEE3
+        Innovation, Science and Economic Development           IC: 1846A-XBEE3         IC: 1846A-XBEE3
+        Canada (ISED)
+
+        FCC/IC Test Transmit Power Output range                -6.8 to +8 dBm          -6.8 to +19.9 dBm
+        Bluetooth® (XBee 3 Zigbee only)                        Declaration ID:         Declaration ID:
+                                                               D042514                 D042514
+                                                               QDID: 121268            QDID: 121268
+
+        Australia                                              RCM                     RCM
+        Brazil                                                 ANATEL 06329-18-        ANATEL 06329-18-
+                                                               01209                   01209
+        Europe (CE)                                            Yes                     No
+        Japan (TELEC)                                          R210-119309             No
+        Mexico (IFETEL)                                        IFT #: RCPDIXB19-       IFT #: RCPDIXB19-
+                                                               1820                    1820
+        RoHS                                                   Compliant
+        South Korea (KCC)                                      R-C-DIG-XBEE3           No
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                         27
+General XBee 3 specifications                                          Serial communication specifications
+
+
+Serial communication specifications
+       The XBee 3 RF Module supports Universal Asynchronous Receiver / Transmitter (UART) and
+       Serial Peripheral Interface (SPI) serial connections.
+
+
+       UART pin assignments
+
+        UART pins                                              Device pin number
+                                 XBee 3 micro-mount        XBee 3 surface-mount         XBee 3 through-hole
+        DOUT/DIO13               3                         3                            2
+        DIN / CONFIG/DIO14       4                         4                            3
+        CTS / DIO7               24                        25                           12
+        RTS/ DIO6                27                        29                           16
+
+
+       SPI pin assignments
+
+        SPI pins                                         Device pin number
+                       XBee 3 micro-mount           XBee 3 surface-mount           XBee 3 through-hole
+        SPI_CLK        13                           14                             18
+        SPI_SSEL       14                           15                             17
+        SPI_MOSI       15                           16                             11
+        SPI_MISO       16                           17                             4
+        SPI_ATTN       11                           12                             19
+
+
+
+Electro Static Discharge (ESD)
+       XBee 3 RF Module pins are tolerant to human-body model ± 1.5 kV.
+
+       Note Take care to limit all electrostatic discharges to the device.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                         28
+      IEEE 802.15.4-specific specifications
+      The following tables provide specifications specific to the XBee 3 RF Module when using the IEEE
+      802.15.4 physical layer, for example: XBee 802.15.4, Zigbee, DigiMesh, and so on.
+
+      Networking and security specifications                                                        30
+      Serial interface specifications                                                               30
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                   29
+IEEE 802.15.4-specific specifications                              Networking and security specifications
+
+
+Networking and security specifications
+       The following table describes the networking and security specifications for the devices.
+
+
+        Specification                    XBee 3/XBee 3-PRO
+        Supported network topologies     Point-to-point, point-to-multipoint, peer-to-peer, and DigiMesh
+        Number of channels               16 Direct sequence channels
+        Interface immunity               Direct Sequence Spread Spectrum (DSSS)
+        Channels                         11 to 26
+        Addressing options               PAN ID and addresses, cluster IDs and endpoints (optional)
+
+
+
+Serial interface specifications
+       The following table provides the device's communication interface specifications.
+
+
+        Interface options
+        UART            Standard UART baud rates up to 921600 b/s
+                        Non-standard UART baud rates up to 967680 b/s
+
+        SPI             5 Mb/s (burst)
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                      30
+      Mechanical drawings
+      The following mechanical drawings of the XBee 3 RF Modules show all dimensions in inches.
+
+      XBee 3 RF Module surface-mount antennas                                                     32
+      Micro antennas                                                                              34
+      XBee 3 RF Module through-hole antennas                                                      36
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                  31
+Mechanical drawings                                     XBee 3 RF Module surface-mount antennas
+
+
+XBee 3 RF Module surface-mount antennas
+      The following mechanical drawings are for the XBee 3 RF Module surface-mount antennas.
+
+
+      XBee 3 RF Module surface-mount - U.FL/RF pad antenna
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                               32
+Mechanical drawings                                XBee 3 RF Module surface-mount antennas
+
+
+      XBee 3 RF Module surface-mount - embedded antenna
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                       33
+Mechanical drawings                                                                    Micro antennas
+
+
+Micro antennas
+      The following mechanical drawings are for the XBee 3 RF Module micro antennas.
+
+
+      Micro (U.FL/RF Pad)
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                  34
+Mechanical drawings                                Micro antennas
+
+
+      Micro (chip antenna)
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual              35
+Mechanical drawings                                       XBee 3 RF Module through-hole antennas
+
+
+XBee 3 RF Module through-hole antennas
+      The following mechanical drawings are for the XBee 3 RF Module through-hole antennas.
+
+
+      XBee 3 RF Module through-hole - PCB antenna
+
+
+
+
+      XBee 3 RF Module through-hole - U.FL antenna
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                              36
+Mechanical drawings                                XBee 3 RF Module through-hole antennas
+
+
+      XBee 3 RF Module through-hole - RPSMA antenna
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                      37
+      Pin signals
+
+      Pin signals for the surface-mount XBee 3 RF Module   39
+      Pin signals for the micro-mount XBee 3 RF Module     42
+      Pin signals for the through-hole XBee 3 RF Module    45
+      Recommended pin connections                          46
+      Connect the UART for flow control                    46
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual           38
+Pin signals                                          Pin signals for the surface-mount XBee 3 RF Module
+
+
+Pin signals for the surface-mount XBee 3 RF Module
+       The following drawing shows the surface-mount (SMT) pin locations.
+
+
+
+
+       The following table shows the pin signals and their descriptions for the surface-mount device.
+
+
+        Pin#             Name                   Direction         Default state    Description
+        1                GND                    -                 -                Ground.
+
+        2                VCC                    -                 -                Power supply.
+
+        3                DOUT /DIO13            Both              Output           UART data out /GPIO.
+
+        4                DIN / CONFIG           Both              Input            UART data in /GPIO.
+                         /DIO14
+        5                DIO12                  Both                               GPIO.
+
+        6                RESET                  Input                              Device reset.
+
+        7                RSSI PWM/DIO10         Both              Output           RX signal strength
+                                                                                   Indicator /GPIO.
+        8                PWM1/DIO11/I2C         Both              Disabled         Pulse width
+                         SDA                                                       modulator/GPIO/I2C
+                                                                                   SDA.
+        9                [reserved]             -                 Disabled         Do not connect.
+
+        10               DTR/SLEEP_RQ           Both              Input            Pin sleep control
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                        39
+Pin signals                                   Pin signals for the surface-mount XBee 3 RF Module
+
+
+        Pin#          Name                Direction       Default state   Description
+                      /DIO8                                               Line/GPIO.
+
+        11            GND                 -               -               Ground.
+
+                                                                          Serial peripheral
+        12            SPI_ATTN/      Output               Output          interface attention .
+                      BOOTMODE/DIO19                                      Do not tie low on
+                                                                          reset.
+        13            GND                 -               -               Ground.
+
+        14            SPI_CLK /DIO18      Input           Input           Serial peripheral
+                                                                          interface clock/GPIO.
+        15            SPI_SSEL/DIO17      Input           Input           Serial peripheral
+                                                                          interface not
+                                                                          select/GPIO.
+        16            SPI_MOSI/DIO16      Input           Input           Serial peripheral
+                                                                          interface data
+                                                                          in/GPIO.
+        17            SPI_MISO/DIO15      Output          Output          Serial peripheral
+                                                                          interface data
+                                                                          out/GPIO.
+        18            [reserved]          -               Disabled        Do not connect.
+
+        19            [reserved]          -               Disabled        Do not connect.
+
+        20            [reserved]          -               Disabled        Do not connect.
+
+        21            [reserved]          -               Disabled        Do not connect.
+
+        22            GND                 -               -               Ground.
+
+        23            [reserved]          -               Disabled        Do not connect.
+
+        24            DIO4                Both            Disabled        GPIO.
+
+        25            CTS/DIO7            Both            Output          Clear to send flow
+                                                                          control/GPIO.
+        26            ON/SLEEP/DIO9       Both            Output          Device status
+                                                                          indicator/GPIO
+                                                                          Do not connect or
+                                                                          connect to Ground.
+        27            [reserved]          -               Disabled
+
+
+
+        28            ASSOCIATE/DIO5      Both            Output          Associate
+                                                                          Indicator/GPIO.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                  40
+Pin signals                                            Pin signals for the surface-mount XBee 3 RF Module
+
+
+        Pin#              Name                    Direction        Default state     Description
+        29                RTS/DIO6                Both             Input             Request to send flow
+                                                                                     control /GPIO.
+        30                AD3/DIO3                Both             Disabled          Analog input/GPIO.
+
+        31                AD2/DIO2                Both             Disabled          Analog input/GPIO
+
+        32                AD1/DIO1/I2C SCL        Both             Disabled          Analog
+                                                                                     input/GPIO/I2C SCL.
+        33                AD0 /DIO0               Both             Input             Analog input / GPIO /
+                                                                                     Commissioning
+                                                                                     button.
+        34                [reserved]              -                Disabled          Do not connect.
+
+        35                GND                     -v               -                 Ground.
+
+        36                RF                      Both             -                 RF I/O for RF pad
+                                                                                     variant.
+        37                [reserved]              -                Disabled          Do not connect.
+
+        Signal direction is specified with respect to the device.
+        This is a complete list of functionalities. See the applicable software manual for available
+        functionalities.
+
+
+        Note There are a possible three RF test points located on the bottom of the device. Do not
+        connect these test points. For more information, see Recommended footprint.
+
+        See Design notes for details on pin connections.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                         41
+Pin signals                                           Pin signals for the micro-mount XBee 3 RF Module
+
+
+Pin signals for the micro-mount XBee 3 RF Module
+       The following drawing shows the micro pin locations.
+
+
+
+
+       The following table shows the pin signals and their descriptions for the XBee 3 RF Module device.
+
+
+                                                                     Default
+        Pin#    Name                                    Direction    state        Description
+        1       GND                                     -            -            Ground.
+
+        2       VCC                                     -            -            Power supply.
+
+        3       DOUT /DIO13                             Both         Output       UART data out /GPIO.
+
+        4       DIN / CONFIG /DIO14                     Both         Input        UART data in /GPIO.
+
+        5       DIO12                                   Both                      GPIO.
+
+        6       RESET                                   Input                     Device reset.
+
+        7       RSSI PWM/DIO10                          Both         Output       RX signal strength
+                                                                                  Indicator /GPIO.
+        8       PWM1/DIO11/I2C SDA                      Both         Disabled     Pulse width
+                                                                                  modulator/GPIO/I2C
+                                                                                  SDA.
+        9       DTR/SLEEP_RQ /DIO8                      Both         Input        Pin sleep control
+                                                                                  Line/GPIO.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                       42
+Pin signals                                    Pin signals for the micro-mount XBee 3 RF Module
+
+
+                                                               Default
+        Pin#   Name                                Direction   state      Description
+        10     GND                                 -           -          Ground.
+
+                                                                          Serial peripheral
+        11     SPI_ATTN/ BOOTMODE/DIO19            Output      Output     interface attention
+                                                                          Do not tie low on
+                                                                          reset.
+        12     GND                                 -           -          Ground.
+
+        13     SPI_CLK /DIO18                      Input       Input      Serial peripheral
+                                                                          interface clock/GPIO.
+        14     SPI_SSEL/DIO17                      Input       Input      Serial peripheral
+                                                                          interface not
+                                                                          select/GPIO.
+        15     SPI_MOSI/DIO16                      Input       Input      Serial peripheral
+                                                                          interface data
+                                                                          in/GPIO.
+        16     SPI_MISO/DIO15                      Output      Output     Serial peripheral
+                                                                          interface data
+                                                                          out/GPIO.
+        17     [reserved]                          -           Disabled   Do not connect.
+
+        18     [reserved]                          -           Disabled   Do not connect.
+
+        19     [reserved]                          -           Disabled   Do not connect.
+
+        20     [reserved]                          -           Disabled   Do not connect.
+
+        21     GND                                 -           -          Ground.
+
+        22     [reserved]                          -           Disabled   Do not connect.
+
+        23     DIO4                                Both        Disabled   GPIO.
+
+        24     CTS/DIO7                            Both        Output     Clear to send flow
+                                                                          control/GPIO.
+        25     ON/SLEEP/DIO9                       Both        Output     Device status
+                                                                          indicator/GPIO.
+        26     ASSOCIATE/DIO5                      Both        Output     Associate
+                                                                          Indicator/GPIO.
+        27     RTS/DIO6                            Both        Input      Request to send flow
+                                                                          control /GPIO.
+        28     AD3/DIO3                            Both        Disabled   Analog input/GPIO.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                43
+Pin signals                                             Pin signals for the micro-mount XBee 3 RF Module
+
+
+                                                                        Default
+        Pin#    Name                                       Direction    state        Description
+        29      AD2/DIO2                                   Both         Disabled     Analog input/GPIO.
+
+        30      AD1/DIO1/I2C SCL                           Both         Disabled     Analog
+                                                                                     input/GPIO/I2C SCL.
+        31      AD0 /DIO0                                  Both         Input        Analog input / GPIO /
+                                                                                     Commissioning
+                                                                                     button.
+        32      GND                                        -            -            Ground.
+
+        33      RF                                         Both         -            RF I/O for RF pad
+                                                                                     variant.
+        34      GND                                        -            -            Ground.
+
+        Signal direction is specified with respect to the device.
+        This is a complete list of functionalities. See the applicable software manual for available
+        functionalities.
+
+        Note There are three RF test points located on the bottom of the device. Do not connect these
+        test points. For more information, see Recommended footprint.
+
+        See Design notes for details on pin connections.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                         44
+Pin signals                                          Pin signals for the through-hole XBee 3 RF Module
+
+
+Pin signals for the through-hole XBee 3 RF Module
+       The following drawing shows the through-hole pin locations.
+
+
+
+
+       The following table shows the pin signals and their descriptions for the XBee 3 RF Module though-
+       hole device.
+
+
+                                                                     Default
+        Pin#    Name                                    Direction    state       Description
+        1       VCC                                     -            -           Power supply.
+
+        2       DOUT/DIO13                              Both         Output      UART data out/GPIO.
+
+        3       DIN/CONFIG/DIO14                        Both         Intput      UART data in/GPIO.
+
+        4       DIO12/SPI_MISO                          Both         -           GPIO/SPI data out.
+
+        5       RESET                                   Input        -           Device reset.
+
+        6       RSSI PWM/DIO10                          Both         Output      RX signal Indicator
+                                                                                 strength/GPIO.
+        7       PWM1/DIO11/I2C SDA                      Both         Disabled    Pulse width
+                                                                                 modulator/GPIO/I2C
+                                                                                 SDA.
+        8       [reserved]                              -            Disabled    Do not connect.
+
+        9       DTR/SLEEP_RQ/DIO8                       Both         Input       Pin sleep control
+                                                                                 Line/GPIO.
+        10      GND                                     -            -           Ground.
+
+        11      DIO4/SPI_MOSI                           Both         Disabled    GPIO/Serial
+                                                                                 peripheral interface
+                                                                                 data in.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                       45
+Pin signals                                                                 Recommended pin connections
+
+
+                                                                        Default
+        Pin#    Name                                      Direction     state        Description
+        12      CTS/DIO7                                  Both          Output       Clear to send flow
+                                                                                     control/GPIO.
+        13      ON/SLEEP/DIO9                             Both          Output       Device status
+                                                                                     indicator/GPIO.
+        14      [reserved]                                -             Disabled     Do not connect or
+                                                                                     connect to Ground.
+        15      ASSOCIATE/DIO5                            Both          Output       Associate
+                                                                                     Indicator/GPIO.
+        16      RTS/DIO6                                  Both          Input        Request to send flow
+                                                                                     control/GPIO.
+        17      AD3/DIO3/SPI_SSEL                         Both          Disabled     Analog
+                                                                                     input/GPIO/SPI not
+                                                                                     select.
+        18      AD2/DIO2/SPI_CLK                          Both          Disabled     Analog
+                                                                                     input/GPIO/SPI clock.
+        19      AD1/DIO1/SPI_ATTN/I2C SCL                 Both          Disabled     Analog
+                                                                                     input/GPIO/SPI
+                                                                                     attention/I2C SCL.
+        20      AD0 /DIO0                                 Both          Input        Analog input/GPIO/
+                                                                                     Commissioning
+                                                                                     button.
+        Signal direction is specified with respect to the device.
+        This is a complete list of functionalities. See the applicable software manual for available
+        functionalities.
+        See Design notes for details on pin connections.
+
+        * The I2C functionality will be software enabled in a future release.
+
+
+
+Recommended pin connections
+       The only required pin connections for two-way communication are VCC, GND, DOUT and DIN. To
+       support serial firmware updates and recovery, you must connect VCC, GND, DOUT, DIN, RTS,
+       and DTR.
+       For applications that need to ensure the lowest sleep current, never leave unconnected inputs
+       floating. Use internal or external pull-up or pull-down resistors, or set the unused I/O lines to
+       outputs.
+
+
+Connect the UART for flow control
+       The RS-232 and UART specification has been around for a long time. Despite its longevity,
+       confusion remains about how to connect pinouts. There are two different types of communication
+       devices:
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                           46
+Pin signals                                                                Connect the UART for flow control
+
+
+              n   Data Communications Equipment (DCE)
+              n   Data Terminal Equipment (DTE)
+       The majority of products such as microprocessors and computers are DTE, and they function as
+       the local master of a system. Modems or other communication devices are DCE. In a schematic,
+       each line receives a single name and is usually named from the DTE perspective with the name of
+       the DCE/modem device.
+       SPI naming was a significant improvement with Master Input and Slave Output (MISO) and Master
+       Output and Slave Input (MOSI). These names help remind us that the device must be hooked up
+       differently depending on if it is a master or slave. One must be the master and the other the slave. If
+       applying the same thinking of the SPI to UART we would get Computer or Microprocessor DTE =
+       Master and DCE or Modem = Slave device. If we were to take SPI naming and UART naming and
+       mix the two, we would get this result:
+              n   TXD = MTSR where the master transmits and the slave receives like MOSI.
+              n   RXD = MRST where the master receives and the slave transmits like MISO.
+              n   RTS = MRSC where the master indicates it is ready to receive data and the slave receives
+                  that it is clear to send.
+              n   CTS = MCSR where the master receives it is clear to send and slave indicates it is ready to
+                  receive data.
+       This is not a real naming convention. It is just a fun way to clear up some of the confusion. The
+       problem with the abbreviations above is that it is still confusing and hard to remember which is and
+       input and which is an output. R stands for receive in the top two lines, an input. R in MRSC is for
+       RTS, an output, in the bottom two for RTS and CTS. We could switch the R and C so that R would
+       always be an input and T/C would always be an output, but that would mix DTE and DCE.
+       Never mix DTE and DCE conventions on a single component. Either choose:
+              n   [TXD, RTS, DTR are outputs and RXD, CTS, DSR are inputs (DTE)] or
+              n   [TXD, RTS, DCD are inputs and RXD, CTS, DSR are outputs (DCE)]
+       Not knowing if the format is DCE or DTE allows a 50% chance of successfully connecting the wires
+       for the first try. Mixing the signals changes it to a 100% guarantee if the directions are assumed to
+       be one or the other.
+       XBee UART lines are in DCE format, where CTS is an output and RTS, DTR are inputs. Signals
+       DIN and DOUT are not the normal name of TXD or RXD. Knowing the direction of the data lines
+       increases the chance of correct hookup on these critical lines to near 100%. However, there has
+       still been ample confusion on RTS and CTS. Below are some diagrams on how to connect RS-
+       232/UARTs in general as well as with Digi XBee products.
+       There are other signal lines, like DTR, DSR and DCD which have loose definitions of the original
+       use, but these often are used as other signals and are not uniform across the market. As such, we
+       will mention them but not cover them in detail.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                          47
+Pin signals                                        Connect the UART for flow control
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                48
+Pin signals                                        Connect the UART for flow control
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                49
+Pin signals                                        Connect the UART for flow control
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                50
+      Design notes
+      XBee 3 RF Modules do not require any external circuitry or specific connections for proper
+      operation. However, there are some general design guidelines that we recommend to build and
+      troubleshoot a robust design.
+
+      Power supply design                                                                           52
+      Board layout                                                                                  52
+      Antenna performance                                                                           52
+      Design notes for PCB antenna and chip antenna devices                                         53
+      Design notes for RF pad devices                                                               56
+      Copper keepout for test points                                                                58
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                51
+Design notes                                                                          Power supply design
+
+
+Power supply design
+      A poor power supply can lead to poor device performance, especially if you do not keep the supply
+      voltage within tolerance or if it is excessively noisy. To help reduce noise, place a 1.0 µF and 47 pF
+      capacitor as near as possible to the VCC connection on the XBee 3 RF Module (pad 2 for micro
+      and surface-mount, and pin 1 for through-hole). Adding a 10 µF decoupling capacitor is also
+      recommended. If you are using a switching regulator for the power supply, switch the frequencies
+      above 500 kHz. Limit the power supply ripple to a maximum 50 mV peak to peak. For best results,
+      place the lower capacitance capacitors closest to the XBee 3 RF Module.
+
+      Note XBee 3 RF Module parts with an early revision of the microcontroller unit (MCU) may
+      experience an issue recovering from brownouts under rare conditions. See Brownout issue for
+      details on how to avoid this issue.
+
+
+
+Board layout
+      We design XBee 3 RF Modules to be self-sufficient and have minimal sensitivity to nearby
+      processors, crystals or other printed circuit board (PCB) components. Keep power and ground
+      traces thicker than signal traces and make sure that they are able to comfortably support the
+      maximum current specifications. There are no other special PCB design considerations to
+      integrate XBee 3 RF Modules, with the exception of antennas.
+
+
+Antenna performance
+      Antenna location is important for optimal performance. The following suggestions help you achieve
+      optimal antenna performance. Point the antenna up vertically (upright). Antennas radiate and
+      receive the best signal perpendicular to the direction they point, so a vertical antenna's
+      omnidirectional radiation pattern is strongest across the horizon.
+      Position the antennas away from metal objects whenever possible. Metal objects between the
+      transmitter and receiver can block the radiation path or reduce the transmission distance. Objects
+      that are often overlooked include:
+          n    Metal poles
+          n    Metal studs
+          n    Structure beams
+          n    Concrete, which is usually reinforced with metal rods
+          n    Batteries
+          n    Tall electrolytic capacitors
+      If you place the device inside a metal enclosure, use an external antenna. Common objects that
+      have metal enclosures include:
+          n    Vehicles
+          n    Elevators
+          n    Ventilation ducts
+          n    Refrigerators
+          n    Microwave ovens
+      Use the following additional guidelines for optimal antenna performance:
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                        52
+Design notes                                     Design notes for PCB antenna and chip antenna devices
+
+
+          n    Do not place XBee 3 RF Modules with the chip antenna or the embedded antenna inside a
+               metal enclosure.
+          n    Do not place any ground planes or metal objects above or below the antenna.
+          n    For the best results, mount the device at the edge of the host PCB. Ensure that the ground,
+               power, and signal planes are vacant immediately below the antenna section.
+
+
+Design notes for PCB antenna and chip antenna devices
+      Position PCB/chip antenna devices so there are no ground planes or metal objects above or below
+      the antenna. For best results, do not place the device in a metal enclosure, as this may greatly
+      reduce the range. Place the device at the edge of the PCB on which it is mounted. Make sure the
+      ground, power and signal planes are vacant immediately below the antenna section.
+      The following drawings illustrate important recommendations when you are designing with
+      PCB/chip antenna devices. For optimal performance on the surface-mount device, do not mount
+      the device on the RF pad footprint described in the next section, because the footprint requires a
+      ground plane within the PCB antenna keepout area.
+
+
+      Surface-mount embedded antenna keepout area
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                       53
+Design notes                                  Design notes for PCB antenna and chip antenna devices
+
+
+      Notes
+
+         1. We recommend non-metal enclosures. For metal enclosures, use an external antenna.
+         2. Keep metal chassis or mounting structures in the keepout area at least 2.54 cm (1 in) from
+            the antenna.
+         3. Maximize the distance between the antenna and metal objects that might be mounted in the
+            keepout area.
+         4. These keepout area guidelines do not apply for chip antennas or external RF connectors.
+
+
+      Micro chip antenna keepout area
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                    54
+Design notes                                  Design notes for PCB antenna and chip antenna devices
+
+
+      Notes
+
+         1. We recommend non-metal enclosures. For metal enclosures, use an external antenna.
+         2. Keep metal chassis or mounting structures in the keepout area at least 2.54 cm (1 in) from
+            the antenna.
+         3. Maximize the distance between the antenna and metal objects that might be mounted in the
+            keepout area.
+         4. Neither a copper pour nor a copper keepout is necessary under the shield area for proper
+            antenna functionality. It is still necessary to follow the recommendations in Recommended
+            footprint for the PCB layout.
+         5. These keepout area guidelines do not apply for surface-mount embedded antennas or
+            external RF connectors.
+
+
+      Through-hole embedded antenna keepout area
+
+
+
+
+      Notes
+
+         1. We recommend non-metal enclosures. For metal enclosures, use an external antenna.
+         2. Keep metal chassis or mounting structures in the keepout area at least 2.54 cm (1 in) from
+            the antenna.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                    55
+Design notes                                                               Design notes for RF pad devices
+
+
+         3. Maximize the distance between the antenna and metal objects that might be mounted in the
+            keepout area.
+         4. These keepout area guidelines do not apply for external RF connectors.
+
+
+Design notes for RF pad devices
+      The RF pad is a soldered antenna connection. The RF signal travels from the RF pad connection
+      (pad 33 on micro modules and pad 36 on surface-mount modules) on the device to the antenna
+      through an RF trace transmission line on the PCB. Any additional components between the device
+      and antenna violates modular certification. The controlled impedance for the RF trace is 50 Ω.
+      We recommend using a microstrip trace, although you can also use a coplanar waveguide if you
+      need more isolation. A microstrip generally requires less area on the PCB than a coplanar
+      waveguide. We do not recommend using a stripline because sending the signal to different PCB
+      layers can introduce matching and performance problems.
+      Following good design practices is essential when implementing the RF trace on a PCB. Consider
+      the following points:
+          n    Minimize the length of the trace by placing the RPSMA jack close to the device.
+          n    Connect all of the grounds on the jack and the device to the ground planes directly or
+               through closely placed vias.
+          n    Space any ground fill on the top layer at least twice the distance d, for Micro modules at
+               least 0.028" and for surface mount modules at least 0.050".
+      Additional considerations:
+          n    The top two layers of the PCB have a controlled thickness dielectric material in between.
+          n    The second layer has a ground plane which runs underneath the entire RF pad area. This
+               ground plane is a distance d, the thickness of the dielectric, below the top layer.
+          n    The RF trace width determines the impedance of the transmission line with relation to the
+               ground plane. Many online tools can estimate this value, although you should consult the
+               PCB manufacturer for the exact width.
+      Implementing these design suggestions helps ensure that the RF pad device performs to its
+      specifications.
+      The following figures show a layout example of a host PCB that connects an RF pad device to a
+      right angle, through-hole RPSMA jack.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                            56
+Design notes                                                             Design notes for RF pad devices
+
+
+
+
+       Number        Description
+       1             Maintain a distance of at least 2 d between microstrip and ground fill.
+
+       2             RF pad pin.
+       3             50 Ω microstrip trace.
+       4             RF connection of RPSMA jack.
+
+
+      This example is on a surface-mount device. The width in this example is approximately 0.045" for a
+      50 Ω trace, assuming d=0.025”, and that the dielectric has a relative permittivity of 4.4. This trace
+      width is a good fit with the device footprint's 0.060" pad width.
+
+      Note We do not recommend using a trace wider than the pad width, and using a very narrow trace
+      (under 0.010") can cause unwanted RF loss.
+
+      The following illustration shows PCB layer 2 of an example RF layout.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                       57
+Design notes                                                                 Copper keepout for test points
+
+
+
+
+       Number       Description
+       1            Use multiple vias to help eliminate ground variations.
+
+       2            Put a solid ground plane under RF trace to achieve the desired impedance.
+
+
+
+Copper keepout for test points
+      The following keepouts are required for all surface-mount or micro-mount devices. These keepouts
+      are in addition to the other keepouts if using a PCB or chip antenna.
+      While the underside of the device is mostly coated with solder resist, we recommended the copper
+      layer directly below the device be left open to avoid unintended contacts. Copper or vias must not
+      interfere with the three exposed RF test points on the bottom of the device as shown in the
+      following diagrams. These devices have a ground plane in the middle on the back side for shielding
+      purposes, which can be affected by copper traces directly below the device.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                       58
+Design notes                                        Copper keepout for test points
+
+
+      Copper keepout for the XBee 3 surface-mount
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                              59
+      Regulatory information
+
+      United States (FCC)                                          61
+      Europe (CE/UKCA)                                             73
+      ISED (Innovation, Science and Economic Development Canada)   76
+      Australia (RCM)/New Zealand                                  77
+      Brazil ANATEL                                                77
+      Japan (TELEC)                                                78
+      Mexico (IFETEL)                                              79
+      South Korea                                                  79
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                   60
+Regulatory information                                                                United States (FCC)
+
+
+United States (FCC)
+       XBee 3 RF Modules comply with Part 15 of the FCC rules and regulations. Compliance with the
+       labeling requirements, FCC notices and antenna usage guidelines is required.
+       To fulfill FCC Certification, the OEM must comply with the following regulations:
+
+          1. The system integrator must ensure that the text on the external label provided with this
+             device is placed on the outside of the final product.
+          2. RF Modules may only be used with antennas that have been tested and approved for use
+             with the modules.
+
+
+       OEM labeling requirements
+
+                  WARNING! As an Original Equipment Manufacturer (OEM) you must ensure that FCC
+                  labeling requirements are met. You must include a clearly visible label on the outside of
+                  the final product enclosure that displays the following content:
+
+
+       Required FCC Label for OEM products containing the XBee 3 RF Module
+       Contains FCC ID: MCQ-XBEE3
+       This device complies with Part 15 of the FCC Rules. Operation is subject to the following two
+       conditions: (1.) this device may not cause harmful interference and (2.) this device must accept any
+       interference received, including interference that may cause undesired operation.
+
+
+       FCC notices
+       IMPORTANT: XBee 3 RF Modules have been certified by the FCC for use with other products
+       without any further certification (as per FCC section 2.1091). Modifications not expressly approved
+       by Digi could void the user's authority to operate the equipment.
+       IMPORTANT: OEMs must test final product to comply with unintentional radiators (FCC section
+       15.107 & 15.109) before declaring compliance of their final product to Part 15 of the FCC Rules.
+       IMPORTANT: The RF module has been certified for remote and base radio applications. If the
+       module will be used for portable applications, the device must undergo SAR testing.
+       This equipment has been tested and found to comply with the limits for a Class B digital device,
+       pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection
+       against harmful interference in a residential installation. This equipment generates, uses and can
+       radiate radio frequency energy and, if not installed and used in accordance with the instructions,
+       may cause harmful interference to radio communications. However, there is no guarantee that
+       interference will not occur in a particular installation.
+       If this equipment does cause harmful interference to radio or television reception, which can be
+       determined by turning the equipment off and on, the user is encouraged to try to correct the
+       interference by one or more of the following measures:
+           n   Re-orient or relocate the receiving antenna.
+           n   Increase the separation between the equipment and receiver.
+           n   Connect equipment and receiver to outlets on different circuits.
+           n   Consult the dealer or an experienced radio/TV technician for help.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                          61
+Regulatory information                                                                United States (FCC)
+
+
+       FCC-approved antennas
+       The XBee 3 RF Module can be installed using antennas and cables constructed with non-standard
+       connectors (RPSMA, RPTNC, etc.) An adapter cable may be necessary to attach the XBee
+       connector to the antenna connector.
+       The modules are FCC approved for fixed base station and mobile applications for the channels
+       indicated in the tables below. If the antenna is mounted at least 20 cm (7.87 in) from nearby
+       persons, the application is considered a mobile application or a base station. Antennas not listed in
+       the table must be tested to comply with FCC Section 15.203 (Unique Antenna Connectors) and
+       Section 15.247 (Emissions).
+       The antennas in the tables below have been approved for use with this module. Correct cable loss
+       or power reduction is required when using gain antennas as shown in the tables.
+       Digi does not carry all of these antenna variants. Contact Digi Sales for available antennas.
+
+          1. If using the RF module in a portable application (for example, if the module is used in a
+             hand-held device and the antenna is less than 20 cm from the human body when the device
+             is in operation), the integrator is responsible for passing additional Specific Absorption Rate
+             (SAR) testing based on FCC rules 2.1091 and FCC Guidelines for Human Exposure to
+             Radio Frequency Electromagnetic Fields, OET Bulletin and Supplement C. The testing
+             results will be submitted to the FCC for approval prior to selling the integrated unit. The
+             required SAR testing measures emissions from the module and how they affect the person.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                        62
+                                                   XBee 3 RF module
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual
+                                                                                                                                                                                                      Regulatory information
+                                                   The following table shows the antennas approved for use with the XBee 3 RF Module.
+                                                   All antenna part numbers followed by an asterisk (*) are not available from Digi. Consult with an antenna manufacturer for an equivalent option.
+
+
+                                                                                                                                                           Required antenna cable loss (dB)
+                                                                                                                                                           802.15.4 Based Bluetooth® Low Energy
+                                                                          Type                               Gain                                          Protocols (Ex: (LE) technology (when
+                                                    Part number           (description)                      (dBi)    Application*      Min. separation    Zigbee)        available)
+                                                    Integral antennas
+
+                                                    29000313              Integral PCB antenna (surface-     0.0      Fixed/Mobile      20 cm              N/A                N/A
+                                                                          mount only)
+                                                    29000710              Chip antenna (micro only)          0.0      Fixed/Mobile      20 cm              N/A                N/A
+                                                    29000294              Integral PCB antenna (through-     -0.5     Fixed/Mobile      20 cm              N/A                N/A
+                                                                          hole only)                         dBi
+                                                    Dipole antennas
+
+                                                    31000019-01           Integral Dipole (USB Adapter       0.87     Portable          N/A                N/A                N/A
+                                                                          Only)
+                                                    A24-HASM-450          Dipole (Half-wave articulated      2.1      Fixed             20 cm              N/A                N/A
+                                                                          RPSMA - 4.5”)
+                                                    A24-HABSM*            Dipole (Articulated RPSMA)         2.1      Fixed             20 cm              N/A                N/A
+                                                    29000095              Dipole (Half-wave articulated      2.1      Fixed/Mobile      20 cm              N/A                N/A
+                                                                          RPSMA - 4.5”)
+                                                    A24-HABUF-P5I         Dipole (Half-wave articulated      2.1      Fixed/Mobile      20 cm              N/A                N/A
+
+
+
+
+                                                                                                                                                                                                      United States (FCC)
+                                                                          bulkhead mount U.FL. w/ 5”
+                                                                          pigtail)
+                                                    A24-HASM-525          Dipole (Half-wave articulated      2.1      Fixed             20 cm              N/A                N/A
+
+
+
+
+63
+Digi XBee® 3 RF Module Hardware Reference Manual
+                                                                                                                                                                                        Regulatory information
+                                                                                                                                                 Required antenna cable loss (dB)
+                                                                                                                                                 802.15.4 Based Bluetooth® Low Energy
+                                                                       Type                             Gain                                     Protocols (Ex: (LE) technology (when
+                                                   Part number         (description)                    (dBi)   Application*   Min. separation   Zigbee)        available)
+                                                                       RPSMA - 5.25")
+                                                   Omni-directional (Collinear Dipole Array) antennas
+
+                                                   A24-F2NF            Omni-directional (Fiberglass     2.1     Fixed/Mobile   20 cm             N/A             N/A
+                                                                       base station)
+                                                   A24-F3NF            Omni-directional (Fiberglass     3.0     Fixed/Mobile   20 cm             N/A             N/A
+                                                                       base station)
+                                                   A24-F5NF            Omni-directional (Fiberglass     5.0     Fixed          20 cm             N/A             N/A
+                                                                       base station)
+                                                   A24-F8NF            Omni-directional (Fiberglass     8.0     Fixed          2m                N/A             N/A
+                                                                       base station)
+                                                   A24-F9NF            Omni-directional (Fiberglass     9.5     Fixed          2m                N/A             N/A
+                                                                       base station)
+                                                   A24-F10NF           Omni-directional (Fiberglass     10.0    Fixed          2m                N/A             N/A
+                                                                       base station)
+                                                   A24-F12NF           Omni-directional (Fiberglass     12.0    Fixed          2m                N/A             N/A
+                                                                       base station)
+                                                   A24-W7NF            Omni-directional (Fiberglass     7.2     Fixed          2m                N/A             N/A
+                                                                       base station)
+                                                   A24-M7NF            Omni-directional (Mag-mount      7.2     Fixed          2m                N/A             N/A
+                                                                       base station)
+
+
+
+
+                                                                                                                                                                                        United States (FCC)
+                                                   A24-F15NF           Omni-directional (Fiberglass     15.0    Fixed          2m                N/A             N/A
+                                                                       base station)
+                                                   Panel antennas
+
+
+64
+Digi XBee® 3 RF Module Hardware Reference Manual
+                                                                                                                                                                             Regulatory information
+                                                                                                                                      Required antenna cable loss (dB)
+                                                                                                                                      802.15.4 Based Bluetooth® Low Energy
+                                                                   Type                      Gain                                     Protocols (Ex: (LE) technology (when
+                                                   Part number     (description)             (dBi)   Application*   Min. separation   Zigbee)        available)
+                                                   A24-P8SF        Flat Panel                8.5     Fixed          2m                N/A             N/A
+                                                   A24-P8NF        Flat Panel                8.5     Fixed          2m                N/A             N/A
+                                                   A24-P13NF       Flat Panel                13.0    Fixed          2m                N/A             N/A
+                                                   A24-P14NF       Flat Panel                14.0    Fixed          2m                N/A             N/A
+                                                   A24-P15NF       Flat Panel                15.0    Fixed          2m                N/A             N/A
+                                                   A24-P16NF       Flat Panel                16.0    Fixed          2m                N/A             N/A
+                                                   A24-P19NF       Flat Panel                19.0    Fixed          2m                N/A             N/A
+                                                   Yagi antennas
+
+                                                   A24-Y6NF        Yagi (6-element)          8.8     Fixed          2m                N/A             N/A
+                                                   A24-Y7NF        Yagi (7-element)          9.0     Fixed          2m                N/A             N/A
+                                                   A24-Y9NF        Yagi (9-element)          10.0    Fixed          2m                N/A             N/A
+                                                   A24-Y10NF       Yagi (10-element)         11.0    Fixed          2m                N/A             N/A
+                                                   A24-Y12NF       Yagi (12-element)         12.0    Fixed          2m                N/A             N/A
+                                                   A24-Y13NF       Yagi (13-element)         12.0    Fixed          2m                N/A             N/A
+                                                   A24-Y15NF       Yagi (15-element)         12.5    Fixed          2m                N/A             N/A
+                                                   A24-Y16NF       Yagi (16-element)         13.5    Fixed          2m                N/A             N/A
+
+
+
+
+                                                                                                                                                                             United States (FCC)
+                                                   A24-Y16RM       Yagi (16-element, RPSMA   13.5    Fixed          2m                N/A             N/A
+                                                                   connector)
+                                                   A24-Y18NF       Yagi (18-element)         15.0    Fixed          2m                N/A             N/A
+
+
+
+65
+Digi XBee® 3 RF Module Hardware Reference Manual
+                                                                                                                                                                           Regulatory information
+                                                                                                                                    Required antenna cable loss (dB)
+                                                                                                                                    802.15.4 Based Bluetooth® Low Energy
+                                                                    Type                   Gain                                     Protocols (Ex: (LE) technology (when
+                                                   Part number      (description)          (dBi)   Application*   Min. separation   Zigbee)        available)
+                                                   Patch antenna
+
+                                                   Taoglas          2.4 GHz band antenna   4       Fixed          20 cm             N/A             N/A
+                                                   FXP74.07.0100A
+
+
+
+
+                                                                                                                                                                           United States (FCC)
+66
+                                                   XBee 3-PRO RF module
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual
+                                                                                                                                                                                                       Regulatory information
+                                                   The following table shows the antennas approved for use with the XBee 3-PRO RF Module.
+                                                   All antenna part numbers followed by an asterisk (*) are not available from Digi. Consult with an antenna manufacturer for an equivalent option.
+
+
+                                                                                                                                                              Required antenna cable loss (dB)
+                                                                                                                                                                                    Bluetooth® Low
+                                                                                                                                                              802.15.4 Based        Energy
+                                                                                                                                                              Protocols (Ex:        (LE) technology
+                                                    Part number          Type (description) Gain (dBi)              Application*         Min separation       Zigbee)               (when available)
+                                                    Integral antennas
+
+                                                    29000313             Integral PCB          0.0                  Fixed/Mobile         20 cm                N/A                   N/A
+                                                                         antenna (surface
+                                                                         mount only)
+                                                    29000710             Chip antenna          0.0                  Fixed/Mobile         20 cm                N/A                   N/A
+                                                                         (micro only)
+                                                    29000294             Integral PCB          -0.5 dBi             Fixed/Mobile         20 cm                N/A                   N/A
+                                                                         antenna (through-
+                                                                         hole only)
+                                                    Dipole antennas
+
+                                                    A24-HASM-450         Dipole (Half-wave 2.1                      Fixed                20 cm                N/A                   N/A
+                                                                         articulated RPSMA
+                                                                         - 4.5”)
+                                                    A24-HABSM*           Dipole (Articulated   2.1                  Fixed                20 cm                N/A                   N/A
+                                                                         RPSMA)
+                                                    29000095             Dipole (Half-wave 2.1                      Fixed/Mobile         20 cm                N/A                   N/A
+
+
+
+
+                                                                                                                                                                                                       United States (FCC)
+                                                                         articulated RPSMA
+                                                                         - 4.5”)
+
+
+
+
+67
+Digi XBee® 3 RF Module Hardware Reference Manual
+                                                                                                                                                                              Regulatory information
+                                                                                                                                        Required antenna cable loss (dB)
+                                                                                                                                                           Bluetooth® Low
+                                                                                                                                        802.15.4 Based     Energy
+                                                                                                                                        Protocols (Ex:     (LE) technology
+                                                   Part number        Type (description) Gain (dBi)     Application*   Min separation   Zigbee)            (when available)
+                                                   A24-HABUF-P5I      Dipole (Half-wave      2.1        Fixed/Mobile   20 cm            N/A                N/A
+                                                                      articulated
+                                                                      bulkhead mount
+                                                                      U.FL. w/ 5” pigtail)
+                                                   A24-HASM-525       Dipole (Half-wave 2.1             Fixed          20 cm            N/A                N/A
+                                                                      articulated RPSMA
+                                                                      - 5.25")
+                                                   31000019-01        Integral Dipole        0.87       Fixed only     20 cm            N/A                N/A
+                                                                      (USB Adapter
+                                                                      Only)
+                                                   Omni-directional (Collinear Dipole Array) antennas
+
+                                                   A24-F2NF           Omni-directional       2.1        Fixed/Mobile   20 cm            N/A                N/A
+                                                                      (Fiberglass base
+                                                                      station)
+                                                   A24-F3NF           Omni-directional       3.0        Fixed/Mobile   20 cm            N/A                N/A
+                                                                      (Fiberglass base
+                                                                      station)
+                                                   A24-F5NF           Omni-directional       5.0        Fixed          20 cm            N/A                N/A
+                                                                      (Fiberglass base
+                                                                      station)
+                                                   A24-F8NF           Omni-directional       8.0        Fixed          2m               N/A                N/A
+
+
+
+
+                                                                                                                                                                              United States (FCC)
+                                                                      (Fiberglass base
+                                                                      station)
+                                                   A24-F9NF           Omni-directional       9.5        Fixed          2m               N/A                N/A
+                                                                      (Fiberglass base
+
+68
+Digi XBee® 3 RF Module Hardware Reference Manual
+                                                                                                                                                                          Regulatory information
+                                                                                                                                    Required antenna cable loss (dB)
+                                                                                                                                                       Bluetooth® Low
+                                                                                                                                    802.15.4 Based     Energy
+                                                                                                                                    Protocols (Ex:     (LE) technology
+                                                   Part number      Type (description) Gain (dBi)   Application*   Min separation   Zigbee)            (when available)
+                                                                    station)
+                                                   A24-F10NF        Omni-directional   10           Fixed          2m               N/A                N/A
+                                                                    (Fiberglass base
+                                                                    station)
+                                                   A24-F12NF        Omni-directional   12           Fixed          2m               N/A                N/A
+                                                                    (Fiberglass base
+                                                                    station)
+                                                   A24-W7NF         Omni-directional   7.2          Fixed          2m               N/A                N/A
+                                                                    (Fiberglass base
+                                                                    station)
+                                                   A24-M7NF         Omni-directional   7.2          Fixed          2m               N/A                N/A
+                                                                    (Mag-mount base
+                                                                    station)
+                                                   A24-F15NF        Omni-directional   15.0         Fixed          2m               N/A                2.0
+                                                                    (Fiberglass base
+                                                                    station)
+                                                   Panel antennas
+
+                                                   A24-P8SF         Flat Panel         8.5          Fixed          2m               N/A                N/A
+                                                   A24-P8NF         Flat Panel         8.5          Fixed          2m               N/A                N/A
+
+
+
+
+                                                                                                                                                                          United States (FCC)
+                                                   A24-P13NF        Flat Panel         13.0         Fixed          2m               N/A                N/A
+                                                   A24-P14NF        Flat Panel         14.0         Fixed          2m               N/A                1.0
+                                                   A24-P15NF        Flat Panel         15.0         Fixed          2m               N/A                2.0
+
+
+
+69
+Digi XBee® 3 RF Module Hardware Reference Manual
+                                                                                                                                                                                                          Regulatory information
+                                                                                                                                                              Required antenna cable loss (dB)
+                                                                                                                                                                                   Bluetooth® Low
+                                                                                                                                                              802.15.4 Based       Energy
+                                                                                                                                                              Protocols (Ex:       (LE) technology
+                                                   Part number          Type (description) Gain (dBi)              Application*         Min separation        Zigbee)              (when available)
+                                                   A24-P16NF            Flat Panel           16.0                  Fixed                2m                    N/A                  3.0
+                                                   A24-P19NF            Flat Panel           19.0                  Fixed                2m                    3.0                  6.0
+                                                   Yagi antennas
+
+                                                   A24-Y6NF             Yagi (6-element)     8.8                   Fixed                2m                    N/A                  N/A
+                                                   A24-Y7NF             Yagi (7-element)     9.0                   Fixed                2m                    N/A                  N/A
+                                                   A24-Y9NF             Yagi (9-element)     10.0                  Fixed                2m                    N/A                  N/A
+                                                   A24-Y10NF            Yagi (10-element)    11.0                  Fixed                2m                    N/A                  N/A
+                                                   A24-Y12NF            Yagi (12-element)    12.0                  Fixed                2m                    N/A                  N/A
+                                                   A24-Y13NF            Yagi (13-element)    12.0                  Fixed                2m                    N/A                  N/A
+                                                   A24-Y15NF            Yagi (15-element)    12.5                  Fixed                2m                    N/A                  N/A
+                                                   A24-Y16NF            Yagi (16-element)    13.5                  Fixed                2m                    N/A                  0.5
+                                                   A24-Y16RM            Yagi (16-element,    13.5                  Fixed                2m                    N/A                  0.5
+                                                                        RPSMA
+                                                                        connector)
+                                                   A24-Y18NF            Yagi (18-element)    15.0                  Fixed                2m                    N/A                  2.0
+                                                   Patch antenna
+
+
+
+
+                                                                                                                                                                                                          United States (FCC)
+                                                   Taoglas              2.4 GHz band         4                     Fixed                20 cm                 N/A                  N/A
+                                                   FXP74.07.0100A       antenna
+                                                   * If using the RF module in a portable application (for example - if the module is used in a handheld device and the antenna is less than 20 cm from
+                                                   the human body when the device is in operation): The integrator is responsible for passing additional SAR (Specific Absorption Rate) testing
+
+
+70
+Digi XBee® 3 RF Module Hardware Reference Manual
+                                                                                                                                                                                                        Regulatory information
+                                                                                                                                                             Required antenna cable loss (dB)
+                                                                                                                                                                                  Bluetooth® Low
+                                                                                                                                                             802.15.4 Based       Energy
+                                                                                                                                                             Protocols (Ex:       (LE) technology
+                                                   Part number          Type (description) Gain (dBi)             Application*          Min separation       Zigbee)              (when available)
+                                                   based on FCC rules 2.1091 and FCC Guidelines for Human Exposure to Radio Frequency Electromagnetic Fields, OET Bulletin and Supplement
+                                                   C. The testing results will be submitted to the FCC for approval prior to selling the integrated unit. The required SAR testing measures emissions
+                                                   from the module and how they affect the person.
+
+
+
+
+                                                                                                                                                                                                        United States (FCC)
+71
+Regulatory information                                                               United States (FCC)
+
+
+       RF exposure
+       If you are an integrating the XBee3 into another product, you must include the following Caution
+       statement in OEM product manuals to alert users of FCC RF exposure compliance:
+
+
+               CAUTION! To satisfy FCC RF exposure requirements for mobile transmitting devices, a
+               separation distance of 20 cm or more should be maintained between the antenna of this
+               device and persons during device operation. To ensure compliance, operations at closer
+               than this distance are not recommended. The antenna used for this transmitter must not
+               be co-located in conjunction with any other antenna or transmitter.
+
+
+
+       XBee 3 USB Adapter
+       The XBee 3 USB Adapter integrates an XBee 3 RF Module into its hardware. Due to output power
+       limitations it is exempt from SAR testing. It is approved as a portable application.
+
+
+       FCC publication 996369 related information
+       In Publication 996369 section D03, the FCC requires information concerning a module to be
+       presented by OEM manufacturers. This section assists in answering or fulfilling these
+       requirements.
+
+       2.1 General
+       No requirements are associated with this section.
+
+       2.2 List of applicable FCC rules
+       This module conforms to FCC Part 15.247.
+
+       2.3 Summarize the specific operational use conditions
+       Certain approved antennas require attenuation for operation. For the XBee 3, see XBee 3 RF
+       module. For the Pro XBee 3, see XBee 3-PRO RF module.
+       Host product user guides should include the antenna table if end customers are permitted to select
+       antennas.
+
+       2.4 Limited module procedures
+       Not applicable.
+
+       2.5 Trace antenna designs
+       While it is possible to build a trace antenna into the host PCB, this requires at least a Class II
+       permissive change to the FCC grant which includes significant extra testing and cost. If an
+       embedded trace or chip antenna is desired, select the module variant with the preferred antenna.
+
+       2.6 RF exposure considerations
+       For RF exposure considerations see RF exposure and FCC-approved antennas.
+       Host product manufacturers need to provide end-users a copy of the “RF Exposure” section of the
+       manual: RF exposure.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                       72
+Regulatory information                                                                    Europe (CE/UKCA)
+
+
+       2.7 Antennas
+       A list of approved antennas is provided for the XBee 3 product. For the XBee 3, see XBee 3 RF
+       module. For the Pro XBee 3, see XBee 3-PRO RF module.
+
+       2.8 Label and compliance information
+       Host product manufacturers need to follow the sticker guidelines outlined in OEM labeling
+       requirements.
+
+       2.9 Information on test modes and additional testing requirements
+       Contact a Digi sales representative for information on how to configure test modes for the XBee 3
+       RF Module.
+
+       2.10 Additional testing, Part 15 Subpart B disclaimer
+       All final host products must be tested to be compliant to FCC Part 15 Subpart B standards. While
+       the XBee3 unit was tested to be compliant to FCC unintentional radiator standards, FCC Part 15
+       Subpart B compliance testing is still required for the final host product. This testing is required for
+       all end products, and XBee 3 Part 15 Subpart B compliance does not affirm the end product’s
+       compliance.
+       See FCC notices for more details.
+
+
+       Over-voltage detection
+       Over-voltage detection sends out a modem status of 0x0D indicating that the voltage supply limit
+       has been exceeded. The device will still operate but limits the RF power level PL setting to a value
+       of 3 when the operating voltage reaches 3.7 volts or higher to meet regulatory RF power
+       requirements. While the device is in this mode of operation it will be forced into API mode for the
+       over-voltage modem status to be sent out the serial port every 15 seconds when API mode is set to
+       1 or 2.
+
+
+Europe (CE/UKCA)
+       The XBee 3 RF Module has been tested for use in several European countries. For a complete list,
+       refer to www.digi.com/resources/certifications.
+       If XBee 3 RF Modules are incorporated into a product, the manufacturer must ensure compliance
+       of the final product with articles 3.1a and 3.1b of the Radio Equipment Directive. A Declaration of
+       Conformity must be issued for each of these standards and kept on file as described in the Radio
+       Equipment Directive.
+       Furthermore, the manufacturer must maintain a copy of the XBee 3 RF Module user guide
+       documentation and ensure the final product does not exceed the specified power ratings, antenna
+       specifications, and/or installation requirements as specified in the user guide.
+
+
+       Maximum power and frequency specifications
+       For the XBee 3 device:
+       When using the 802.15.4 RF physical layer:
+           n   Maximum power: 8.61 mW (9.35 dBm) Equivalent Isotropically Radiated Power (EIRP).
+           n   Frequencies: 5 MHz channel spacing, beginning at 2405 MHz and ending at 2480 MHz.
+       When using the Bluetooth® Low Energy (LE) technology RF physical layer:
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                            73
+Regulatory information                                                                Europe (CE/UKCA)
+
+
+           n   Maximum power: 9.02 mW (9.55 dBm) Equivalent Isotropically Radiated Power (EIRP).
+           n   Frequencies: 2 MHz channel spacing, beginning at 2402 MHz and ending at 2480 MHz.
+
+
+       CE and UKCA OEM labeling requirements
+       The CE and UKCA markings must be clearly visible and legible when you affix it to the product. If
+       this is not possible, you must attach these marks to the packaging (if any) or accompanying
+       documents.
+
+       CE labeling requirements
+       The “CE” marking must be affixed to a visible location on the OEM product. The following figure
+       shows CE labeling requirements.
+
+
+
+
+       The CE mark shall consist of the initials “CE” taking the following form:
+           n   If the CE marking is reduced or enlarged, the proportions given in the above graduated
+               drawing must be respected.
+           n   The CE marking must have a height of at least 5 mm except where this is not possible on
+               account of the nature of the apparatus.
+           n   The CE marking must be affixed visibly, legibly, and indelibly.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                         74
+Regulatory information                                                                  Europe (CE/UKCA)
+
+
+       UK Conformity Assessed (UKCA) labeling requirements
+
+
+
+
+       See guidance/using-the-ukca-marking for further details.
+       You must make sure that:
+           n   if you reduce or enlarge the size of your marking, the letters forming the UKCA marking must
+               be in proportion to the version set out below
+           n   the UKCA marking is at least 5 mm in height – unless a different minimum dimension is
+               specified in the relevant legislation
+           n   the UKCA marking is easily visible, legible (from 1 January 2023 it must be permanently
+               attached)
+           n   the UKCA marking can take different forms (for example, the colour does not have to be
+               solid), as long as it remains visible, legible and maintains the required proportions.
+
+       Important note
+       Digi customers assume full responsibility for learning and meeting the required guidelines for each
+       country in their distribution market. Refer to the radio regulatory agency in the desired countries of
+       operation for more information.
+
+
+       Declarations of conformity
+       Digi has issued Declarations of Conformity for the XBee RF Modules concerning emissions, EMC,
+       and safety. For more information, see www.digi.com/resources/certifications.
+
+
+       Antennas
+       Testing for use of the XBee 3 in the European markets was performed with a 2.1 dBi dipole
+       antenna. Use of an antenna with a gain of 2.1 dBi or less will ensure compliance with the spectrum
+       requirements of the RED.
+       The following antennas have been tested for use with the XBee 3 RF Module. All antenna part
+       numbers followed by an asterisk (*) are not available from Digi. Consult with an antenna
+       manufacturer for an equivalent option.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                         75
+Regulatory information                   ISED (Innovation, Science and Economic Development Canada)
+
+
+           n   Dipole (2.1 dBi, Omni-directional, Articulated RPSMA, Digi part number A24-HABSM)
+           n   Chip antenna (micro form factor only) (0.0 dBi)
+           n   PCB antenna (surface mount boards only) (0.0 dBi)
+           n   PCB antenna (through-hole boards only) (-0.5 dBi)
+           n   Integral Dipole (USB Adapter only) (0.87 dBi)
+
+
+ISED (Innovation, Science and Economic Development
+Canada)
+
+       Labeling requirements
+       Labeling requirements for Industry Canada are similar to those of the FCC. A clearly visible label
+       on the outside of the final product enclosure must display the following text.
+
+
+       For XBee 3
+       Contains Model XBEE3, IC: 1846A-XBEE3
+       The integrator is responsible for its product to comply with IC ICES-003 & FCC Part 15, Sub. B -
+       Unintentional Radiators. ICES-003 is the same as FCC Part 15 Sub. B and Industry Canada
+       accepts FCC test report or CISPR 22 test report for compliance with ICES-003.
+       This device complies with Industry Canada licence-exempt RSS standard(s). Operation is subject
+       to the following two conditions: (1) this device may not cause interference, and (2) this device must
+       accept any interference, including interference that may cause undesired operation of the device.
+       Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux appareils radio
+       exempts de licence. L'exploitation est autorisée aux deux conditions suivantes: (1) l'appareil ne
+       doit pas produire de brouillage, et (2) l'utilisateur de l'appareil doit accepter tout brouillage
+       radioélectrique subi, même si le brouillage est susceptible d'en compromettre le fonctionnement.
+
+
+       RF Exposure
+
+                CAUTION! This equipment is approved for mobile and base station transmitting devices
+                only. Antenna(s) used for this transmitter must be installed to provide a separation
+                distance of at least 20 cm from all persons and must not be co-located or operating in
+                conjunction with any other antenna or transmitter.
+
+
+
+                  ATTENTION! Cet équipement est approuvé pour la mobile et la station base dispositifs
+                  d'émission seulement. Antenne(s) utilisé pour cet émetteur doit être installé pour fournir
+                  une distance de séparation d'au moins 20 cm à partir de toutes les personnes et ne doit
+                  pas être situé ou fonctionner en conjonction avec tout autre antenne ou émetteur.
+
+
+       XBee 3 USB Adapter
+       The XBee 3 USB Adapter integrates an XBee 3 RF Module into its hardware. Special SAR testing
+       was undertaken for the XBee 3 USB Adapter product to ensure it met IC standards. It is approved
+       as a portable application.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                         76
+Regulatory information                                                        Australia (RCM)/New Zealand
+
+
+       Transmitters with Detachable Antennas
+       This radio transmitter (IC: 1846A-XBEE3) has been approved by Industry Canada to operate with
+       the antenna types listed in FCC-approved antennas with the maximum permissible gain and
+       required antenna impedance for each antenna type indicated. Antenna types not included in this
+       list, having a gain greater than the maximum gain indicated for that type, are strictly prohibited for
+       use with this device.
+       Le présent émetteur radio (IC: 1846A-XBEE3) a été approuvé par Industrie Canada pour
+       fonctionner avec les types d'antenne énumérés ci-dessous et ayant un gain admissible maximal et
+       l'impédance requise pour chaque type d'antenne. Les types d'antenne non inclus dans cette liste,
+       ou dont le gain est supérieur au gain maximal indiqué, sont strictement interdits pour l'exploitation
+       de l'émetteur.
+
+       Detachable Antenna
+       Under Industry Canada regulations, this radio transmitter may operate using only an antenna of a
+       type and maximum (or lesser) gain approved for the transmitter by Industry Canada. To reduce
+       potential radio interference to other users, the antenna type and its gain should be so chosen that
+       the equivalent isotropically radiated power (EIRP) is not more than that necessary for successful
+       communication.
+       Conformément à la réglementation d'Industrie Canada, le présent émetteur radio peutfonctionner
+       avec une antenne d'un type et d'un gain maximal (ou inférieur) approuvépour l'émetteur par
+       Industrie Canada. Dans le but de réduire les risques de brouillageradioélectrique à l'intention des
+       autres utilisateurs, il faut choisir le type d'antenne etson gain de sorte que la puissance isotrope
+       rayonnée équivalente (p.i.r.e.) ne dépassepas l'intensité nécessaire àl'établissement d'une
+       communication satisfaisante.
+
+
+Australia (RCM)/New Zealand
+       XBee 3 and XBee 3-PRO modules comply with requirements to be used in end products in
+       Australia and New Zealand. All products with EMC and radio communications must have
+       registered RCM and R-NZ marks. Registration to use the compliance mark will only be accepted
+       from Australia or New Zealand manufacturers or importers, or their agents.
+       In order to have an RCM or R-NZ mark on an end product, a company must comply with a or b
+       below.
+
+          a. have a company presence in Australia or New Zealand.
+          b. have a company/distributor/agent in Australia or New Zealand that will sponsor the
+             importing of the end product.
+       Contact Digi for questions related to locating a contact in Australia and New Zealand.
+
+
+Brazil ANATEL
+       The XBee 3 ZigBee, DigiMesh and 802.15.4 radio modules comply with the requirements of
+       ANATEL to be used in Brazil. The customer's product is subject to testing for conformity to the
+       same Brazilian standards.
+
+
+       Modelo: XBee 3
+       Atendimento à Regulamentação Anatel
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                          77
+Regulatory information                                                                  Japan (TELEC)
+
+
+       Este equipamento não tem direito à proteção contra interferência prejudicial e não pode causar
+       interferência em sistemas devidamente autorizados.
+       Este produto está homologado pela ANATEL, de acordo com os procedimentos regulamentados
+       pela Resolução 242/2000, e atende aos requisitos técnicos aplicados.
+       Para maiores informações, consulte o site da ANATEL www.anatel.gov.br.
+
+
+
+
+Japan (TELEC)
+       The XBee 3 (not XBee 3-PRO) complies with Japan MIC Article 2 Paragraph 1, Item 19.
+       The customer product is subject to testing for conformity to the same Japanese standard.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                    78
+Regulatory information                                                                 Mexico (IFETEL)
+
+
+Mexico (IFETEL)
+       Mexico does not have a “modular” approval for radio products.
+       If XBee 3 RF Modules are integrated into a product, the manufacturer must ensure compliance of
+       the final product with all the requirements of Mexican regulations.
+       Manufacturer: Digi International
+       Country: USA
+       Brand: Digi
+       Model: XBEE3
+       Tariff Code (HS): 8517-62-15
+       IFETEL (IFT) number RCPDIXB19-1820 applies to these XBee3 radios:
+
+
+        XB3-24ACM              XB3-24ACM-J              XB3-24ARM               XB3-24ARM-J
+        XB3-24AUM              XB3-24AUM-J              XB3-24DMCM              XB3-24DMCM-J
+        XB3-24DMRM             XB3-24DMRM-J             XB3-24DMUM              XB3-24DMUM-J
+        XB3-24Z8CM             XB3-24Z8CM-J             XB3-24Z8PS              XB3-24Z8PS-J
+        XB3-24Z8PT             XB3-24Z8PT-J             XB3-24Z8RM              XB3-24Z8RM-J
+        XB3-24Z8RS             XB3-24Z8RS-J             XB3-24Z8ST              XB3-24Z8ST-J
+        XB3-24Z8UM             XB3-24Z8UM-J             XB3-24Z8US              XB3-24Z8US-J
+        XB3-24Z8UT             XB3-24Z8UT-J
+
+
+       OEM labeling requirements
+
+                 WARNING! The Original Equipment Manufacturer (OEM) must ensure that Mexico IFT
+                 labeling requirements are met.
+
+
+       The IFETEL number for the XBee3 product must be listed either on the end product, on the
+       packaging, in the manual, or in the software with the following phrase:
+             “Este equipo contiene el módulo XBee3 con Número IFETEL: RCPDIXB19-1820”
+       or
+             “Este equipo contiene el módulo XBee3 con IFT #: RCPDIXB19-1820”
+       The following paragraph must also be present in the User Manual for the end product:
+             “La operación de este equipo está sujeta a las siguientes dos condiciones: (1) es posible
+             que este equipo o dispositivo no cause interferencia perjudicial y (2) este equipo o
+             dispositivo debe aceptar cualquier interferencia, incluyendo la que pueda causar su
+             operación no deseada.”
+
+
+South Korea
+       The XBee 3 (not XBee 3-PRO) complies with South Korea's Korea Communications Commission
+       (KCC) Clause 2, Article 58-2 of Radio Waves Act.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                     79
+Regulatory information                                                                      South Korea
+
+
+       The customer's product is subject to testing for conformity to the same South Korea standards.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                        80
+      XBIB-C development boards
+      This section describes the XBIB-C development boards and how to interact with them.
+         n   XBIB-C Micro Mount reference
+
+
+XBIB-C Micro Mount reference
+      This picture shows the XBee-C Micro Mount development board and the table that follows explains
+      the callouts in the picture.
+
+      Note This board is sold separately.
+
+
+                WARNING! Connecting one pin off will destroy the unit under test! Always disconnect
+                USB and power before changing one unit for another. See the following images for
+                examples.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                  81
+XBIB-C development boards                          XBIB-C Micro Mount reference
+
+
+      Incorrect
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                            82
+XBIB-C development boards                          XBIB-C Micro Mount reference
+
+
+      Correct
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                            83
+XBIB-C development boards                          XBIB-C Micro Mount reference
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                            84
+XBIB-C development boards                                             XBIB-C Micro Mount reference
+
+
+       Number    Item              Description
+       1         Secondary USB     Secondary USB Connector for possible future use. Not used.
+                 (USB MICRO B)
+       2         Current Measure Large switch controls whether current measure mode is active or
+                                 inactive. When inactive, current can freely flow to the VCC pin of
+                                 the XBee. When active, the VCC pin of the XBee is disconnected
+                                 from the 3.3 V line on the development board. This allows current
+                                 measurement to be conducted by attaching a current meter
+                                 across the jumper P10.
+       3         Battery           If desired, you can attach a battery to provide power to the
+                 Connector         development board. The voltage can range from 2 V to 5 V. The
+                                   positive terminal is on the left.
+       4         USB-C             Connects to your computer. This is connected to a USB to UART
+                 Connector         conversion chip that has the five UART lines passed to the XBee
+                                   device. The UART Dip Switch can be used to disconnect these
+                                   UART lines from the XBee.
+       5         LED indicator     Red: UART DOUT (modem sending serial/UART data to host)
+                                   Green: UART DIN (modem receiving serial/UART data from host)
+                                   White: ON/SLP/DIO9
+                                   Blue: Connection Status/DIO5
+                                   Yellow: RSSI/PWM0/DIO10
+       6         User Buttons      Comm DIO0 Button connects the Commissioning/DIO0 pin on the
+                                   XBee Connector through to a 10 Ω resistor to GND when
+                                   pressed.
+
+                                   RESET Button Connects to the RESET pin on the XBee
+                                   Connector to GND when pressed.
+       7         Breakout          This 40-pin connector can be used to connect to various XBee
+                 Connector         pins as shown on the silkscreen on the bottom of the board.
+       8         UART Dip          This dip switch allows the user to disconnect any of the primary
+                 Switch            UART lines on the XBee from the USB to UART conversion chip.
+                                   This allows for testing on the primary UART lines without the USB
+                                   to UART conversion chip interfering. Push Dip switches to the
+                                   right to disconnect the USB to UART conversion chip from the
+                                   XBee.
+       9         Grove             This connector can be used to attach I2C enabled devices to the
+                 Connector         development board. Note that I2C needs to be available on the
+                                   XBee in the board to use this functionality.
+                                   Pin 1: I2C_CLK/XBee DIO1
+                                   Pin2: I2C_SDA/XBee DIO11
+                                   Pin3: VCC
+                                   Pin4: GND
+       10        Temp/Humidity     This as a Texas Instruments HDC1080 temperature and humidity
+                 Sensor            sensor. This part is accessible through I2C. Be sure that the XBee
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                  85
+XBIB-C development boards                                                         XBIB-C SMT reference
+
+
+       Number      Item               Description
+                                      that is inserted into the development board has I2C if access to
+                                      this sensor is desired.
+       11          XBee Socket        This is the socket for the XBee (Micro form factor).
+
+
+
+XBIB-C SMT reference
+      This picture shows the XBee-C SMT development board and the table that follows explains the
+      callouts in the picture.
+
+      Note This board is sold separately.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                         86
+XBIB-C development boards                                                    XBIB-C SMT reference
+
+
+       Number    Item              Description
+       1         Secondary USB     Secondary USB Connector for possible future use. Not used.
+                 (USB MICRO B)
+       2         Current Measure Large switch controls whether current measure mode is active or
+                                 inactive. When inactive, current can freely flow to the VCC pin of
+                                 the XBee. When active, the VCC pin of the XBee is disconnected
+                                 from the 3.3 V line on the dev board. This allows current
+                                 measurement to be conducted by attaching a current meter
+                                 across the jumper P10.
+       3         Battery           If desired, you can attach a battery to provide power to the
+                 Connector         development board. The voltage can range from 2 V to 5 V. The
+                                   positive terminal is on the left.
+       4         USB-C             Connects to your computer. This is connected to a USB to UART
+                 Connector         conversion chip that has the five UART lines passed to the XBee.
+                                   The UART Dip Switch can be used to disconnect these UART
+                                   lines from the XBee.
+       5         LED indicator     Red: UART DOUT (modem sending serial/UART data to host)
+                                   Green: UART DIN (modem receiving serial/UART data from host)
+                                   White: ON/SLP/DIO9
+                                   Blue: Connection Status/DIO5
+                                   Yellow: RSSI/PWM0/DIO10
+       6         User Buttons      Comm DIO0 Button connects the Commissioning/DIO0 pin on the
+                                   XBee Connector through to a 10 Ω resistor to GND when
+                                   pressed.
+
+                                   RESET Button Connects to the RESET pin on the XBee
+                                   Connector to GND when pressed.
+       7         Breakout          This 40-pin connector can be used to connect to various XBee
+                 Connector         pins as shown on the silkscreen on the bottom of the board.
+       8         UART Dip          This dip switch allows the user to disconnect any of the primary
+                 Switch            UART lines on the XBee from the USB to UART conversion chip.
+                                   This allows for testing on the primary UART lines without the USB
+                                   to UART conversion chip interfering. Push Dip switches to the
+                                   right to disconnect the USB to UART conversion chip from the
+                                   XBee.
+       9         Grove             This connector can be used to attach I2C enabled devices to the
+                 Connector         development board. Note that I2C needs to be available on the
+                                   XBee in the board to use this functionality.
+                                   Pin 1: I2C_CLK/XBee DIO1
+                                   Pin2: I2C_SDA/XBee DIO11
+                                   Pin3: VCC
+                                   Pin4: GND
+       10        Temp/Humidity     This as a Texas Instruments HDC1080 temperature and humidity
+                 Sensor            sensor. This part is accessible through I2C. Be sure that the XBee
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                  87
+XBIB-C development boards                                                         XBIB-CU TH reference
+
+
+       Number      Item               Description
+                                      that is inserted into the Dev Board has I2C if access to this sensor
+                                      is desired.
+       11          XBee Socket        This is the socket for the XBee (SMT form factor)
+
+
+
+XBIB-CU TH reference
+      This picture shows the XBee-CU TH development board and the table that follows explains the
+      callouts in the picture.
+
+      Note This board is sold separately.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                       88
+XBIB-C development boards                                                      XBIB-CU TH reference
+
+
+       Number    Item              Description
+       1         Secondary USB     Secondary USB Connector for direct programming of modules on
+                 (USB MICRO B)     some XBee units. Flip the Dip switches to the right for I2C access
+                 and DIP Switch    to the board; flip Dip switches to the left to disable I2C access to
+                                   the board. The USB_P and USB_N lines are always connected to
+                                   the XBee, regardless of Dip switch setting.
+                                   This USB port is not designed to power the module or the board.
+                                   Do not plug in a USB cable here unless the board is already being
+                                   powered through the main USB-C connector. Do not attach a
+                                   USB cable here if the Dip switches are pushed to the right.
+
+
+                                             WARNING! Direct input of USB lines into XBee units or
+                                             I2C lines not designed to handle 5V can result in the
+                                             destruction of the XBee or I2C components. Could
+                                             cause fire or serious injury. Do not plug in a USB cable
+                                             here if the XBee device is not designed for it and do not
+                                             plug in a USB cable here if the Dip switches are pushed
+                                             to the right.
+
+
+       2         Current Measure Large switch controls whether current measure mode is active or
+                                 inactive. When inactive, current can freely flow to the VCC pin of
+                                 the XBee. When active, the VCC pin of the XBee is disconnected
+                                 from the 3.3 V line on the development board. This allows current
+                                 measurement to be conducted by attaching a current meter
+                                 across the jumper P10.
+       3         Battery           If desired, a battery can be attached to provide power to the
+                 Connector         development board. The voltage can range from 2 V to 5 V. The
+                                   positive terminal is on the left.
+                                   If the USB-C connector is connected to a computer, the power will
+                                   be provided through the USB-C connector and not the battery
+                                   connector.
+       4         USB-C             Connects to your computer and provides the power for the
+                 Connector         development board. This is connected to a USB to UART
+                                   conversion chip that has the five UART lines passed to the XBee.
+                                   The UART Dip Switch can be used to disconnect these UART
+                                   lines from the XBee.
+       5         LED indicator     Red: UART DOUT (modem sending serial/UART data to host)
+                                   Green: UART DIN (modem receiving serial/UART data from host)
+                                   White: ON/SLP/DIO9
+                                   Blue: Connection Status/DIO5
+                                   Yellow: RSSI/PWM0/DIO10
+       6         User Buttons      Comm DIO0 Button connects the Commissioning/DIO0 pin on the
+                                   XBee Connector through to a 10 Ω resistor to GND when
+                                   pressed.
+
+                                   RESET Button Connects to the RESET pin on the XBee
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                    89
+XBIB-C development boards                                                       XBIB-C-GPS reference
+
+
+       Number     Item               Description
+                                     Connector to GND when pressed.
+       7          Breakout           This 40 pin connector can be used to connect to various XBee
+                  Connector          pins as shown on the silkscreen on the bottom of the board.
+       8          UART Dip           This dip switch allows the user to disconnect any of the primary
+                  Switch             UART lines on the XBee from the USB to UART conversion chip.
+                                     This allows for testing on the primary UART lines without the USB
+                                     to UART conversion chip interfering. Push Dip switches to the
+                                     right to disconnect the USB to UART conversion chip from the
+                                     XBee.
+       9          Grove              This connector can be used to attach I2C enabled devices to the
+                  Connector          development board. Note that I2C needs to be available on the
+                                     XBee in the board for this functionality to be used.
+                                     Pin 1: I2C_CLK/XBee DIO1
+                                     Pin2: I2C_SDA/XBee DIO11
+                                     Pin3: VCC
+                                     Pin4: GND
+       10         Temp/Humidity      This as a Texas Instruments HDC1080 temperature and humidity
+                  Sensor             sensor. This part is accessible through I2C. Be sure that the XBee
+                                     that is inserted into the development board has I2C if access to
+                                     this sensor is desired.
+       11         XBee Socket        This is the socket for the XBee (TH form factor).
+       12         XBee Test Point    Allows easy access for probes for all 20 XBee TH pins. Pin 1 is
+                  Pins               shorted to Pin 1 on the XBee and so on.
+
+
+
+XBIB-C-GPS reference
+      This picture shows the XBIB-C-GPS module and the table that follows explains the callouts in the
+      picture.
+
+      Note This board is sold separately. You must also have purchased an XBIB-C through-hole,
+      surface-mount, or micro-mount development board.
+
+      Note For a demonstration of how to use MicroPython to parse some of the GPS NMEA sentences
+      from the UART, print them and report them to Digi Remote Manager, see Run the MicroPython
+      GPS demo.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                       90
+XBIB-C development boards                          XBIB-C-GPS reference
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                    91
+XBIB-C development boards                                       Interface with the XBIB-C-GPS module
+
+
+       Number      Item       Description
+       1           40-pin     This header is used to connect the XBIB-C-GPS board to a compatible
+                   header     XBIB development board. Insert the XBIB-C-GPS module slowly with
+                              alternating pressure on the upper and lower parts of the connector. If
+                              added or removed improperly, the pins on the attached board could bend
+                              out of shape.
+       2           GPS        This is the CAM-M8Q-0-10 module made by u-blox. This is what makes
+                   unit       the GPS measurements. Proper orientation is with the board laying
+                              completely flat, with the module facing towards the sky.
+
+
+
+Interface with the XBIB-C-GPS module
+      The XBee 3 RF Module can interface with the XBIB-C-GPS board through the large 40-pin header.
+      This header is designed to fit into XBIB-C development board. This allows the XBee 3 RF Module
+      in the XBIB-C board to communicate with the XBIB-C-GPS board—provided the XBee device used
+      has MicroPython capabilities (see this link to determine which devices have MicroPython
+      capabilities). There are two ways to interface with the XBIB-C-GPS board: through the host board’s
+      Secondary UART or through the I2C compliant lines.
+      The following picture shows a typical setup:
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                    92
+XBIB-C development boards                                               Attach the XBee 3 RF Module
+
+
+      I2C communication
+      There are two I2C lines connected to the host board through the 40-pin header, SCL and SDA. I2C
+      communication is performed over an I2C-compliant Display Data Channel. The XBIB-C-GPS
+      module operates in slave mode. The maximum frequency of the SCL line is 400 kHz. To access
+      data through the I2C lines, the data must be queried by the connected XBee 3 RF Module.
+      For more information about I2C Operation see the I2C section of the Digi MicroPython
+      Programming Guide.
+      For more information on the operation of the XBIB-C-GPS board see the CAM-M8 datasheet.
+      Other CAM-M8 documentation is located here.
+
+
+      UART communication
+      There are two UART pins connected from the XBIB-C-GPS to the host board by the 40-pin header:
+      RX and TX. By default, the UART on the XBIB-C-GPS board is active and sends GPS readings to
+      the connected device’s secondary UART pins. Readings are transmitted once every second. The
+      baud rate of the UART is 9600 baud.
+      For more information about using MicroPython to communicate to the XBIB-C-GPS module, see
+      Class UART.
+
+
+Attach the XBee 3 RF Module
+      It is important to attach the device to the board correctly.
+
+
+                 WARNING! Make sure the board is NOT powered when you plug in the XBee 3 RF
+                 Module. Never insert or remove the XBee 3 RF Module while the power is on!
+
+
+      Make sure the XBee 3 RF Module is oriented correctly and not upside down when you attach it to
+      the board.
+
+
+      Micro
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                  93
+XBIB-C development boards                          Attach the XBee 3 RF Module
+
+
+      Surface-mount
+
+
+
+
+      Through-hole
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                           94
+Manufacturing information
+
+
+
+
+      Manufacturing information
+      The surface-mount and micro XBee 3 RF Module are designed for surface-mounting on the OEM
+      PCB. It has castellated pads to allow for easy solder attaching and inspection. The pads are all
+      located on the edge of the device so there are no hidden solder joints on these devices.
+
+      Recommended solder reflow cycle                                                                96
+      Handling and storage                                                                           96
+      Recommended footprint                                                                          96
+      Flux and cleaning                                                                              98
+      Reworking                                                                                      99
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                    95
+Manufacturing information                                             Recommended solder reflow cycle
+
+
+Recommended solder reflow cycle
+      The following diagram shows the recommended solder reflow cycle.
+
+
+
+
+      The device reflows during this cycle, and must not be reflowed upside down. Be careful not to jar
+      the device while the solder is molten, as parts inside the device can be removed from their required
+      locations.
+      Hand soldering is possible and should be done in accordance with approved standards.
+
+
+Handling and storage
+      The XBee 3 RF Modules are level 3 Moisture Sensitive Devices. When using this kind of device,
+      consider the relative requirements in accordance with standard IPC/JEDEC J-STD-020.
+      In addition, note the following conditions:
+
+          a. Calculated shelf life in sealed bag: 12 months at <40 °C and <90% relative humidity (RH).
+          b. Environmental condition during the production: 30 °C /60% RH according to IPC/JEDEC J-
+             STD -033C, paragraphs 5 through 7.
+          c. The time between the opening of the sealed bag and the start of the reflow process cannot
+             exceed 168 hours if condition b) is met.
+          d. Baking is required if conditions b) or c) are not met.
+          e. Baking is required if the humidity indicator inside the bag indicates a RH of 10% more.
+          f. If baking is required, bake modules in trays stacked no more than 10 high for 4-6 hours at
+             125 °C.
+
+
+Recommended footprint
+      We recommend that you use the following PCB footprints for surface-mounting. The dimensions
+      without brackets are in inches, and those in brackets are in millimeters.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                       96
+Manufacturing information                          Recommended footprint
+
+
+      Surface-mount recommended footprint
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                     97
+Manufacturing information                                                                Flux and cleaning
+
+
+      Micro recommended footprint
+
+
+
+
+      Match the solder footprint to the copper pads, but it may need to be adjusted depending on the
+      specific needs of assembly and product standards. Recommended stencil thickness is 0.15
+      mm/0.005”. Place the component last and set the placement speed to the slowest setting.
+
+
+Flux and cleaning
+      Digi recommends that a “no clean” solder paste be used in assembling these devices. This
+      eliminates the clean step and ensures unwanted residual flux is not left under the device where it is
+      difficult to remove.
+      In addition the following issues can occur:
+          n   Cleaning with liquids can result in liquid remaining under the shield or in the gap between
+              the device and the OEM PCB. This can lead to unintended connections between pads on
+              the device.
+          n   The residual moisture and flux residue under the device are not easily seen during an
+              inspection process.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                        98
+Manufacturing information                                                                    Reworking
+
+
+      Factory recommended best practice is to use a “no clean” solder paste to avoid these issues and
+      ensure proper device operation.
+
+
+Reworking
+      Never perform rework on the device itself. The device has been optimized to give the best possible
+      performance, and reworking the device itself will void warranty coverage and certifications. We
+      recognize that some customers choose to rework and void the warranty. The following information
+      serves as a guideline in such cases to increase the chances of success during rework, though the
+      warranty is still voided.
+      The device may be removed from the OEM PCB by the use of a hot air rework station, or hot plate.
+      Be careful not to overheat the device. During rework, the device temperature may rise above its
+      internal solder melting point and care should be taken not to dislodge internal components from
+      their intended positions.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                    99
+      Troubleshooting
+      This section contains troubleshooting steps for the XBee 3 RF Module.
+
+      Brownout issue                                                           101
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                              100
+Troubleshooting                                                                             Brownout issue
+
+
+Brownout issue
+      The XBee 3 RF Module uses a Silicon Labs EFR32MG System on Chip (SoC). Silicon Labs has
+      announced an intermittent restarting issue with EFR32MG revision B SoCs which can be caused
+      by voltage brownout or supply dips during power-on. The information below is provided to help you
+      avoid this issue.
+
+
+      Voltage brownout
+      This issue may occur if the VCC pin momentarily dips past the specified lower bound of the voltage
+      range (2.1 V) into the range of 1.8 V to approximately 1.2 V. When the supply returns to normal
+      levels the SoC may not restart properly and enter an unresponsive state. You must fully power
+      cycle the XBee 3 to recover from this state. The failure rate tends to increase with slower ramp
+      down rates of the power supply; for more details see RMU_E203 — AVDD Ramp Issue. If the part is
+      kept within the operational voltage range specified in Power, sensitivity, and performance
+      specifications, the conditions to cause this failure are never met.
+
+
+      Voltage ramp up discontinuities
+      This issue is similar to the voltage brownout issue. The SoC may fail to start if, during power on, the
+      supply powering the VCC pin experiences discontinuities in the voltage rise (in other words, dips)
+      while the voltage is in the range of approximately 1.2 to 1.8 V. You must fully power cycle the XBee
+      3 to recover from this state. The failure rate tends to increase with slower ramp up rates of the
+      power supply; for more details see RMU_E203 — AVDD Ramp Issue. The issue can be avoided by
+      ramping your power supply steadily to the normal operating range.
+
+
+      How to distinguish revision B parts
+      Silicon Labs has corrected these issues in revision C of their SoC. We are printing the SoC revision
+      on the XBee 3 label to make it easy to distinguish. The letter is located on the right edge of the
+      sticker and rotated 90 degrees. There were some parts made before this issue was identified that
+      do not have the revision letter printed on the sticker. All of those parts are revision B parts.
+
+
+
+
+Digi XBee® 3 RF Module Hardware Reference Manual                                                       101
+

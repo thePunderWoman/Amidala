@@ -1,4 +1,10 @@
 {
+  "AP2112": {
+    "fetched": "2026-12-03",
+    "file": "AP2112.pdf",
+    "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+    "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+  },
   "BSS138": {
     "fetched": "2026-11-05",
     "file": "BSS138.pdf",
@@ -11,6 +17,12 @@
     "file": "DMP2045U.pdf",
     "sha256": "4e685368ee04f706cc214309c65a310d0a16c13cf09e3add26a8b19d16c4c60b",
     "url": "https://www.diodes.com/assets/Datasheets/DMP2045U.pdf"
+  },
+  "ESD5Z": {
+    "fetched": "2026-12-03",
+    "file": "ESD5Z.pdf",
+    "sha256": "3732d9c52c8936ad734f65bc1b9a5d53e1295eedc177f14085f78b51cb645161",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/esd5z2.5t1-d.pdf"
   },
   "ESP32-S3": {
     "fetched": "2026-12-03",
@@ -43,6 +55,19 @@
     "file": "MMSZ5234B.pdf",
     "sha256": "71f6b9c992bfadca27de5f7e5113e821d7e384176a64509e6f89a7ca235b7364",
     "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf"
+  },
+  "PCM5102A": {
+    "fetched": "2026-12-03",
+    "file": "PCM5102A.pdf",
+    "sha256": "a522083606b8e994875883215046fbdb92fd362996ca97719d259fbe9df07a85",
+    "url": "https://www.ti.com/lit/ds/symlink/pcm5102a.pdf"
+  },
+  "PJ-327A": {
+    "fetched": "2026-11-16",
+    "file": "PJ-327A.pdf",
+    "note": "SHOU HAN PJ-327A 5JJ approval specification (2020-06-24); downloaded by hand from LCSC (site blocks automated fetches)",
+    "sha256": "3e75f3ceb7e97ce49e12590f1a1a210475079d59b7666966c69159be10de057b",
+    "url": "https://www.lcsc.com/product-detail/C668605.html"
   },
   "SMAJ": {
     "fetched": "2026-12-03",
@@ -88,5 +113,11 @@
     "note": "downloaded by hand in a browser (site blocks automated fetches); copied from DroidCANBridge",
     "sha256": "e5e8cf18e207ca7cbe5be39d9a525ed1ad7f98477633b2a76ef1691621d0ae80",
     "url": "https://www.wago.com/global/pcb-terminal-blocks-and-pluggable-connectors/pcb-terminal-block/p/2601-1102"
+  },
+  "XBee3": {
+    "fetched": "2026-12-03",
+    "file": "XBee3.pdf",
+    "sha256": "a02aee173feaec9b7504a1794d94e579ae62ca01ae868217befb62b1638efcfa",
+    "url": "https://www.digi.com/resources/documentation/digidocs/pdfs/90001543.pdf"
   }
 }

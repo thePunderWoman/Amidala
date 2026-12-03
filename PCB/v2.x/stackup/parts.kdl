@@ -380,7 +380,7 @@ part esp32-s3-wroom-1-n16r8 {
 
 // ── Connectors and loose parts ──────────────────────────────────────────────────────────────
 
-// JST XH 2.50 mm top-entry through-hole headers, 3 and 4 positions. Pin 1 is marked on the
+// JST XH 2.50 mm top-entry through-hole headers, 3, 4 and 6 positions. Pin 1 is marked on the
 // housing. Source: JST XH catalog (../datasheets/JST-XH.pdf). The PunderWorks connector family (DroidPowerSense, DroidCANBridge, the
 // Vocalizer CAN board).
 part jst-xh-3 {
@@ -422,6 +422,32 @@ part jst-xh-4 {
         pad 2 2
         pad 3 3
         pad 4 4
+    }
+}
+
+part jst-xh-6 {
+    symbol "Connector_Generic:Conn_01x06"
+    reference J
+    value "JST XH 6-pin"
+    description "JST XH 2.50 mm six-position polarized, top-entry through-hole header"
+    datasheet "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+    manufacturer JST
+    order mpn="B6B-XH-A(LF)(SN)" lcsc=C144397
+
+    pin 1 passive
+    pin 2 passive
+    pin 3 passive
+    pin 4 passive
+    pin 5 passive
+    pin 6 passive
+
+    package vertical footprint="Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical" {
+        pad 1 1
+        pad 2 2
+        pad 3 3
+        pad 4 4
+        pad 5 5
+        pad 6 6
     }
 }
 
@@ -468,5 +494,208 @@ part jumper-shunt {
     order mpn="60900213421" mouser="710-60900213421" digikey="732-2678-ND"
 
     package shunt footprint="AmidalaV2:BOM_Only_JumperShunt" {
+    }
+}
+
+// Sullins NPPN101BFCN-RC: 2.00 mm 1x10 female header, the socket for the XBee. Two per board,
+// soldered into the XBee footprint's two rows so any through-hole XBee (builder's choice) plugs
+// in. DigiKey S5751-10-ND. Second source: any 2.00 mm 1x10 vertical female header.
+part xbee-socket {
+    symbol "Connector_Generic:Conn_01x02"
+    reference HDR
+    value "1x10 female 2.00 mm"
+    description "2.00 mm pitch 1x10 female header, vertical, through-hole (XBee socket)"
+    manufacturer "Sullins Connector Solutions"
+    order mpn="NPPN101BFCN-RC" digikey="S5751-10-ND" lcsc=C5833884
+
+    package strip footprint="AmidalaV2:BOM_Only_PinHeader" {
+    }
+}
+
+// ── SPI peripherals ─────────────────────────────────────────────────────────────────────────
+
+// Hirose DM3AT-SF-PEJM5: push-push microSD socket with card detect, the same socket as V1 (built
+// and working). Contacts 1-8 are the microSD standard's (1 DAT2, 2 DAT3/CD, 3 CMD, 4 VDD, 5 CLK,
+// 6 VSS, 7 DAT0, 8 DAT1); 9 and 10 are the detect switch. KiCad's Hirose footprint names the four
+// shell tabs SH (V1's part mapped them to a pad 11 the footprint doesn't have). Hirose's drawing
+// would not download (2026-12-03): pad positions are KiCad's footprint, unconfirmed against it.
+part microsd-dm3at {
+    symbol "Connector:Micro_SD_Card_Det_Hirose_DM3AT"
+    reference J
+    value "DM3AT-SF-PEJM5"
+    description "microSD socket, push-push, card detect, Hirose DM3AT"
+    datasheet "https://www.hirose.com/product/series/DM3"
+    manufacturer "Hirose"
+    order mpn="DM3AT-SF-PEJM5" mouser="798-DM3AT-SF-PEJM5" lcsc=C114218
+
+    pin DAT2 bidirectional
+    pin DAT3 bidirectional symbol="DAT3/CD"
+    pin CMD input
+    pin VDD power_in
+    pin CLK input
+    pin VSS power_in
+    pin DAT0 bidirectional
+    pin DAT1 bidirectional
+    pin DET_B passive
+    pin DET_A passive
+    pin SHIELD passive
+
+    // A card can draw up to about 100 mA writing in SPI mode; 150 mA leaves margin for inrush.
+    port vdd type=power {
+        require net.voltage min="2.7V" max="3.6V"
+        add net.draw "150mA"
+        line rail pin=VDD
+        line gnd pin=VSS
+    }
+
+    package dm3at footprint="Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5" {
+        pad DAT2 1
+        pad DAT3 2
+        pad CMD 3
+        pad VDD 4
+        pad CLK 5
+        pad VSS 6
+        pad DAT0 7
+        pad DAT1 8
+        pad DET_B 9
+        pad DET_A 10
+        pad SHIELD SH
+    }
+}
+
+// ── Input protection ────────────────────────────────────────────────────────────────────────
+
+// onsemi ESD5Z3.3T1G: unidirectional ESD clamp, SOD-523. VRWM 3.3 V, IR <= 50 µA at VRWM,
+// VBR >= 5.0 V at 1 mA, VC 14.1 V max at IPP 11.2 A, 105 pF typical (ESD5Z.pdf p. 2 table,
+// ESD5Z3.3 row). Band marks the cathode (p. 1); KiCad's D_SOD-523 pad 1 is the cathode. Cathode
+// to the signal, anode to GND.
+part esd5z3v3 {
+    symbol "Device:D_TVS"
+    reference D
+    value "ESD5Z3.3"
+    datasheet "https://www.onsemi.com/download/data-sheet/pdf/esd5z2.5t1-d.pdf"
+    description "ESD protection diode, 3.3 V working, unidirectional, SOD-523"
+    manufacturer "onsemi"
+    order mpn="ESD5Z3.3T1G" mouser="863-ESD5Z3.3T1G" lcsc=C2827729
+
+    pin K passive
+    pin A passive
+    port a pin=A
+    port b pin=K
+
+    package sod523 footprint="Diode_SMD:D_SOD-523" {
+        pad K 1
+        pad A 2
+    }
+}
+
+// ── Audio ───────────────────────────────────────────────────────────────────────────────────
+
+// TI PCM5102A: 112 dB stereo I2S DAC with a 2.1 Vrms ground-referenced line output, TSSOP-20
+// (PW). SLAS859C (../datasheets/PCM5102A.pdf): pins p. 5; AVDD 3.0-3.46 V, CPVDD and DVDD (3.3 V
+// mode) 3.1-3.46 V, line load 1-10 kΩ (8.3, p. 6); logic VIH 0.7 × DVDD, VIL 0.3 × DVDD, inputs
+// ±10 µA, failsafe Schmitt (p. 7); AVDD/CPVDD 22 mA and DVDD 9 mA at fS = 96 kHz (pp. 9-10).
+// With SCK held low the internal PLL derives the system clock from BCK (9.3.5.3, p. 25). KiCad
+// has no PCM510x symbol.
+part pcm5102a {
+    symbol "Audio:PCM5102A"
+    reference U
+    value "PCM5102A"
+    datasheet "https://www.ti.com/lit/ds/symlink/pcm5102a.pdf"
+    description "112 dB stereo I2S audio DAC, 2.1 Vrms ground-referenced line output, TSSOP-20"
+    manufacturer "Texas Instruments"
+    order mpn="PCM5102APWR" mouser="595-PCM5102APWR" lcsc=C107671
+
+    pin CPVDD power_in
+    pin CAPP passive
+    pin CPGND power_in
+    pin CAPM passive
+    pin VNEG passive
+    pin OUTL output
+    pin OUTR output
+    pin AVDD power_in
+    pin AGND power_in
+    pin DEMP input
+    pin FLT input
+    pin SCK input
+    pin BCK input
+    pin DIN input
+    pin LRCK input
+    pin FMT input
+    pin XSMT input
+    pin LDOO passive
+    pin DGND power_in
+    pin DVDD power_in
+
+    package tssop20 footprint="Package_SO:Texas_PW0020A_TSSOP-20_4.4x6.5mm_P0.65mm" {
+        pad CPVDD 1
+        pad CAPP 2
+        pad CPGND 3
+        pad CAPM 4
+        pad VNEG 5
+        pad OUTL 6
+        pad OUTR 7
+        pad AVDD 8
+        pad AGND 9
+        pad DEMP 10
+        pad FLT 11
+        pad SCK 12
+        pad BCK 13
+        pad DIN 14
+        pad LRCK 15
+        pad FMT 16
+        pad XSMT 17
+        pad LDOO 18
+        pad DGND 19
+        pad DVDD 20
+    }
+
+    // AVDD and CPVDD share the 22 mA figure; it is stated once, on AVDD.
+    port avdd type=power {
+        require net.voltage min="3.0V" max="3.46V"
+        add net.draw "22mA"
+        line rail pin=AVDD
+        line gnd pin=AGND
+    }
+    port cpvdd type=power {
+        require net.voltage min="3.1V" max="3.46V"
+        add net.draw "0mA"   // counted in AVDD's 22 mA
+        line rail pin=CPVDD
+        line gnd pin=CPGND
+    }
+    port dvdd type=power {
+        require net.voltage min="3.1V" max="3.46V"
+        add net.draw "9mA"
+        line rail pin=DVDD
+        line gnd pin=DGND
+    }
+}
+
+// SHOU HAN PJ-327A 5JJ: slim 3.5 mm stereo jack, SMD, 6 x 12.2 x 5.2 mm body with a 2 mm barrel
+// (LCSC C668605). The same jack as the Vocalizer CAN board. Source: SHOU HAN drawing dated
+// 2020-06-24 (../datasheets/PJ-327A.pdf, p. 1). Pins from its schematic and side view: 1 and 2
+// are sleeve contacts (both drawn on the plug body, both nearest the opening); 3 the ring
+// (middle); 4 the tip (at the back); 5 a switch resting on the tip contact, open once a plug is
+// in. Rated 30 V DC, 0.5 A. Pad map (top view, opening up): 1/3/5 right, 2/4 left.
+part pj-327a {
+    symbol "Connector_Audio:AudioJack3_SwitchT"
+    reference J
+    value "PJ-327A"
+    description "3.5 mm stereo audio jack, SMD, right-angle, tip switch, 6 mm wide"
+    datasheet "https://www.lcsc.com/product-detail/C668605.html"
+    manufacturer "SHOU HAN"
+    order mpn="PJ-327A 5JJ" lcsc=C668605
+
+    pin SLEEVE passive symbol="S"
+    pin RING passive symbol="R"
+    pin TIP passive symbol="T"
+    pin TIP_SW passive symbol="TN"
+
+    package smd footprint="AmidalaV2:Jack_3.5mm_SHOUHAN_PJ-327A_SMD" {
+        pad SLEEVE 1
+        pad SLEEVE 2
+        pad RING 3
+        pad TIP 4
+        pad TIP_SW 5
     }
 }
