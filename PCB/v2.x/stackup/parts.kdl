@@ -676,6 +676,8 @@ part pcm5102a {
     pin DVDD power_in
 
     package tssop20 footprint="Package_SO:Texas_PW0020A_TSSOP-20_4.4x6.5mm_P0.65mm" {
+        // KiCad ships no PW0020A body; the generic TSSOP-20 is the same JEDEC MO-153 package.
+        model kicad="Package_SO.3dshapes/TSSOP-20_4.4x6.5mm_P0.65mm.step"
         pad CPVDD 1
         pad CAPP 2
         pad CPGND 3
