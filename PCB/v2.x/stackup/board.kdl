@@ -12,7 +12,6 @@ use "@stackup/connector/usb-c"
 use "@stackup/connector/header"
 use "@stackup/connector/jumper"
 use "@stackup/bus/can/tcan334g"
-use "@stackup/discrete/fet/bss138"
 use "@stackup/discrete/diode/usblc6"
 use "@stackup/discrete/diode/zener"
 use "@stackup/radio/xbee3"
@@ -285,110 +284,76 @@ design amidala_v2 {
     set U_MCU.USB_D- net.name "USB_DM"
 
     // ── UARTs ────────────────────────────────────────────────────────────────────────────
-    // Each port, as on the Vocalizer CAN board: a JST-XH (1 GND, 2 RX into this board, 3 TX
-    // out), a jumper choosing its logic level (shunt 1-2 = 3.3 V, 2-3 = 5 V from +5V), and a
-    // BSS138 shifter on each line: gate at 3.3 V, source on the S3 side with a 10 kΩ pull-up to
-    // 3.3 V, drain on the connector with a 4.7 kΩ pull-up to the chosen level. The S3's pins
-    // never see more than 3.3 V, and with the S3 unpowered each FET is off and its body diode
-    // blocks the connector. A shunt must be fitted: without one the connector lines have no
-    // pull-up. On USB power alone the +5V rail is off, so a port jumpered to 5 V is idle then.
-    // Rise time on the connector side is about 2.2 × 4.7 kΩ × the cable's capacitance: about
-    // 1 µs at 100 pF, fine for 115200 baud and CRSF's 420 kbaud on short cables.
+    // Each port is a JST-XH-4: 1 GND, 2 3.3 V, 3 TX out, 4 RX in (V1's serial-header order). Pin 2
+    // is there for a small device to run from; most builders wire only GND, TX and RX. Shifting is
+    // the simple one-way kind, since each UART line only goes one way (V1 had none at all):
+    //  - TX: the S3 drives 3.3 V through 1 kΩ. That meets TTL inputs, 3.3 V parts and RoboClaw,
+    //    and in practice a 5 V AVR (VIH 0.6 × VCC = 3.0 V, against the S3's ~3.3 V into a
+    //    high-impedance input; the S3 only guarantees VOH ≥ 0.8 × VDD = 2.64 V). The 1 kΩ limits a
+    //    short to GND to 3.3 mA, and a swapped cable (a 5 V device's TX on this TX) to
+    //    (5 − 3.3) / 1 kΩ = 1.7 mA into the S3's clamp. A 10 kΩ pull-up holds TX at the UART idle
+    //    level through reset: GPIO39 and GPIO41 have no pull at reset (ESP32-S3 Table 2-1).
+    //  - RX: a BAT54WS Schottky, anode at the S3 and cathode at the connector, with a 10 kΩ
+    //    pull-up to 3.3 V on the S3 side. A 3.3 V or 5 V high turns the diode off and the pull-up
+    //    makes 3.3 V; a low pulls the pin to the device's VOL plus VF ≤ 0.32 V (BAT54WS at 1 mA,
+    //    and it carries 0.33 mA), well under the S3's VIL max of 0.25 × VDD = 0.825 V. The diode
+    //    blocks up to 30 V, so a wrong voltage on RX never reaches the S3, powered or not. Rise
+    //    time is set by the pull-up and the S3 side only (the diode isolates the cable): about
+    //    2.2 × 10 kΩ × 15 pF (10 pF diode + pin) ≈ 0.3 µs, against 2.4 µs per bit at CRSF's
+    //    420 kbaud.
+    // Silkscreen names follow V1 (Serial0-2) by position, left to right: SERIAL 0 on the IO39/40
+    // pair, SERIAL 1 on IO41/42, SERIAL 2 on TXD0/RXD0. That order follows the module's pin order
+    // for routing. Firmware maps each name to its pins (any S3 UART can use any pins), so the
+    // net names here name the pins and need not match the silkscreen.
+    // UART0 pins, silkscreen SERIAL 2: TX TXD0, RX RXD0 (GPIO43/44). Rightmost and the least-used
+    // port, because the ROM prints its boot log on TXD0 at every reset.
+    place jst-xh-4 J_UART0 hand=#true note="SERIAL 2 (TXD0/RXD0): 1 GND, 2 3.3V, 3 TX (out), 4 RX (in)"
+    circuit U_3V3.out.rail J_UART0.2
+    place resistor R_UART0_TX value="1kΩ" intent=series
+    circuit U_MCU.TXD0 R_UART0_TX.a name="UART0_TX_3V3"
+    circuit R_UART0_TX.b J_UART0.3 name="UART0_TX"
+    place pull-up R_UART0_TX_PU node=U_MCU.TXD0 rail=U_3V3.out value="10kΩ"
+    place bat54ws D_UART0_RX note="UART0 RX: blocks a 5 V high from the S3 pin"
+    circuit U_MCU.RXD0 D_UART0_RX.a name="UART0_RX_3V3"
+    circuit D_UART0_RX.b J_UART0.4 name="UART0_RX"
+    place pull-up R_UART0_RX_PU node=U_MCU.RXD0 rail=U_3V3.out value="10kΩ"
 
-    // UART0, body comms: TX TXD0, RX RXD0 (GPIO43/44; carries the ROM boot log at every reset).
-    place jst-xh-3 J_UART0 hand=#true note="UART0, body comms: 1 GND, 2 RX (in), 3 TX (out)"
-    place conn-1x3 J_VIO_UART0 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
-        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | UART0_VIO | 5V"
-    circuit U_3V3.out.rail J_VIO_UART0.1
-    circuit J_VIO_UART0.3 Q_REV.SOURCE
-    set J_VIO_UART0.2 net.name "UART0_VIO"
-    place bss138 Q_UART0_TX manufacturer=onsemi mpn=BSS138 lcsc=C52895
-    place pull-up R_UART0_TX_LV node=U_MCU.TXD0 rail=U_3V3.out value="10kΩ"
-    place resistor R_UART0_TX_HV value="4.7kΩ" intent=pull-up
-    circuit U_3V3.out.rail Q_UART0_TX.GATE
-    circuit U_MCU.TXD0 Q_UART0_TX.SOURCE name="UART0_TX_3V3"
-    circuit Q_UART0_TX.DRAIN J_UART0.3 name="UART0_TX"
-    circuit J_VIO_UART0.2 R_UART0_TX_HV J_UART0.3
-    place bss138 Q_UART0_RX manufacturer=onsemi mpn=BSS138 lcsc=C52895
-    place pull-up R_UART0_RX_LV node=U_MCU.RXD0 rail=U_3V3.out value="10kΩ"
-    place resistor R_UART0_RX_HV value="4.7kΩ" intent=pull-up
-    circuit U_3V3.out.rail Q_UART0_RX.GATE
-    circuit J_UART0.2 Q_UART0_RX.DRAIN name="UART0_RX"
-    circuit Q_UART0_RX.SOURCE U_MCU.RXD0 name="UART0_RX_3V3"
-    circuit J_VIO_UART0.2 R_UART0_RX_HV J_UART0.2
+    // UART1 pins, silkscreen SERIAL 0: TX IO39, RX IO40 (no power-up glitch on TX).
+    place jst-xh-4 J_UART1 hand=#true note="SERIAL 0 (IO39/IO40): 1 GND, 2 3.3V, 3 TX (out), 4 RX (in)"
+    circuit U_3V3.out.rail J_UART1.2
+    place resistor R_UART1_TX value="1kΩ" intent=series
+    circuit U_MCU.IO39 R_UART1_TX.a name="UART1_TX_3V3"
+    circuit R_UART1_TX.b J_UART1.3 name="UART1_TX"
+    place pull-up R_UART1_TX_PU node=U_MCU.IO39 rail=U_3V3.out value="10kΩ"
+    place bat54ws D_UART1_RX note="UART1 RX: blocks a 5 V high from the S3 pin"
+    circuit U_MCU.IO40 D_UART1_RX.a name="UART1_RX_3V3"
+    circuit D_UART1_RX.b J_UART1.4 name="UART1_RX"
+    place pull-up R_UART1_RX_PU node=U_MCU.IO40 rail=U_3V3.out value="10kΩ"
 
-    // UART1, RoboClaw: TX IO39, RX IO40 (GPIO39/40, no power-up glitch on TX).
-    place jst-xh-3 J_UART1 hand=#true note="UART1, RoboClaw: 1 GND, 2 RX (in), 3 TX (out)"
-    place conn-1x3 J_VIO_UART1 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
-        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | UART1_VIO | 5V"
-    circuit U_3V3.out.rail J_VIO_UART1.1
-    circuit J_VIO_UART1.3 Q_REV.SOURCE
-    set J_VIO_UART1.2 net.name "UART1_VIO"
-    place bss138 Q_UART1_TX manufacturer=onsemi mpn=BSS138 lcsc=C52895
-    place pull-up R_UART1_TX_LV node=U_MCU.IO39 rail=U_3V3.out value="10kΩ"
-    place resistor R_UART1_TX_HV value="4.7kΩ" intent=pull-up
-    circuit U_3V3.out.rail Q_UART1_TX.GATE
-    circuit U_MCU.IO39 Q_UART1_TX.SOURCE name="UART1_TX_3V3"
-    circuit Q_UART1_TX.DRAIN J_UART1.3 name="UART1_TX"
-    circuit J_VIO_UART1.2 R_UART1_TX_HV J_UART1.3
-    place bss138 Q_UART1_RX manufacturer=onsemi mpn=BSS138 lcsc=C52895
-    place pull-up R_UART1_RX_LV node=U_MCU.IO40 rail=U_3V3.out value="10kΩ"
-    place resistor R_UART1_RX_HV value="4.7kΩ" intent=pull-up
-    circuit U_3V3.out.rail Q_UART1_RX.GATE
-    circuit J_UART1.2 Q_UART1_RX.DRAIN name="UART1_RX"
-    circuit Q_UART1_RX.SOURCE U_MCU.IO40 name="UART1_RX_3V3"
-    circuit J_VIO_UART1.2 R_UART1_RX_HV J_UART1.2
-
-    // UART2, AUX/CRSF: TX IO41, RX IO42 (GPIO41/42, no power-up glitch on TX).
-    place jst-xh-3 J_UART2 hand=#true note="UART2, AUX/CRSF: 1 GND, 2 RX (in), 3 TX (out)"
-    place conn-1x3 J_VIO_UART2 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
-        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | UART2_VIO | 5V"
-    circuit U_3V3.out.rail J_VIO_UART2.1
-    circuit J_VIO_UART2.3 Q_REV.SOURCE
-    set J_VIO_UART2.2 net.name "UART2_VIO"
-    place bss138 Q_UART2_TX manufacturer=onsemi mpn=BSS138 lcsc=C52895
-    place pull-up R_UART2_TX_LV node=U_MCU.IO41 rail=U_3V3.out value="10kΩ"
-    place resistor R_UART2_TX_HV value="4.7kΩ" intent=pull-up
-    circuit U_3V3.out.rail Q_UART2_TX.GATE
-    circuit U_MCU.IO41 Q_UART2_TX.SOURCE name="UART2_TX_3V3"
-    circuit Q_UART2_TX.DRAIN J_UART2.3 name="UART2_TX"
-    circuit J_VIO_UART2.2 R_UART2_TX_HV J_UART2.3
-    place bss138 Q_UART2_RX manufacturer=onsemi mpn=BSS138 lcsc=C52895
-    place pull-up R_UART2_RX_LV node=U_MCU.IO42 rail=U_3V3.out value="10kΩ"
-    place resistor R_UART2_RX_HV value="4.7kΩ" intent=pull-up
-    circuit U_3V3.out.rail Q_UART2_RX.GATE
-    circuit J_UART2.2 Q_UART2_RX.DRAIN name="UART2_RX"
-    circuit Q_UART2_RX.SOURCE U_MCU.IO42 name="UART2_RX_3V3"
-    circuit J_VIO_UART2.2 R_UART2_RX_HV J_UART2.2
+    // UART2 pins, silkscreen SERIAL 1: TX IO41, RX IO42 (no power-up glitch on TX).
+    place jst-xh-4 J_UART2 hand=#true note="SERIAL 1 (IO41/IO42): 1 GND, 2 3.3V, 3 TX (out), 4 RX (in)"
+    circuit U_3V3.out.rail J_UART2.2
+    place resistor R_UART2_TX value="1kΩ" intent=series
+    circuit U_MCU.IO41 R_UART2_TX.a name="UART2_TX_3V3"
+    circuit R_UART2_TX.b J_UART2.3 name="UART2_TX"
+    place pull-up R_UART2_TX_PU node=U_MCU.IO41 rail=U_3V3.out value="10kΩ"
+    place bat54ws D_UART2_RX note="UART2 RX: blocks a 5 V high from the S3 pin"
+    circuit U_MCU.IO42 D_UART2_RX.a name="UART2_RX_3V3"
+    circuit D_UART2_RX.b J_UART2.4 name="UART2_RX"
+    place pull-up R_UART2_RX_PU node=U_MCU.IO42 rail=U_3V3.out value="10kΩ"
 
     // ── I2C ──────────────────────────────────────────────────────────────────────────────
-    // SDA GPIO8, SCL GPIO9 (as on V1). JST-XH-4 in Qwiic order, 1 GND, 2 VIO, 3 SDA, 4 SCL,
-    // where pin 2 supplies the level J_VIO_I2C selects (3.3 V or 5 V) to the attached device.
-    // The same BSS138 shifter as the UARTs, but with 4.7 kΩ on both sides, so the bus has its
-    // pull-ups even with nothing attached. With the S3 pulling a line low it sinks about
-    // 3.3 V / 4.7 kΩ + 5 V / 4.7 kΩ ≈ 1.8 mA, plus whatever the device's own pull-ups add.
+    // SDA GPIO8, SCL GPIO9 (as on V1). JST-XH-4 in Qwiic order: 1 GND, 2 3.3 V, 3 SDA, 4 SCL. A
+    // 3.3 V bus with 4.7 kΩ pull-ups and no shifter, as on V1. A module with its own pull-ups to
+    // 5 V must have them removed: a 10 kΩ to 5 V against the 4.7 kΩ to 3.3 V idles the bus at
+    // 3.3 + 1.7 × 4.7 / 14.7 = 3.84 V, above the S3's VDD + 0.3 V limit.
     // Firmware defaults to 100 kHz; 400 kHz works on short cables only.
-    place jst-xh-4 J_I2C hand=#true note="I2C: 1 GND, 2 VIO (3.3 V or 5 V, J_VIO_I2C), 3 SDA, 4 SCL"
-    place conn-1x3 J_VIO_I2C footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
-        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | I2C_VIO | 5V"
-    circuit U_3V3.out.rail J_VIO_I2C.1
-    circuit J_VIO_I2C.3 Q_REV.SOURCE
-    set J_VIO_I2C.2 net.name "I2C_VIO"
-    circuit J_VIO_I2C.2 J_I2C.2
-    place bss138 Q_I2C_SDA manufacturer=onsemi mpn=BSS138 lcsc=C52895
-    place pull-up R_I2C_SDA_LV node=U_MCU.IO8 rail=U_3V3.out value="4.7kΩ"
-    place resistor R_I2C_SDA_HV value="4.7kΩ" intent=pull-up
-    circuit U_3V3.out.rail Q_I2C_SDA.GATE
-    circuit U_MCU.IO8 Q_I2C_SDA.SOURCE name="I2C_SDA_3V3"
-    circuit Q_I2C_SDA.DRAIN J_I2C.3 name="I2C_SDA"
-    circuit J_VIO_I2C.2 R_I2C_SDA_HV J_I2C.3
-    place bss138 Q_I2C_SCL manufacturer=onsemi mpn=BSS138 lcsc=C52895
-    place pull-up R_I2C_SCL_LV node=U_MCU.IO9 rail=U_3V3.out value="4.7kΩ"
-    place resistor R_I2C_SCL_HV value="4.7kΩ" intent=pull-up
-    circuit U_3V3.out.rail Q_I2C_SCL.GATE
-    circuit U_MCU.IO9 Q_I2C_SCL.SOURCE name="I2C_SCL_3V3"
-    circuit Q_I2C_SCL.DRAIN J_I2C.4 name="I2C_SCL"
-    circuit J_VIO_I2C.2 R_I2C_SCL_HV J_I2C.4
+    place jst-xh-4 J_I2C hand=#true note="I2C: 1 GND, 2 3.3V, 3 SDA, 4 SCL (3.3 V bus)"
+    circuit U_3V3.out.rail J_I2C.2
+    circuit U_MCU.IO8 J_I2C.3 name="I2C_SDA"
+    circuit U_MCU.IO9 J_I2C.4 name="I2C_SCL"
+    place pull-up R_I2C_SDA node=U_MCU.IO8 rail=U_3V3.out value="4.7kΩ"
+    place pull-up R_I2C_SCL node=U_MCU.IO9 rail=U_3V3.out value="4.7kΩ"
 
     // ── CAN ──────────────────────────────────────────────────────────────────────────────
     // Classic CAN 2.0 on the S3's TWAI (PunderWorks CAN standard); the transceiver is FD-capable
@@ -430,8 +395,7 @@ design amidala_v2 {
     //  - RESET: the library's reset filter (10 kΩ pull-up, 100 Ω, 100 nF).
     //  - Supply: Digi's 1 µF and 47 pF at pin 1 plus 10 µF (p. 52), placed here so the 10 µF is
     //    the board's 0805 part.
-    //  - DTR/SLEEP_RQ: 10 kΩ to GND (low = awake; the coordinator never sleeps anyway), so the
-    //    service header can still drive it.
+    //  - DTR/SLEEP_RQ: 10 kΩ to GND (low = awake; the coordinator never sleeps anyway).
     place xbee3-zigbee U_XBEE footprint="AmidalaV2:XB324Z8UTJ" vcc=U_3V3.out hand=#true \
         note="builder's choice of through-hole XBee; plugs into the HDR_XBEE sockets" {
         without supply
@@ -449,17 +413,11 @@ design amidala_v2 {
     circuit U_XBEE.SPI_ATTN U_MCU.IO21 name="XBEE_ATTN"
     place pull-down R_XBEE_DTR node=U_XBEE.DTR rail=U_3V3.out value="10kΩ" note="DTR low: never sleep"
 
-    // XBee service header: Digi requires DOUT, DIN, RTS and DTR for serial firmware updates and
-    // recovery (p. 46), so they come out to a 1x6 2.54 mm header for a 3.3 V USB-serial adapter
-    // and XCTU. Labels are the XBee's own: DIN is into the XBee (the adapter's TX).
-    place conn-1x6 J_XBEE_SVC footprint="Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical" \
-        manufacturer=XFCN mpn="PZ254V-11-06P" lcsc=C492405 hand=#true value="XBEE SVC" \
-        note="XBee service: 1 GND, 2 DIN, 3 DOUT, 4 RTS, 5 DTR, 6 RESET (3.3 V only)"
-    circuit J_XBEE_SVC.2 U_XBEE.DIN name="XBEE_DIN"
-    circuit U_XBEE.DOUT J_XBEE_SVC.3 name="XBEE_DOUT"
-    circuit J_XBEE_SVC.4 U_XBEE.RTS name="XBEE_RTS"
-    circuit J_XBEE_SVC.5 U_XBEE.DTR name="XBEE_DTR"
-    circuit J_XBEE_SVC.6 "U_XBEE/reset-filter/Rrc.a"
+    // No service header: the XBee's UART is unused (it runs on SPI), and since the module is
+    // socketed, serial firmware updates and recovery (which need DOUT, DIN, RTS and DTR, p. 46) are
+    // done by moving it to a USB XBee adapter, or over the air from XCTU. DIN and RTS sit on the
+    // XBee's internal 40 kΩ pull-ups, enabled by default (p. 25).
+    nc U_XBEE.DIN U_XBEE.DOUT U_XBEE.RTS note="XBee UART unused (SPI mode); update on a USB adapter"
     nc U_XBEE.CTS U_XBEE.ON_SLEEP U_XBEE.ASSOCIATE U_XBEE.RSSI_PWM U_XBEE.PWM1 U_XBEE.AD0 \
         note="spare XBee outputs and GPIO"
     nc U_XBEE.RESERVED1 U_XBEE.RESERVED2 note="reserved: do not connect (p. 45)"
@@ -487,11 +445,15 @@ design amidala_v2 {
     place pull-up R_SD_DAT2 node=U_SD.DAT2 rail=U_3V3.out value="10kΩ"
     nc U_SD.DET_A U_SD.DET_B note="card detect unused: no GPIO left"
 
-    // External SPI header, JST-XH-6: 1 GND, 2 3.3V, 3 SCK, 4 MOSI, 5 MISO, 6 CS (GPIO3). 33 Ω in
-    // series on every line keeps a cable's ringing and a mis-plugged device off the shared bus.
-    // GPIO3 is the JTAG strap, ignored with the default eFuses; its 10 kΩ pull-up deselects the
-    // device through reset.
-    place jst-xh-6 J_SPI hand=#true note="SPI: 1 GND, 2 3.3V, 3 SCK, 4 MOSI, 5 MISO, 6 CS (3.3 V only)"
+    // External SPI header, a 1x6 2.54 mm female socket (Dupont) so a breakout plugs straight in or
+    // takes jumper wires: 1 GND, 2 3.3V, 3 SCK, 4 MOSI, 5 MISO, 6 CS (GPIO3). 33 Ω in series on
+    // every line keeps a cable's ringing and a mis-plugged device off the shared bus. GPIO3 is the
+    // JTAG strap, ignored with the default eFuses; its 10 kΩ pull-up deselects the device through
+    // reset. Second source: HCTL PM254-1-06-Z-8.5 (LCSC C2897369).
+    place conn-1x6 J_SPI footprint="Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical" \
+        manufacturer="BOOMELE (Boom Precision Elec)" mpn="2.54-1*6PFemale" lcsc=C40877 hand=#true \
+        value="1x6 female 2.54mm" \
+        note="SPI: 1 GND, 2 3.3V, 3 SCK, 4 MOSI, 5 MISO, 6 CS (3.3 V only)"
     circuit U_3V3.out.rail J_SPI.2
     place resistor R_EXT_SCK value="33Ω" intent=series
     place resistor R_EXT_MOSI value="33Ω" intent=series
@@ -510,20 +472,26 @@ design amidala_v2 {
     // ≈ 1.2 mA into the S3's clamp diode. The ESD5Z3.3 leaks up to 50 µA at 3.3 V, so at most
     // 50 mV of error across the 1 kΩ on an analog reading (typically far less).
 
-    // GP1 (GPIO1, ADC1_CH0) and GP2 (GPIO2, ADC1_CH1), digital or analog, on JST-XH-3:
-    // 1 GND, 2 3.3V, 3 signal.
-    place jst-xh-3 J_GP1 hand=#true note="GP1: 1 GND, 2 3.3V, 3 signal (3.3 V only; analog on ADC1)"
+    // GP1 (GPIO4, ADC1_CH3), GP2 (GPIO5, ADC1_CH4) and GP3/PPM (GPIO6, below) sit together in one
+    // 3x3 block of 2.54 mm 1x3 headers at the module's left side, in servo order (1 GND, 2 supply,
+    // 3 signal), so Dupont and RC leads plug straight on and a reversed plug only swaps GND and
+    // signal. GP1 and GP2 are digital or analog, 3.3 V only.
+    place conn-1x3 J_GP1 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="GP1" \
+        note="GP1: 1 GND, 2 3.3V, 3 signal (3.3 V only; analog on ADC1)"
     circuit U_3V3.out.rail J_GP1.2
     place esd5z3v3 D_GP1
     place resistor R_GP1 value="1kΩ" intent=series
     circuit J_GP1.3 D_GP1.b R_GP1 name="GP1"
-    circuit R_GP1.b U_MCU.IO1 name="GP1_3V3"
-    place jst-xh-3 J_GP2 hand=#true note="GP2: 1 GND, 2 3.3V, 3 signal (3.3 V only; analog on ADC1)"
+    circuit R_GP1.b U_MCU.IO4 name="GP1_3V3"
+    place conn-1x3 J_GP2 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="GP2" \
+        note="GP2: 1 GND, 2 3.3V, 3 signal (3.3 V only; analog on ADC1)"
     circuit U_3V3.out.rail J_GP2.2
     place esd5z3v3 D_GP2
     place resistor R_GP2 value="1kΩ" intent=series
     circuit J_GP2.3 D_GP2.b R_GP2 name="GP2"
-    circuit R_GP2.b U_MCU.IO2 name="GP2_3V3"
+    circuit R_GP2.b U_MCU.IO5 name="GP2_3V3"
 
     // Hall sensor (GPIO14), JST-XH-3: 1 GND, 2 +5V (the sensor's supply), 3 signal. The sensor's
     // open-drain output is pulled to 3.3 V on this side of the 1 kΩ, with 10 nF to GND: the low
@@ -538,15 +506,17 @@ design amidala_v2 {
     place pull-up R_HALL_PU node=U_MCU.IO14 rail=U_3V3.out value="10kΩ"
     place filter C_HALL node=U_MCU.IO14 rail=U_3V3.out value="10nF"
 
-    // GP3 / PPM in (GPIO15), JST-XH-3: 1 GND, 2 VIO, 3 signal. A general-purpose GPIO like GP1
-    // and GP2 (most builders use Snips, not RC), or the RC receiver's PPM input. J_VIO_GP3
-    // picks pin 2's supply: 1-2 = 3.3 V (the default), 2-3 = 5 V for a receiver that needs it.
-    // A receiver on 5 V may drive a 5 V signal, so this input also has a BAT54WS clamp to +3V3
-    // after the 1 kΩ: (5 - 3.35 - 0.32) / 1 kΩ ≈ 1.3 mA goes into +3V3 (a load, so the LDO never
-    // sees it) and the pin stays at or below 3.35 + 0.32 = 3.67 V, with the S3's own clamp diode
-    // carrying almost nothing. Not 5 V tolerant as an output, of course: as a GPIO output it
-    // drives 3.3 V through 1 kΩ.
-    place jst-xh-3 J_GP3 hand=#true note="GP3/PPM: 1 GND, 2 VIO (J_VIO_GP3), 3 signal"
+    // GP3 / PPM in (GPIO6, ADC1_CH5), the third column of the GP block: 1 GND, 2 VIO, 3 signal.
+    // A general-purpose GPIO like GP1 and GP2 (most builders use Snips, not RC), or the RC
+    // receiver's PPM input. J_VIO_GP3 picks pin 2's supply: 1-2 = 3.3 V (the default), 2-3 = 5 V
+    // for a receiver that needs it. A receiver on 5 V may drive a 5 V signal, so this input also
+    // has a BAT54WS clamp to +3V3 after the 1 kΩ: (5 - 3.35 - 0.32) / 1 kΩ ≈ 1.3 mA goes into
+    // +3V3 (a load, so the LDO never sees it) and the pin stays at or below 3.35 + 0.32 = 3.67 V,
+    // with the S3's own clamp diode carrying almost nothing. Not 5 V tolerant as an output, of
+    // course: as a GPIO output it drives 3.3 V through 1 kΩ.
+    place conn-1x3 J_GP3 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="GP3/PPM" \
+        note="GP3/PPM: 1 GND, 2 VIO (J_VIO_GP3), 3 signal"
     place conn-1x3 J_VIO_GP3 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
         manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | GP3_VIO | 5V"
     circuit U_3V3.out.rail J_VIO_GP3.1
@@ -555,52 +525,55 @@ design amidala_v2 {
     place esd5z3v3 D_GP3
     place resistor R_GP3 value="1kΩ" intent=series
     circuit J_GP3.3 D_GP3.b R_GP3 name="GP3"
-    circuit R_GP3.b U_MCU.IO15 name="GP3_3V3"
+    circuit R_GP3.b U_MCU.IO6 name="GP3_3V3"
     place bat54ws D_GP3_CLAMP note="clamps a 5 V receiver signal to +3V3"
-    circuit U_MCU.IO15 D_GP3_CLAMP U_3V3.out.rail
+    circuit U_MCU.IO6 D_GP3_CLAMP U_3V3.out.rail
 
-    // Servos 1-4 (GPIO4-7): each on a JST-XH-3 (locking) and a 2.54 mm 1x3 header (standard
-    // servo plugs) in parallel, both 1 GND, 2 +5V, 3 signal. Place each pair side by side; if
-    // the board runs short of room, the 2.54 mm headers are the ones to drop. +5V comes from the WAGO input (never USB); the headers mostly carry PWM to motor
+    // Servos 1-4, right of the module as a 2x2 grid (1 and 2 on top), each a JST-XH-3 (locking)
+    // with a 2.54 mm 1x3 header in parallel directly behind it, pins aligned: 1 GND, 2 +5V,
+    // 3 signal (servo order). Signals: servos 1 and 2 on GPIO2 and GPIO1, the module's top-right
+    // pins, level with the top row; servos 3 and 4 on GPIO7 and GPIO15, which come round under
+    // the module to the bottom row.
+    // +5V comes from the WAGO input (never USB); the headers mostly carry PWM to motor
     // controllers. Each signal has a 10 kΩ pull-down, so it idles low through reset (the
     // power-up low glitch is the same level), and 220 Ω in series, limiting a short to GND or
     // 5 V to about 15 mA.
-    place conn-1x3 J_SERVO1 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+    place jst-xh-3 J_SERVO1 hand=#true note="Servo 1, locking: 1 GND, 2 +5V, 3 signal"
+    place conn-1x3 J_SERVO1_HDR footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
         manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO1" \
         note="Servo 1: 1 GND, 2 +5V, 3 signal"
-    place jst-xh-3 J_SERVO1_XH hand=#true note="Servo 1, locking: 1 GND, 2 +5V, 3 signal"
-    circuit Q_REV.SOURCE J_SERVO1.2 J_SERVO1_XH.2
+    circuit Q_REV.SOURCE J_SERVO1.2 J_SERVO1_HDR.2
     place resistor R_SERVO1 value="220Ω" intent=series
-    place pull-down R_SERVO1_PD node=U_MCU.IO4 rail=U_3V3.out value="10kΩ"
-    circuit U_MCU.IO4 R_SERVO1 name="SERVO1_3V3"
-    circuit R_SERVO1.b J_SERVO1.3 J_SERVO1_XH.3 name="SERVO1"
-    place conn-1x3 J_SERVO2 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+    place pull-down R_SERVO1_PD node=U_MCU.IO2 rail=U_3V3.out value="10kΩ"
+    circuit U_MCU.IO2 R_SERVO1 name="SERVO1_3V3"
+    circuit R_SERVO1.b J_SERVO1.3 J_SERVO1_HDR.3 name="SERVO1"
+    place jst-xh-3 J_SERVO2 hand=#true note="Servo 2, locking: 1 GND, 2 +5V, 3 signal"
+    place conn-1x3 J_SERVO2_HDR footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
         manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO2" \
         note="Servo 2: 1 GND, 2 +5V, 3 signal"
-    place jst-xh-3 J_SERVO2_XH hand=#true note="Servo 2, locking: 1 GND, 2 +5V, 3 signal"
-    circuit Q_REV.SOURCE J_SERVO2.2 J_SERVO2_XH.2
+    circuit Q_REV.SOURCE J_SERVO2.2 J_SERVO2_HDR.2
     place resistor R_SERVO2 value="220Ω" intent=series
-    place pull-down R_SERVO2_PD node=U_MCU.IO5 rail=U_3V3.out value="10kΩ"
-    circuit U_MCU.IO5 R_SERVO2 name="SERVO2_3V3"
-    circuit R_SERVO2.b J_SERVO2.3 J_SERVO2_XH.3 name="SERVO2"
-    place conn-1x3 J_SERVO3 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+    place pull-down R_SERVO2_PD node=U_MCU.IO1 rail=U_3V3.out value="10kΩ"
+    circuit U_MCU.IO1 R_SERVO2 name="SERVO2_3V3"
+    circuit R_SERVO2.b J_SERVO2.3 J_SERVO2_HDR.3 name="SERVO2"
+    place jst-xh-3 J_SERVO3 hand=#true note="Servo 3, locking: 1 GND, 2 +5V, 3 signal"
+    place conn-1x3 J_SERVO3_HDR footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
         manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO3" \
         note="Servo 3: 1 GND, 2 +5V, 3 signal"
-    place jst-xh-3 J_SERVO3_XH hand=#true note="Servo 3, locking: 1 GND, 2 +5V, 3 signal"
-    circuit Q_REV.SOURCE J_SERVO3.2 J_SERVO3_XH.2
+    circuit Q_REV.SOURCE J_SERVO3.2 J_SERVO3_HDR.2
     place resistor R_SERVO3 value="220Ω" intent=series
-    place pull-down R_SERVO3_PD node=U_MCU.IO6 rail=U_3V3.out value="10kΩ"
-    circuit U_MCU.IO6 R_SERVO3 name="SERVO3_3V3"
-    circuit R_SERVO3.b J_SERVO3.3 J_SERVO3_XH.3 name="SERVO3"
-    place conn-1x3 J_SERVO4 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+    place pull-down R_SERVO3_PD node=U_MCU.IO7 rail=U_3V3.out value="10kΩ"
+    circuit U_MCU.IO7 R_SERVO3 name="SERVO3_3V3"
+    circuit R_SERVO3.b J_SERVO3.3 J_SERVO3_HDR.3 name="SERVO3"
+    place jst-xh-3 J_SERVO4 hand=#true note="Servo 4, locking: 1 GND, 2 +5V, 3 signal"
+    place conn-1x3 J_SERVO4_HDR footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
         manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="SERVO4" \
         note="Servo 4: 1 GND, 2 +5V, 3 signal"
-    place jst-xh-3 J_SERVO4_XH hand=#true note="Servo 4, locking: 1 GND, 2 +5V, 3 signal"
-    circuit Q_REV.SOURCE J_SERVO4.2 J_SERVO4_XH.2
+    circuit Q_REV.SOURCE J_SERVO4.2 J_SERVO4_HDR.2
     place resistor R_SERVO4 value="220Ω" intent=series
-    place pull-down R_SERVO4_PD node=U_MCU.IO7 rail=U_3V3.out value="10kΩ"
-    circuit U_MCU.IO7 R_SERVO4 name="SERVO4_3V3"
-    circuit R_SERVO4.b J_SERVO4.3 J_SERVO4_XH.3 name="SERVO4"
+    place pull-down R_SERVO4_PD node=U_MCU.IO15 rail=U_3V3.out value="10kΩ"
+    circuit U_MCU.IO15 R_SERVO4 name="SERVO4_3V3"
+    circuit R_SERVO4.b J_SERVO4.3 J_SERVO4_HDR.3 name="SERVO4"
 
     // ── UI ───────────────────────────────────────────────────────────────────────────────
     // Reset: a button from EN to GND across the module's 10 kΩ / 1 µF delay. BOOT: a button from
@@ -665,36 +638,30 @@ design amidala_v2 {
     place filter C_AUD_L node=R_AUD_L.b rail=U_DAC.avdd value="2.2nF"
     place filter C_AUD_R node=R_AUD_R.b rail=U_DAC.avdd value="2.2nF"
 
-    // Line out on a 3.5 mm jack and a JST-XH-3 (1 L, 2 GND, 3 R), in parallel. Their ground,
+    // Line out on a 3.5 mm jack. Its ground,
     // AUDIO_GND, reaches GND through R_LIFT (10 Ω) with C_LIFT (100 nF) across it: an
     // amplifier grounded elsewhere in the droid then closes its ground loop through 10 Ω rather
     // than through this board's ground plane, while RF still sees a short. Into a 10 kΩ input
     // the 10 Ω costs 0.01 dB. For a direct tie, fit 0 Ω in R_LIFT's place.
     place pj-327a J_LINE value="PJ-327A 6x12.2mm SMD"
-    place jst-xh-3 J_LINE_HDR hand=#true note="line out: 1 L, 2 GND, 3 R"
-    circuit R_AUD_L.b J_LINE.TIP J_LINE_HDR.1 name="LINE_L"
-    circuit R_AUD_R.b J_LINE.RING J_LINE_HDR.3 name="LINE_R"
+    circuit R_AUD_L.b J_LINE.TIP name="LINE_L"
+    circuit R_AUD_R.b J_LINE.RING name="LINE_R"
     nc J_LINE.TIP_SW note="plug-detect switch unused"
     place resistor R_LIFT value="10Ω" note="line-out ground lift; fit 0 Ω here for a direct tie"
     place capacitor C_LIFT value="100nF" note="RF bypass across R_LIFT"
-    circuit J_LINE.SLEEVE J_LINE_HDR.2 R_LIFT.a C_LIFT.a name="AUDIO_GND"
+    circuit J_LINE.SLEEVE R_LIFT.a C_LIFT.a name="AUDIO_GND"
     circuit R_LIFT.b C_LIFT.b J_PWR.2
     circuit U_DAC.SCK U_DAC.FMT U_DAC.FLT U_DAC.DEMP J_PWR.2
 
     // ── Ground ───────────────────────────────────────────────────────────────────────────
     circuit J_PWR.2 U_3V3.GND J_USB.GND J_UART0.1 J_UART1.1 J_UART2.1 J_I2C.1 F_CAN_GND.2 \
-        J_XBEE_SVC.1 U_SD.SHIELD J_SPI.1 J_GP1.1 J_GP2.1 J_HALL.1 J_GP3.1 \
+        U_SD.SHIELD J_SPI.1 J_GP1.1 J_GP2.1 J_HALL.1 J_GP3.1 \
         J_SERVO1.1 J_SERVO2.1 J_SERVO3.1 J_SERVO4.1 \
-        J_SERVO1_XH.1 J_SERVO2_XH.1 J_SERVO3_XH.1 J_SERVO4_XH.1 \
+        J_SERVO1_HDR.1 J_SERVO2_HDR.1 J_SERVO3_HDR.1 J_SERVO4_HDR.1 \
         D_GP1.a D_GP2.a D_HALL.a D_GP3.a name="GND"
 
     // ── Loose parts (BOM only) ───────────────────────────────────────────────────────────
-    // Ordered with the board, fitted by hand, not placed by the assembler. Without a shunt on a
-    // J_VIO jumper that port's connector-side pull-ups have no supply.
-    place jumper-shunt SH_VIO_UART0 hand=#true note="For J_VIO_UART0: 1-2 = 3.3 V, 2-3 = 5 V"
-    place jumper-shunt SH_VIO_UART1 hand=#true note="For J_VIO_UART1: 1-2 = 3.3 V, 2-3 = 5 V"
-    place jumper-shunt SH_VIO_UART2 hand=#true note="For J_VIO_UART2: 1-2 = 3.3 V, 2-3 = 5 V"
-    place jumper-shunt SH_VIO_I2C hand=#true note="For J_VIO_I2C: 1-2 = 3.3 V, 2-3 = 5 V (also the header's pin 2)"
+    // Ordered with the board, fitted by hand, not placed by the assembler.
     place jumper-shunt SH_VIO_GP3 hand=#true note="For J_VIO_GP3: 1-2 = 3.3 V (default), 2-3 = 5 V for an RC receiver"
     place jumper-shunt SH_TERM hand=#true note="For J_TERM: fit on the boards at the ends of the CAN bus only"
     place xbee-socket HDR_XBEE1 hand=#true note="XBee socket, pins 1-10 row"
