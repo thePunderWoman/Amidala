@@ -1,6 +1,6 @@
 # AmidalaBoard (AmidalaShield)
 
-A custom KiCad PCB shield designed specifically for the [Amidala Firmware](https://github.com/thePunderWoman/AmidalaFirmware) — a control system for astromech and similar droid builds. This board provides all the I/O the firmware needs in a single, purpose-built package.
+A custom KiCad PCB shield designed specifically for the [Amidala Firmware](https://github.com/PunderWorks/Amidala) — a control system for astromech and similar droid builds. This board provides all the I/O the firmware needs in a single, purpose-built package.
 
 **Designed by [thePunderWoman](https://github.com/thePunderWoman)**
 
@@ -34,7 +34,7 @@ The AmidalaShield is a carrier/breakout board for the **ESP32-S3 N16R8 DevKit**.
 - **4× PWM servo outputs** — 3-pin headers (signal, power, ground)
 
 ### Serial Ports
-- **3× hardware serial ports** — UART0 (shared with USB/programming, silkscreen "Serial 0"), UART1 ("Serial 1"), and UART2 ("Serial 2"). None of these are bit-banged/software serial — the ESP32-S3's UART peripherals route through its GPIO matrix onto whichever pins are needed, unlike chips with a single hardware UART. Firmware reassigns the dome drive and drive system's serial link between Serial 1/Serial 2 at runtime — see the Amidala firmware wiki's [Serial Ports](https://github.com/thePunderWoman/Amidala/wiki/Serial-Ports) page.
+- **3× hardware serial ports** — UART0 (shared with USB/programming, silkscreen "Serial 0"), UART1 ("Serial 1"), and UART2 ("Serial 2"). None of these are bit-banged/software serial — the ESP32-S3's UART peripherals route through its GPIO matrix onto whichever pins are needed, unlike chips with a single hardware UART. Firmware reassigns the dome drive and drive system's serial link between Serial 1/Serial 2 at runtime — see the Amidala firmware wiki's [Serial Ports](https://github.com/PunderWorks/Amidala/wiki/Serial-Ports) page.
 
 ### I/O
 - **4× digital I/O pins**
@@ -70,7 +70,7 @@ The AmidalaShield is a carrier/breakout board for the **ESP32-S3 N16R8 DevKit**.
 1. Clone this repo and open `AmidalaShield.kicad_pro` in KiCad 8+.
 2. Review the [Stackup design](stackup/board.kdl) and the GPIO table below for pin assignments before assembling.
 3. Use the Gerber files in `gerbers/` to order PCBs from your preferred fab.
-4. Flash your ESP32-S3 with the [Amidala Firmware](https://github.com/thePunderWoman/AmidalaFirmware).
+4. Flash your ESP32-S3 with the [Amidala Firmware](https://github.com/PunderWorks/Amidala).
 5. Place a `config.txt` on the microSD card — see the firmware repo for a full annotated example.
 
 ---

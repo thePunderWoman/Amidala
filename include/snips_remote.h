@@ -1,6 +1,6 @@
 // snips_remote.h
 // SnipsRemote — models one physical Snips controller (see
-// thePunderWoman/Amidala#204 and the sibling thePunderWoman/SnipsControllers
+// PunderWorks/Amidala#204 and the sibling PunderWorks/SnipsControllers
 // firmware). Two instances exist, one per hand: kRight (drive-bound) and
 // kLeft (dome-bound) -- the same right=drive/left=dome convention
 // params.xbr/xbl already use for the XBee pocket remote.
