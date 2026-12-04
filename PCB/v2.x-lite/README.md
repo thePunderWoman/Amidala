@@ -103,6 +103,12 @@ Then:
 2. Rezip the Gerber, drill, job and `.d356` files.
 3. Confirm that the placement file's designators match the assembly BOM's.
 
+## Mounting
+
+The board has four M3 holes, 4 mm in from each corner. [`../standoffs/`](../standoffs/) has a
+3D-printable standoff for it (`amidala-v2-lite-standoff.stl`), which holds the board 6 mm above a base
+you can tape or screw down.
+
 ## Design notes
 
 - **Servo power.** This works the same as on V2. The servo and Hall V pins are fed from the WAGO
