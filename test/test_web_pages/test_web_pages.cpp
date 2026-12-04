@@ -1038,21 +1038,36 @@ void test_no_embedded_page_mentions_gpio() {
     }
 }
 
-void test_pin_silkscreen_map_covers_every_assignable_pin() {
-    // A pin missing from PIN_SILKSCREEN would fall back to "Unlabeled pin".
-    char needle[16];
-    for (uint8_t pin : kAssignablePins) {
-        snprintf(needle, sizeof(needle), " %u: '", (unsigned)pin);
-        TEST_ASSERT_TRUE_MESSAGE(contains(WEB_PAGE_PINS, needle), needle);
-    }
+void test_full_config_json_pin_labels_cover_every_assignable_pin() {
+    // The firmware sends the silkscreen labels (pin_assignment.h), so a pin
+    // can't reach the UI unlabeled. Spot-check against the V1 silkscreen.
+    AmidalaParameters p = makeParams();
+    String json = buildFullConfigJson(p);
+    TEST_ASSERT_TRUE(contains(json.c_str(),
+        "\"pinLabels\":[\"Analog A1\",\"Analog A2\",\"Servo 1\",\"Servo 2\",\"Servo 3\","
+        "\"Servo 4\",\"Digital D1\",\"Digital D2\",\"Digital D3\",\"Digital D4\",\"PPMIN\"]"));
 }
 
-void test_pin_silkscreen_labels_match_the_board() {
-    // Spot-check against the PCB silkscreen (PCB/README.md pin table).
-    TEST_ASSERT_TRUE(contains(WEB_PAGE_PINS, "1: 'Analog A1'"));
-    TEST_ASSERT_TRUE(contains(WEB_PAGE_PINS, "3: 'Servo 1'"));
-    TEST_ASSERT_TRUE(contains(WEB_PAGE_PINS, "40: 'Digital D2'"));
-    TEST_ASSERT_TRUE(contains(WEB_PAGE_PINS, "47: 'PPMIN'"));
+void test_full_config_json_pin_allowed_roles_follow_adc1() {
+    // V1 headers take any role; Analog only on the ADC1 pins (GPIO1-10).
+    AmidalaParameters p = makeParams();
+    String json = buildFullConfigJson(p);
+    const char *s = json.c_str();
+    TEST_ASSERT_TRUE(contains(s, "\"pinAllowedRoles\":[[\"dout\",\"analog\",\"ppm\",\"servo\",\"hall\"]"));
+    TEST_ASSERT_TRUE(contains(s, "[\"dout\",\"ppm\",\"servo\",\"hall\"]]"));  // GPIO47, last
+}
+
+void test_full_config_json_main_serial_label() {
+    AmidalaParameters p = makeParams();
+    String json = buildFullConfigJson(p);
+    TEST_ASSERT_TRUE(contains(json.c_str(), "\"mainSerialLabel\":\"Serial 0\""));
+}
+
+void test_pin_pages_load_labels_from_config() {
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_PINS, "setPinLabels(d);"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_DIAGNOSTICS, "setPinLabels(cfg);"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_PINS, "d.pinAllowedRoles"));
+    TEST_ASSERT_TRUE(contains(WEB_PAGE_SERIAL_PORTS, "d.mainSerialLabel"));
 }
 
 void test_pins_page_rows_use_board_labels() {
@@ -1387,8 +1402,10 @@ int main(int /*argc*/, char** /*argv*/) {
 
     // Board pin labels
     RUN_TEST(test_no_embedded_page_mentions_gpio);
-    RUN_TEST(test_pin_silkscreen_map_covers_every_assignable_pin);
-    RUN_TEST(test_pin_silkscreen_labels_match_the_board);
+    RUN_TEST(test_full_config_json_pin_labels_cover_every_assignable_pin);
+    RUN_TEST(test_full_config_json_pin_allowed_roles_follow_adc1);
+    RUN_TEST(test_full_config_json_main_serial_label);
+    RUN_TEST(test_pin_pages_load_labels_from_config);
     RUN_TEST(test_pins_page_rows_use_board_labels);
     RUN_TEST(test_pins_page_hall_option_says_it_moves_from_the_current_pin);
     RUN_TEST(test_pins_page_reloads_after_saving_hall);

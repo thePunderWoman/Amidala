@@ -196,17 +196,7 @@ private:
   bool cfg_debugmode(const char *cmd);
 
   // ---- Reassignable GPIO pin roles (issue #133) ---------------------------
-  bool cfg_pin1role(const char *cmd);
-  bool cfg_pin2role(const char *cmd);
-  bool cfg_pin3role(const char *cmd);
-  bool cfg_pin4role(const char *cmd);
-  bool cfg_pin5role(const char *cmd);
-  bool cfg_pin6role(const char *cmd);
-  bool cfg_pin39role(const char *cmd);
-  bool cfg_pin40role(const char *cmd);
-  bool cfg_pin41role(const char *cmd);
-  bool cfg_pin42role(const char *cmd);
-  bool cfg_pin47role(const char *cmd);
+  bool cfg_pinrole(const char *cmd);
 
   bool cfg_domeserialport(const char *cmd);
   bool cfg_driveserialport(const char *cmd);

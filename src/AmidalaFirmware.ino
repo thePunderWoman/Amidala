@@ -5,6 +5,7 @@
 #include "debug.h"
 #include "drive_config.h"
 #include "controller.h"
+#include "status_led.h"
 #include <esp_ota_ops.h>
 #include <esp_heap_caps.h>
 
@@ -21,6 +22,13 @@ void setup() {
   heap_caps_malloc_extmem_enable(64);
 
   esp_ota_mark_app_valid_cancel_rollback();
+
+#ifdef STATUS_LED_PIN
+  // Lit until setup() finishes (see status_led.h). GPIO46 is a strapping
+  // pin, but it is only sampled at reset, so driving it now is safe.
+  pinMode(STATUS_LED_PIN, OUTPUT);
+  digitalWrite(STATUS_LED_PIN, statusLedOn(false, millis()) ? HIGH : LOW);
+#endif
 
   REELTWO_READY();
 
@@ -117,5 +125,13 @@ void setup() {
 void loop() {
   const uint32_t startUs = micros();
   AnimatedEvent::process();
+#ifdef STATUS_LED_PIN
+  static bool ledLit = true;  // setup() left it lit
+  const bool lit = statusLedOn(true, millis());
+  if (lit != ledLit) {
+    digitalWrite(STATUS_LED_PIN, lit ? HIGH : LOW);
+    ledLit = lit;
+  }
+#endif
   amidala.fLoopStats.endPass(startUs, micros(), millis());
 }

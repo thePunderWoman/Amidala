@@ -78,11 +78,11 @@
 
 // ---- Default pin-role mapping (issue #133) ----------------------------------
 
-// Reproduces today's REAL (not just nominal) wiring, in kAssignablePins
-// order {1,2,3,4,5,6,39,40,41,42,47}:
-//   1,2       -> Analog (today's ANALOG1_PIN/ANALOG2_PIN)
-//   3,4,5,6   -> Servo  (today's SERVO1-4_PIN)
-//   39        -> Dout   (today's DOUT1_PIN)
+// V1 reproduces the shield's REAL (not just nominal) wiring, in
+// kAssignablePins order {1,2,3,4,5,6,39,40,41,42,47}:
+//   1,2       -> Analog (ANALOG1_PIN/ANALOG2_PIN)
+//   3,4,5,6   -> Servo  (SERVO1-4_PIN)
+//   39        -> Dout   (DOUT1_PIN)
 //   40        -> Hall if RoboClaw dome drive is compiled in, else Dout.
 //                GPIO40 is physically wired to the dome hall sensor;
 //                DomeDriveRoboClaw::setup()'s pinMode(INPUT_PULLUP) for it
@@ -91,8 +91,14 @@
 //                been a usable digital output on RoboClaw boards -- Hall
 //                reflects that honestly instead of nominally calling it
 //                Dout. See pin_assignment.h.
-//   41,42     -> Dout   (today's DOUT3_PIN/DOUT4_PIN)
-//   47        -> Ppm    (today's PPMIN_PIN)
+//   41,42     -> Dout   (DOUT3_PIN/DOUT4_PIN)
+//   47        -> Ppm    (PPMIN_PIN)
+//
+// V2, in kAssignablePins order {2,1,7,15,6,5,4,14}:
+//   SERVO 1-4      -> Servo
+//   GP 1, GP 2     -> Dout
+//   GP 3 / PPM     -> Ppm
+//   Hall (GPIO14)  -> Hall if RoboClaw dome drive is compiled in, else Dout.
 //
 // Pulled out of AmidalaParameters::init() into a standalone function so
 // AmidalaConfig::validatePinAssignments() (config.cpp) can get at the
@@ -100,30 +106,35 @@
 // .init() on it would silently no-op (init()'s sInited/sRAMInited guards
 // are function-local statics shared across every instance, not per-object),
 // so it needs a default source that doesn't depend on the singleton dance.
-inline void defaultPinRoles(PinRoleType out[11]) {
-  out[0] = PinRoleType::kAnalog;
-  out[1] = PinRoleType::kAnalog;
-  out[2] = PinRoleType::kServo;
-  out[3] = PinRoleType::kServo;
-  out[4] = PinRoleType::kServo;
-  out[5] = PinRoleType::kServo;
-  out[6] = PinRoleType::kDout;
+inline void defaultPinRoles(PinRoleType out[kAssignablePinCount]) {
 #if DOME_DRIVE == DOME_DRIVE_ROBOCLAW
-  out[7] = PinRoleType::kHall;
+  const PinRoleType hallHeader = PinRoleType::kHall;
 #else
-  out[7] = PinRoleType::kDout;
+  const PinRoleType hallHeader = PinRoleType::kDout;
 #endif
-  out[8]  = PinRoleType::kDout;
-  out[9]  = PinRoleType::kDout;
-  out[10] = PinRoleType::kPpm;
+#if AMIDALA_BOARD == AMIDALA_BOARD_V2
+  static const PinRoleType kDefaults[kAssignablePinCount] = {
+      PinRoleType::kServo, PinRoleType::kServo, PinRoleType::kServo, PinRoleType::kServo,
+      PinRoleType::kDout,  PinRoleType::kDout,  PinRoleType::kPpm,   PinRoleType::kDout,
+  };
+#else
+  static const PinRoleType kDefaults[kAssignablePinCount] = {
+      PinRoleType::kAnalog, PinRoleType::kAnalog,
+      PinRoleType::kServo,  PinRoleType::kServo, PinRoleType::kServo, PinRoleType::kServo,
+      PinRoleType::kDout,   PinRoleType::kDout,  PinRoleType::kDout,  PinRoleType::kDout,
+      PinRoleType::kPpm,
+  };
+#endif
+  memcpy(out, kDefaults, sizeof(kDefaults));
+  out[pinIndexOf(kDefaultHallPin)] = hallHeader;
 }
 
-// Sweeps all 11 pins, reverting any whose role is no longer valid (out of
+// Sweeps every pool pin, reverting any whose role is no longer valid (out of
 // the assignable pool, electrically invalid, or over a hardware ceiling --
 // e.g. from config.txt lines parsing in file order without full-array
 // context) back to its default. If `requireHall` is true and no pin ends
 // up with role Hall (its sole occupant got reassigned away), forces
-// kAssignablePins[7] (GPIO40) to Hall -- a RoboClaw dome drive needs
+// kDefaultHallPin back to Hall -- a RoboClaw dome drive needs
 // exactly one hall input; DomeDriveRoboClaw::setup() would otherwise be
 // handed kNoPin and call pinMode()/attachInterrupt() on it unconditionally,
 // not a graceful "no sensor" no-op. validateRoleChange() only ever enforces
@@ -134,16 +145,16 @@ inline void defaultPinRoles(PinRoleType out[11]) {
 // testable -- callers that want to log what changed diff the array
 // themselves before/after calling this (see
 // AmidalaConfig::validatePinAssignments() in config.cpp).
-inline void sanitizePinRoles(PinRoleType allRoles[11], bool requireHall) {
-  PinRoleType defaults[11];
+inline void sanitizePinRoles(PinRoleType allRoles[kAssignablePinCount], bool requireHall) {
+  PinRoleType defaults[kAssignablePinCount];
   defaultPinRoles(defaults);
-  for (uint8_t i = 0; i < 11; i++) {
+  for (uint8_t i = 0; i < kAssignablePinCount; i++) {
     PinRoleValidationResult r =
         validateRoleChange(kAssignablePins[i], allRoles[i], allRoles);
     if (!r.ok) allRoles[i] = defaults[i];
   }
   if (requireHall && countPinsWithRole(allRoles, PinRoleType::kHall) == 0) {
-    allRoles[7] = PinRoleType::kHall;  // kAssignablePins[7] == GPIO40
+    allRoles[pinIndexOf(kDefaultHallPin)] = PinRoleType::kHall;
   }
 }
 
@@ -250,7 +261,7 @@ struct AmidalaParameters {
   uint8_t rcj;
 
   // ---- Runtime-reassignable GPIO pin roles (issue #133) ----------------------
-  // Each of the 11 pins already physically broken out on the board's headers
+  // Each pin already physically broken out on the board's headers
   // (see pin_assignment.h's kAssignablePins) gets assigned a role type
   // (DOUT/Analog/PPM/Servo/Hall) -- the count in each category is DERIVED
   // from however many pins currently have that type, e.g. trading a DOUT
@@ -259,7 +270,7 @@ struct AmidalaParameters {
   // init() below and pin_assignment.h's header comment for the hall-sensor
   // special case. Reassigning any of these requires a reboot (they're baked
   // into pinMode()/constructor calls at boot) -- see controller.cpp setup().
-  PinRoleType pinRole[11];
+  PinRoleType pinRole[kAssignablePinCount];
 
   SoundBank SB[20];
   Channel S[kMaxServoChannels];  // storage capacity, not live count -- see getServoCount()
@@ -268,7 +279,7 @@ struct AmidalaParameters {
   ButtonAction AB[MAX_BUTTONS];   // Alt-button layer (dispatched when altbtn is held)
   ButtonAction DB[MAX_BUTTONS];   // Double-press layer
   GestureAction G[MAX_GESTURES];
-  DigitalOut D[11];  // matches the assignable pool size -- no hardware ceiling on DOUT
+  DigitalOut D[kAssignablePinCount];  // matches the assignable pool size -- no hardware ceiling on DOUT
                      // count below that, unlike Servo's LEDC-channel limit
   SerialString Str[MAX_SERIAL_STRINGS];
   uint8_t serialcount;

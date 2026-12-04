@@ -99,7 +99,7 @@ void AmidalaController::domeEmergencyStop() {
 // it watches the pin the user actually assigned Hall to on the Pins page, not
 // the compiled-in default (DOME_HALL_PIN), which would look dead -- with a
 // perfectly good sensor -- after the sensor has been moved to another header.
-static void runHallSensorTest(const PinRoleType roles[11]) {
+static void runHallSensorTest(const PinRoleType roles[kAssignablePinCount]) {
   bool assigned = nthPinWithRole(roles, PinRoleType::kHall, 0) != kNoPin;
   uint8_t pin = hallPinOrFallback(roles, DOME_HALL_PIN);
   pinMode(pin, INPUT_PULLUP);

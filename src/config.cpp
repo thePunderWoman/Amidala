@@ -13,7 +13,7 @@ void AmidalaConfig::init(AmidalaController *controller) {
 
 void AmidalaConfig::validatePinAssignments() {
   AmidalaParameters &params = fController->params;
-  PinRoleType before[11];
+  PinRoleType before[kAssignablePinCount];
   memcpy(before, params.pinRole, sizeof(before));
 
 #if DOME_DRIVE == DOME_DRIVE_ROBOCLAW
@@ -24,7 +24,7 @@ void AmidalaConfig::validatePinAssignments() {
   sanitizePinRoles(params.pinRole, requireHall);
 
   if (fOutput) {
-    for (uint8_t i = 0; i < 11; i++) {
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) {
       if (before[i] == params.pinRole[i]) continue;
       fOutput->print(F("WARNING: pin config for GPIO"));
       fOutput->print(kAssignablePins[i]);
@@ -1203,38 +1203,18 @@ bool AmidalaConfig::cfg_debugmode(const char *cmd) {
 
 // ---- Reassignable GPIO pin roles (issue #133) -------------------------------
 
-bool AmidalaConfig::cfg_pin1role(const char *cmd) {
-  return applyPinRoleParam(fController->params, cmd, "pin1role=", 1, fOutput, fLoadingConfigFile);
-}
-bool AmidalaConfig::cfg_pin2role(const char *cmd) {
-  return applyPinRoleParam(fController->params, cmd, "pin2role=", 2, fOutput, fLoadingConfigFile);
-}
-bool AmidalaConfig::cfg_pin3role(const char *cmd) {
-  return applyPinRoleParam(fController->params, cmd, "pin3role=", 3, fOutput, fLoadingConfigFile);
-}
-bool AmidalaConfig::cfg_pin4role(const char *cmd) {
-  return applyPinRoleParam(fController->params, cmd, "pin4role=", 4, fOutput, fLoadingConfigFile);
-}
-bool AmidalaConfig::cfg_pin5role(const char *cmd) {
-  return applyPinRoleParam(fController->params, cmd, "pin5role=", 5, fOutput, fLoadingConfigFile);
-}
-bool AmidalaConfig::cfg_pin6role(const char *cmd) {
-  return applyPinRoleParam(fController->params, cmd, "pin6role=", 6, fOutput, fLoadingConfigFile);
-}
-bool AmidalaConfig::cfg_pin39role(const char *cmd) {
-  return applyPinRoleParam(fController->params, cmd, "pin39role=", 39, fOutput, fLoadingConfigFile);
-}
-bool AmidalaConfig::cfg_pin40role(const char *cmd) {
-  return applyPinRoleParam(fController->params, cmd, "pin40role=", 40, fOutput, fLoadingConfigFile);
-}
-bool AmidalaConfig::cfg_pin41role(const char *cmd) {
-  return applyPinRoleParam(fController->params, cmd, "pin41role=", 41, fOutput, fLoadingConfigFile);
-}
-bool AmidalaConfig::cfg_pin42role(const char *cmd) {
-  return applyPinRoleParam(fController->params, cmd, "pin42role=", 42, fOutput, fLoadingConfigFile);
-}
-bool AmidalaConfig::cfg_pin47role(const char *cmd) {
-  return applyPinRoleParam(fController->params, cmd, "pin47role=", 47, fOutput, fLoadingConfigFile);
+// "pin<N>role=<role>" for each pin in this board's pool (kAssignablePins).
+// A line for a pin outside the pool (e.g. a V1 config.txt on a V2 board)
+// isn't claimed here, so it's reported like any other unknown setting.
+bool AmidalaConfig::cfg_pinrole(const char *cmd) {
+  if (strncmp(cmd, "pin", 3) != 0) return false;
+  for (uint8_t pin : kAssignablePins) {
+    char match[16];
+    snprintf(match, sizeof(match), "pin%urole=", (unsigned)pin);
+    if (strncmp(cmd, match, strlen(match)) == 0)
+      return applyPinRoleParam(fController->params, cmd, match, pin, fOutput, fLoadingConfigFile);
+  }
+  return false;
 }
 
 // ---- Reassignable dome/drive serial ports (issue #147) ----------------------
@@ -1595,17 +1575,7 @@ const AmidalaConfig::ConfigHandler AmidalaConfig::kConfigHandlers[] = {
     &AmidalaConfig::cfg_wifipassword,
     &AmidalaConfig::cfg_wifichannel,
     &AmidalaConfig::cfg_debugmode,
-    &AmidalaConfig::cfg_pin1role,
-    &AmidalaConfig::cfg_pin2role,
-    &AmidalaConfig::cfg_pin3role,
-    &AmidalaConfig::cfg_pin4role,
-    &AmidalaConfig::cfg_pin5role,
-    &AmidalaConfig::cfg_pin6role,
-    &AmidalaConfig::cfg_pin39role,
-    &AmidalaConfig::cfg_pin40role,
-    &AmidalaConfig::cfg_pin41role,
-    &AmidalaConfig::cfg_pin42role,
-    &AmidalaConfig::cfg_pin47role,
+    &AmidalaConfig::cfg_pinrole,
     &AmidalaConfig::cfg_domeserialport,
     &AmidalaConfig::cfg_driveserialport,
     &AmidalaConfig::cfg_reboot,

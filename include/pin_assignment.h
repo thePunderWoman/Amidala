@@ -1,26 +1,27 @@
 // pin_assignment.h
 // Pure validation logic for runtime GPIO role reassignment (issue #133).
 //
-// Model: each of the 11 pins already physically broken out on this board's
-// headers gets assigned a ROLE TYPE (DOUT / Analog / PPM / Servo / Hall).
+// Model: each pin already physically broken out on this board's headers
+// (11 on V1, 8 on V2 -- see board.h) gets assigned a ROLE TYPE (DOUT / Analog / PPM / Servo / Hall).
 // The COUNT in each category is derived from however many pins currently
 // have that type -- e.g. free up a pin from DOUT duty, retype it Servo, and
 // you get one fewer DOUT and one more servo channel. This is a role swap
-// among the 11 existing header pins, not a general "pick any ESP32-S3 GPIO"
+// among the existing header pins, not a general "pick any ESP32-S3 GPIO"
 // tool: the pool below never contains a pin that isn't already wired to a
 // header on this board.
 //
 // Hardware ceilings enforced here:
 //   - Servo <= 8: the ESP32-S3's LEDC peripheral has exactly 8 PWM channels,
 //     full stop, regardless of how many pins are in the pool.
-//   - Analog: only GPIO1-10 are ADC1-capable (WiFi-safe) on ESP32-S3; within
-//     the pool that's {1,2,3,4,5,6}.
+//   - Analog: only GPIO1-10 are ADC1-capable (WiFi-safe) on ESP32-S3.
+//   - Per header: a V2 header's on-board circuit (pull-down, RC filter)
+//     rules some roles out -- see kAssignablePinRoles.
 //   - PPM <= 1: there's a single PPMDecoder instance.
 //   - Hall <= 1: there's a single dome hall-sensor input. Only meaningful
 //     when DOME_DRIVE_ROBOCLAW is compiled in -- this header stays agnostic
 //     of DOME_DRIVE (no #include of drive_config.h), so it's the caller's
 //     job to decide whether to ever offer/use the Hall role at all. Hall
-//     defaults to GPIO40 (this PCB's hall sensor trace) but is reassignable
+//     defaults to kDefaultHallPin (the board's hall sensor header) but is reassignable
 //     if a user has physically rewired their hall sensor to a different pin.
 //   - DOUT: no ceiling beyond the pool size -- plain digitalWrite() has no
 //     hardware channel-count limit, unlike PWM/LEDC.
@@ -38,9 +39,18 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "board.h"
+
 enum class PinRoleType : uint8_t { kDout, kAnalog, kPpm, kServo, kHall, kCount };
 
-// The 11 pins already physically broken out on the board's headers today --
+// Bit for `role` in a per-pin allowed-role mask (kAssignablePinRoles).
+static constexpr uint8_t pinRoleBit(PinRoleType role) {
+    return (uint8_t)(1u << (uint8_t)role);
+}
+static constexpr uint8_t kAnyPinRole = (uint8_t)((1u << (uint8_t)PinRoleType::kCount) - 1);
+
+#if AMIDALA_BOARD == AMIDALA_BOARD_V1
+// The 11 pins already physically broken out on the V1 shield's headers --
 // the entire assignable pool. Also the single source of truth for the web
 // UI's per-pin rows (see buildFullConfigJson()'s "pinRoles"/pin list).
 //
@@ -49,9 +59,57 @@ enum class PinRoleType : uint8_t { kDout, kAnalog, kPpm, kServo, kHall, kCount }
 // ServoDispatchESP32::validPWM() has this exclusion commented out
 // upstream) -- keeping it in the pool introduces no new risk, since it was
 // already implicitly in play.
-static constexpr uint8_t kAssignablePins[11] = {
+static constexpr uint8_t kAssignablePins[] = {
     1, 2, 3, 4, 5, 6, 39, 40, 41, 42, 47,
 };
+// What the shield's silkscreen calls each pin, for the web UI (which never
+// shows GPIO numbers). Same order as kAssignablePins.
+static constexpr const char *kAssignablePinLabels[] = {
+    "Analog A1", "Analog A2", "Servo 1", "Servo 2", "Servo 3", "Servo 4",
+    "Digital D1", "Digital D2", "Digital D3", "Digital D4", "PPMIN",
+};
+// Every V1 header is a bare GPIO, so any role fits (Analog still needs an
+// ADC1 pin -- see isRoleValidForPin()).
+static constexpr uint8_t kAssignablePinRoles[] = {
+    kAnyPinRole, kAnyPinRole, kAnyPinRole, kAnyPinRole, kAnyPinRole, kAnyPinRole,
+    kAnyPinRole, kAnyPinRole, kAnyPinRole, kAnyPinRole, kAnyPinRole,
+};
+// The pin wired to the dome hall sensor (Digital D2).
+static constexpr uint8_t kDefaultHallPin = 40;
+
+#elif AMIDALA_BOARD == AMIDALA_BOARD_V2
+// V2 and V2 Lite: the four servo headers, the GP block (GP 1, GP 2,
+// GP 3 / PPM; not connected on Lite) and the Hall header. Servo 1-4 come
+// first so that servo channels 1-4 land on the SERVO 1-4 headers.
+static constexpr uint8_t kAssignablePins[] = {
+    2, 1, 7, 15, 6, 5, 4, 14,
+};
+static constexpr const char *kAssignablePinLabels[] = {
+    "Servo 1", "Servo 2", "Servo 3", "Servo 4", "GP 1", "GP 2", "GP 3 / PPM", "Hall",
+};
+// What each header's circuit supports (PCB/v2.x/stackup/board.kdl):
+//  - Servo headers: 220 ohm series and a 10 k pull-down. Fine for PWM, a
+//    digital output or a push-pull PPM signal; the pull-down wrecks an
+//    analog reading and an open-drain Hall sensor.
+//  - GP 1-3: 1 k series and ESD only, so anything goes.
+//  - Hall: 10 k pull-up and 10 nF to GND (tau 110 us) for an open-drain
+//    sensor. Too slow for servo PWM or PPM; a digital output still works.
+static constexpr uint8_t kServoHeaderRoles =
+    pinRoleBit(PinRoleType::kServo) | pinRoleBit(PinRoleType::kDout) | pinRoleBit(PinRoleType::kPpm);
+static constexpr uint8_t kAssignablePinRoles[] = {
+    kServoHeaderRoles, kServoHeaderRoles, kServoHeaderRoles, kServoHeaderRoles,
+    kAnyPinRole, kAnyPinRole, kAnyPinRole,
+    (uint8_t)(pinRoleBit(PinRoleType::kHall) | pinRoleBit(PinRoleType::kDout)),
+};
+static constexpr uint8_t kDefaultHallPin = 14;
+#endif
+
+static constexpr uint8_t kAssignablePinCount =
+    sizeof(kAssignablePins) / sizeof(kAssignablePins[0]);
+static_assert(sizeof(kAssignablePinLabels) / sizeof(kAssignablePinLabels[0]) == kAssignablePinCount,
+              "one silkscreen label per assignable pin");
+static_assert(sizeof(kAssignablePinRoles) / sizeof(kAssignablePinRoles[0]) == kAssignablePinCount,
+              "one role mask per assignable pin");
 
 static constexpr uint8_t kMaxServoChannels = 8;  // ESP32-S3 LEDC hardware ceiling
 static constexpr uint8_t kMaxPpmPins       = 1;  // single PPMDecoder instance
@@ -60,30 +118,51 @@ static constexpr uint8_t kMaxHallPins      = 1;  // single dome hall-sensor inpu
 // 0xFF sentinel: "no such pin" (used by nthPinWithRole()).
 static constexpr uint8_t kNoPin = 0xFF;
 
-inline bool isPinInAssignablePool(uint8_t pin) {
-    for (uint8_t p : kAssignablePins) {
-        if (p == pin) return true;
+// Index of `pin` within kAssignablePins, or kAssignablePinCount (out of
+// bounds) if not found.
+inline uint8_t pinIndexOf(uint8_t pin) {
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) {
+        if (kAssignablePins[i] == pin) return i;
     }
-    return false;
+    return kAssignablePinCount;
 }
 
+inline bool isPinInAssignablePool(uint8_t pin) {
+    return pinIndexOf(pin) < kAssignablePinCount;
+}
+
+// Silkscreen label for a pool pin, or nullptr for a pin outside the pool.
+inline const char *pinLabelFor(uint8_t pin) {
+    uint8_t i = pinIndexOf(pin);
+    return i < kAssignablePinCount ? kAssignablePinLabels[i] : nullptr;
+}
+
+// Is `role` in the allowed-role mask `mask`?
+inline bool isRoleInMask(uint8_t mask, PinRoleType role) {
+    return role < PinRoleType::kCount && (mask & pinRoleBit(role)) != 0;
+}
+
+// Does the analog role fit `pin`? Only GPIO1-10 are ADC1 (WiFi-safe) on the
+// ESP32-S3.
+inline bool isAdc1Pin(uint8_t pin) { return pin >= 1 && pin <= 10; }
+
 // Is `role` even electrically valid for `pin`, independent of current
-// counts elsewhere? Analog requires ADC1-capability (pin <= 10, which
-// within the pool means {1,2,3,4,5,6}); every other role accepts any pool
-// pin, since plain digital I/O, PWM, and interrupt-driven input all work
-// fine on ADC-capable pins too.
+// counts elsewhere? The pin must be in the pool, its header's circuit must
+// support the role (kAssignablePinRoles), and Analog needs an ADC1 pin.
 inline bool isRoleValidForPin(uint8_t pin, PinRoleType role) {
-    if (!isPinInAssignablePool(pin)) return false;
-    if (role == PinRoleType::kAnalog) return pin <= 10;
+    uint8_t i = pinIndexOf(pin);
+    if (i >= kAssignablePinCount) return false;
+    if (!isRoleInMask(kAssignablePinRoles[i], role)) return false;
+    if (role == PinRoleType::kAnalog) return isAdc1Pin(pin);
     return true;
 }
 
-// allRoles is an [11]-element array indexed the same as kAssignablePins,
+// allRoles is a kAssignablePinCount-element array indexed the same as kAssignablePins,
 // i.e. allRoles[i] is the role currently assigned to kAssignablePins[i].
 
-inline uint8_t countPinsWithRole(const PinRoleType allRoles[11], PinRoleType role) {
+inline uint8_t countPinsWithRole(const PinRoleType allRoles[kAssignablePinCount], PinRoleType role) {
     uint8_t count = 0;
-    for (uint8_t i = 0; i < 11; i++) {
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) {
         if (allRoles[i] == role) count++;
     }
     return count;
@@ -91,21 +170,13 @@ inline uint8_t countPinsWithRole(const PinRoleType allRoles[11], PinRoleType rol
 
 // Returns kAssignablePins[i] for the n-th (0-based) pin whose role is
 // `role`, in kAssignablePins order, or kNoPin if fewer than n+1 exist.
-inline uint8_t nthPinWithRole(const PinRoleType allRoles[11], PinRoleType role, uint8_t n) {
-    for (uint8_t i = 0; i < 11; i++) {
+inline uint8_t nthPinWithRole(const PinRoleType allRoles[kAssignablePinCount], PinRoleType role, uint8_t n) {
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) {
         if (allRoles[i] != role) continue;
         if (n == 0) return kAssignablePins[i];
         n--;
     }
     return kNoPin;
-}
-
-// Index of `pin` within kAssignablePins, or 11 (out of bounds) if not found.
-inline uint8_t pinIndexOf(uint8_t pin) {
-    for (uint8_t i = 0; i < 11; i++) {
-        if (kAssignablePins[i] == pin) return i;
-    }
-    return 11;
 }
 
 // String encoding for role types -- the config.txt / web JSON representation
@@ -145,8 +216,11 @@ inline PinRoleValidationResult validateRoleForPin(uint8_t pin, PinRoleType role)
     if (!isPinInAssignablePool(pin)) {
         return {false, "not one of the board's reassignable pins"};
     }
+    if (!isRoleInMask(kAssignablePinRoles[pinIndexOf(pin)], role)) {
+        return {false, "not supported by this header's circuit"};
+    }
     if (!isRoleValidForPin(pin, role)) {
-        return {false, "not ADC-capable"};  // only isRoleValidForPin() failure case today
+        return {false, "not ADC-capable"};
     }
     return {true, nullptr};
 }
@@ -158,13 +232,13 @@ inline PinRoleValidationResult validateRoleForPin(uint8_t pin, PinRoleType role)
 // `pin`'s own current entry, so re-selecting a pin's own current role is
 // always valid. `allRoles` is indexed the same as kAssignablePins.
 inline PinRoleValidationResult validateRoleChange(uint8_t pin, PinRoleType newRole,
-                                                  const PinRoleType allRoles[11]) {
+                                                  const PinRoleType allRoles[kAssignablePinCount]) {
     PinRoleValidationResult basics = validateRoleForPin(pin, newRole);
     if (!basics.ok) return basics;
     uint8_t pinIndex = pinIndexOf(pin);
 
     uint8_t othersWithRole = 0;
-    for (uint8_t i = 0; i < 11; i++) {
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) {
         if (i == pinIndex) continue;
         if (allRoles[i] == newRole) othersWithRole++;
     }
@@ -209,7 +283,7 @@ inline PinRoleValidationResult validateRoleChange(uint8_t pin, PinRoleType newRo
 //     line, so the sensor snaps back to GPIO40 on every reboot. Ceilings are
 //     enforced once, with the whole array in hand, by sanitizePinRoles()
 //     (params.h) after the file is fully read.
-inline PinRoleValidationResult applyPinRoleChange(PinRoleType allRoles[11], uint8_t pin,
+inline PinRoleValidationResult applyPinRoleChange(PinRoleType allRoles[kAssignablePinCount], uint8_t pin,
                                                   PinRoleType newRole,
                                                   bool loadingConfigFile,
                                                   uint8_t *demotedPin = nullptr) {
@@ -219,7 +293,7 @@ inline PinRoleValidationResult applyPinRoleChange(PinRoleType allRoles[11], uint
         PinRoleValidationResult basics = validateRoleForPin(pin, newRole);
         if (!basics.ok) return basics;
         uint8_t pinIndex = pinIndexOf(pin);
-        for (uint8_t i = 0; i < 11; i++) {
+        for (uint8_t i = 0; i < kAssignablePinCount; i++) {
             if (i == pinIndex || allRoles[i] != PinRoleType::kHall) continue;
             allRoles[i] = PinRoleType::kDout;
             if (demotedPin && *demotedPin == kNoPin) *demotedPin = kAssignablePins[i];
@@ -240,7 +314,7 @@ inline PinRoleValidationResult applyPinRoleChange(PinRoleType allRoles[11], uint
 // is -- e.g. a non-RoboClaw build, where nothing requires a Hall pin. Pure
 // so the "watch the ASSIGNED pin, not the compiled-in default" rule is
 // natively testable.
-inline uint8_t hallPinOrFallback(const PinRoleType allRoles[11], uint8_t fallbackPin) {
+inline uint8_t hallPinOrFallback(const PinRoleType allRoles[kAssignablePinCount], uint8_t fallbackPin) {
     uint8_t pin = nthPinWithRole(allRoles, PinRoleType::kHall, 0);
     return pin == kNoPin ? fallbackPin : pin;
 }
