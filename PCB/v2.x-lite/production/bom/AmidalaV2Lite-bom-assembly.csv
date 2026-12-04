@@ -20,7 +20,7 @@
 "U2","1","ESP32-S3-WROOM-1-N16R8","RF_Module:ESP32-S3-WROOM-1","Espressif Systems","ESP32-S3-WROOM-1-N16R8","C2913202","",""
 "F1","1","MF-NSMF020X-2","AmidalaV2:Bourns_MF-NSMF_1206_Style2","Bourns","MF-NSMF020X-2","C210358","652-MF-NSMF020X-2","MF-NSMF020X-2CT-ND"
 "D1","1","MMSZ5234B","Diode_SMD:D_SOD-123","onsemi","MMSZ5234BT1G","C194181","",""
-"D2","1","SMAJ6.0A","Diode_SMD:D_SMA","Bourns","SMAJ6.0A","","",""
+"D2","1","SMAJ6.0A","Diode_SMD:D_SMA","Diodes Incorporated","SMAJ6.0A-13-F","C110522","621-SMAJ6.0A-13-F","SMAJ6.0A-FDICT-ND"
 "D3,D4","2","SS14","Diode_SMD:D_SMA","MDD (Microdiode Semiconductor)","SS14","C2480","",""
 "U4","1","TCAN334G","Package_SO:SOIC-8_3.9x4.9mm_P1.27mm","Texas Instruments","TCAN334GDR","C189939","595-TCAN334GDR",""
 "U1","1","TLV1117LV33","Package_TO_SOT_SMD:SOT-223-3_TabPin2","Texas Instruments","TLV1117LV33DCYR","C48937499","595-TLV1117LV33DCYR","296-TLV1117LV33DCYRCT-ND"

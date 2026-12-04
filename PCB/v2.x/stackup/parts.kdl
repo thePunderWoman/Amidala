@@ -94,20 +94,24 @@ part ss14 {
     }
 }
 
-// SMAJ6.0A: Bourns 400 W unidirectional TVS, SMA. VRWM 6.0 V, VBR 6.67-7.37 V at 10 mA, IR
-// <= 800 µA at VRWM, VC 10.3 V at IPP 38.8 A (SMAJ.pdf p. 2 table, SMAJ6.0A row). The band marks
-// the cathode (p. 1), KiCad D_SMA pad 1. Unidirectional, unlike the library's bidirectional
-// `tvs`: it sits after the reverse-polarity switch, so it never sees a reversed input, and it
-// clamps a negative spike at a diode drop. The 6.0 V standoff sits above the 5.25 V maximum
-// input; a 5.0 V part would be below it.
+// SMAJ6.0A: 400 W unidirectional TVS, SMA (DO-214AC), ordered as Diodes Inc. SMAJ6.0A-13-F.
+// VRWM 6.0 V, VBR 6.67-7.37 V at 10 mA, IR <= 800 µA at VRWM, VC 10.3 V at IPP 38.8 A
+// (SMAJ-Diodes.pdf p. 3, SMAJ6.0(C)A row). The band marks the cathode (p. 1), KiCad D_SMA pad 1.
+// Second source: Vishay SMAJ6.0A-E3/61, the same ratings in the same package (SMAJ-Vishay.pdf
+// p. 2; Mouser 625-SMAJ6.0A-E3, DigiKey SMAJ6.0A-E3/61GICT-ND, LCSC C553972). Bourns SMAJ6.0A
+// (SMAJ.pdf p. 2) matches too, but only Mouser stocked it (checked 2026-12-04). Buy by full MPN:
+// a dozen makers sell parts named plain "SMAJ6.0A". Unidirectional, unlike the library's
+// bidirectional `tvs`: it sits after the reverse-polarity switch, so it never sees a reversed
+// input, and it clamps a negative spike at a diode drop. The 6.0 V standoff sits above the 5.25 V
+// maximum input; a 5.0 V part would be below it.
 part smaj6a {
     symbol "Diode:SMAJ6.0A"
     reference D
     value "SMAJ6.0A"
-    datasheet "https://www.bourns.com/docs/Product-Datasheets/SMAJ.pdf"
+    datasheet "https://www.diodes.com/assets/Datasheets/SMAJ5.0CA-SMAJ200CA.pdf"
     description "400W unidirectional TVS, 6.0V standoff, SMA"
-    manufacturer "Bourns"
-    order mpn="SMAJ6.0A"
+    manufacturer "Diodes Incorporated"
+    order mpn="SMAJ6.0A-13-F" mouser="621-SMAJ6.0A-13-F" digikey="SMAJ6.0A-FDICT-ND" lcsc=C110522
 
     pin K passive
     pin A passive
