@@ -31,12 +31,15 @@ PunderWorks power board standoffs.
 - **Posts** are 7 mm in diameter, with a 1.5 mm fillet at the base. Each post covers the board's
   6.4 mm mounting-hole pad and reaches 0.3 mm past it onto the solder mask; the nearest via is
   4 mm from the hole centre, clear of the post.
-- **Slots** run left to right, 48 mm down from the board's top (antenna) edge:
-  - V2: centred 18.5 mm and 72 mm from the left edge;
-  - V2 Lite: 9 mm and 59 mm.
+- **Slots** run front to back, centred on the board's middle line (40 mm from the top and bottom
+  edges) and mirrored about its centre line:
+  - V2: 30 mm and 70 mm from the left edge;
+  - V2 Lite: 33 mm and 54 mm.
 
-  Anywhere along the slot, a pan head's edge (5.6 mm head) stays at least 7 mm from the centre of
-  the nearest through-hole lead, so a head (about 2.4 mm tall) never sits under a lead.
+  The base is symmetric, so it works either way round. Anywhere along a slot, a pan head (5.6 mm)
+  stays clear of every through-hole lead. The closest is V2's right-hand slot: the head's edge
+  comes within 2.6 mm of the centre of the nearest SERVO 3 connector lead, never under it.
+  On Lite, the closest is 4.5 mm.
 
 ## Printing
 
