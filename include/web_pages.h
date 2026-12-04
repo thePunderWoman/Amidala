@@ -687,21 +687,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -1516,21 +1519,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -2916,21 +2922,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -3747,21 +3756,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -4673,21 +4685,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -5514,21 +5529,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -6400,21 +6418,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -7554,21 +7575,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -8604,21 +8628,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -9504,21 +9531,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -9937,8 +9967,8 @@ function _refreshDynamicOptions() {
 }
 </script>
 <script>
-// Reassigns the ROLE of each of the 11 physical pins already broken out on
-// this board's headers (issue #133) -- e.g. "Digital D1 does Servo instead of
+// Reassigns the ROLE of each physical pin already broken out on this
+// board's headers (issue #133) -- e.g. "Digital D1 does Servo instead of
 // Digital Out" -- not a general "pick any pin" tool. Rows are labeled with
 // what's printed on the board (pinLabel() in edit.js), never the firmware's
 // internal pin number. Trading a pin's role
@@ -9950,17 +9980,22 @@ function _refreshDynamicOptions() {
 // summary below has no equivalent in buildPage()/SCHEMA.
 
 var ROLE_LABELS = {dout:'Digital Out', analog:'Analog In', ppm:'PPM In', servo:'Servo', hall:'Hall Sensor'};
-var CEILINGS = {servo:8, analog:6, ppm:1, hall:1};  // see pin_assignment.h
+var CEILINGS = {servo:8, ppm:1, hall:1};  // see pin_assignment.h; analog is per board
 
-var _pins = [];   // assignablePins (internal pin ids -- display via pinLabel())
-var _roles = [];  // pinRoles, same order/indexing as _pins
+var _pins = [];     // assignablePins (internal pin ids -- display via pinLabel())
+var _roles = [];    // pinRoles, same order/indexing as _pins
+var _allowed = [];  // pinAllowedRoles: the roles each pin's header supports
 var _domehw = '';
 
-function rolesFor(pin) {
-  var roles = ['dout', 'ppm', 'servo'];
-  if (pin <= 10) roles.splice(1, 0, 'analog');  // ADC1-capable pins only
-  if (_domehw === 'roboclaw') roles.push('hall');
-  return roles;
+// The firmware decides what each header can do (ADC1-capable pins, and on
+// V2 the header's own pull-down or filter); Hall is only offered when the
+// RoboClaw dome drive, which reads it, is compiled in.
+function rolesFor(i) {
+  return (_allowed[i] || []).filter(function(r) { return r !== 'hall' || _domehw === 'roboclaw'; });
+}
+
+function analogCapable() {
+  return _allowed.filter(function(a) { return a.indexOf('analog') >= 0; }).length;
 }
 
 // The pin currently holding the Hall role, or null. There's a single hall
@@ -9974,7 +10009,7 @@ function hallHolder() {
 function pinRow(i) {
   var pin = _pins[i];
   var holder = hallHolder();
-  var opts = rolesFor(pin).map(function(r) {
+  var opts = rolesFor(i).map(function(r) {
     var l = ROLE_LABELS[r];
     if (r === 'hall' && holder !== null && holder !== pin) l += ' (moves from ' + pinLabel(holder) + ')';
     return {v: r, l: l};
@@ -9986,10 +10021,11 @@ function pinRow(i) {
 function renderUsage() {
   var counts = {dout: 0, analog: 0, ppm: 0, servo: 0, hall: 0};
   _roles.forEach(function(r) { if (counts[r] !== undefined) counts[r]++; });
-  var order = ['servo', 'analog', 'dout', 'ppm'];
+  var order = ['servo', 'dout', 'ppm'];
+  if (analogCapable() > 0) order.splice(1, 0, 'analog');
   if (_domehw === 'roboclaw') order.push('hall');
   var html = order.map(function(r) {
-    var ceiling = CEILINGS[r];
+    var ceiling = r === 'analog' ? analogCapable() : CEILINGS[r];
     var text = ROLE_LABELS[r] + ' ' + counts[r] + (ceiling ? '/' + ceiling : '');
     var full = ceiling && counts[r] >= ceiling;
     return '<div class="usage-chip' + (full ? ' full' : '') + '">' + text + '</div>';
@@ -10026,7 +10062,9 @@ function load() {
     _configData = d;
     _pins = d.assignablePins || [];
     _roles = d.pinRoles || [];
+    _allowed = d.pinAllowedRoles || [];
     _domehw = d.domehw || '';
+    setPinLabels(d);
     render();
   }).catch(function() {
     var s = document.getElementById('status');
@@ -10412,21 +10450,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -10850,8 +10891,9 @@ function _refreshDynamicOptions() {
 // to Serial 1" -- not a general "any port, any protocol" tool. Only the two
 // ports the firmware can already open (Serial 1 / Serial 2, matching both
 // the silkscreen printed on the header and the config.txt/serial_assignment.h
-// value strings -- no offset between them) are reassignable; Serial 0 (the
-// fixed WCB/body-controller main-out path) has its own destination toggle on
+// value strings -- no offset between them) are reassignable; the UART0 header
+// (the fixed WCB/body-controller main-out path, "Serial 0" on V1 and
+// "Serial 3" on V2 -- /api/config's mainSerialLabel) has its own destination toggle on
 // the Connectivity page and I2C is fixed. Hand-built (like pins.html) rather
 // than schema-driven, since each row's visibility and the OTHER row's
 // current value both depend on live server state.
@@ -10912,7 +10954,7 @@ function render() {
     '<div class="section-label">Serial Ports</div>' + rows
     + '<div class="section-label" style="margin-top:1.2rem">About</div>'
     + '<div class="row"><div class="row-label" style="color:var(--muted);font-size:.8rem;line-height:1.5;font-weight:400">'
-    + 'Serial 0 (fixed) always carries the main serial-out / WCB mesh path — see Connectivity. '
+    + (d.mainSerialLabel || 'Serial 0') + ' (fixed) always carries the main serial-out / WCB mesh path — see Connectivity. '
     + 'Serial 1 and Serial 2 above are the two ports available to split between the dome and drive links; '
     + 'each can only be claimed by one of them at a time, so choosing the port the other is using swaps the two.'
     + '</div></div>';
@@ -11360,21 +11402,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -12812,21 +12857,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -14020,21 +14068,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -15055,21 +15106,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -16129,21 +16183,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -17391,21 +17448,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----
@@ -17839,6 +17899,7 @@ var DOUT = [];
 var AIN = [];
 
 function buildUI(cfg) {
+  setPinLabels(cfg);
   DOUT = ((cfg && cfg.doutPins) || []).map(function(pin, i) {
     return {id: 'dout' + i, label: pinLabel(pin), pin: pin};
   });
@@ -18344,21 +18405,24 @@ function showToast(msg, isErr) {
 
 // ------------------------------------------------------- board pin labels ----
 
-// What's printed on the Amidala PCB next to each reassignable header (see the
-// pin table in PCB/README.md): the "Analog" block's A1/A2, the "Digital"
-// block's D1-D4, the "Servos" block's 1-4, and PPMIN. The keys are the
-// firmware's internal pin ids (the /api/config assignablePins values), which
-// mean nothing to someone holding the board -- so never show those to the
-// user; always go through pinLabel().
-var PIN_SILKSCREEN = {
-  1: 'Analog A1', 2: 'Analog A2',
-  3: 'Servo 1', 4: 'Servo 2', 5: 'Servo 3', 6: 'Servo 4',
-  39: 'Digital D1', 40: 'Digital D2', 41: 'Digital D3', 42: 'Digital D4',
-  47: 'PPMIN'
-};
+// What's printed on the board next to each reassignable header. The firmware
+// sends these with /api/config (pinLabels, in assignablePins order), since
+// they differ between boards (V1: "Analog A1", "Digital D1", ...; V2:
+// "Servo 1", "GP 1", "Hall", ...). The pins themselves are the firmware's
+// internal pin ids, which mean nothing to someone holding the board -- so
+// never show those to the user; always go through pinLabel(), after
+// setPinLabels() has loaded the config.
+var _pinLabels = {};
+
+function setPinLabels(cfg) {
+  _pinLabels = {};
+  var pins = (cfg && cfg.assignablePins) || [];
+  var labels = (cfg && cfg.pinLabels) || [];
+  pins.forEach(function(pin, i) { if (labels[i]) _pinLabels[pin] = labels[i]; });
+}
 
 function pinLabel(pin) {
-  return PIN_SILKSCREEN[pin] || 'Unlabeled pin';
+  return _pinLabels[pin] || 'Unlabeled pin';
 }
 
 // -------------------------------------------------------- edit-in-place -----

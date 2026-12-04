@@ -856,7 +856,7 @@ static void handleApiConfigPost() {
     // setting" message for a known key with an invalid value. Key format
     // matches config.txt's pin<N>role= scheme (see config.cpp), e.g.
     // "pin1role"/"pin39role"/"pin40role".
-    for (uint8_t i = 0; i < 11; i++) {
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) {
         String pinKey = "pin" + String(kAssignablePins[i]) + "role";
         if (key != pinKey) continue;
         AmidalaParameters &params = sCtrl->params;

@@ -8,9 +8,15 @@
 
 #pragma once
 
+#include "board.h"
+
 // Plain C string literals — usable in web_api.h and anywhere F() can't be used
 #define FIRMWARE_VERSION   "1.4.1"
+#if AMIDALA_BOARD == AMIDALA_BOARD_V2
+#define BOARD_REV          "2.0"   // V2 and V2 Lite (one build)
+#else
 #define BOARD_REV          "1.2"
+#endif
 #define MCU_VARIANT        "ESP32-S3 N16R8"
 
 // Flash-string versions for Arduino serial output (saves RAM)

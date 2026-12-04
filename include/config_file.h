@@ -132,26 +132,20 @@ inline bool ensureConfigDefaults(const AmidalaParameters& params) {
         {"b9=",             String(params.b9)},
         {"dbtimeout=",      String(params.dbtimeout)},
         {"gesturetimeout=", String(params.gesturetimeout)},
-        {"pin1role=",       String(pinRoleToString(params.pinRole[0]))},
-        {"pin2role=",       String(pinRoleToString(params.pinRole[1]))},
-        {"pin3role=",       String(pinRoleToString(params.pinRole[2]))},
-        {"pin4role=",       String(pinRoleToString(params.pinRole[3]))},
-        {"pin5role=",       String(pinRoleToString(params.pinRole[4]))},
-        {"pin6role=",       String(pinRoleToString(params.pinRole[5]))},
-        {"pin39role=",      String(pinRoleToString(params.pinRole[6]))},
-        {"pin40role=",      String(pinRoleToString(params.pinRole[7]))},
-        {"pin41role=",      String(pinRoleToString(params.pinRole[8]))},
-        {"pin42role=",      String(pinRoleToString(params.pinRole[9]))},
-        {"pin47role=",      String(pinRoleToString(params.pinRole[10]))},
         {"domeserialport=",  String(serialPortToString(params.domeSerialPort))},
         {"driveserialport=", String(serialPortToString(params.driveSerialPort))},
     };
     constexpr unsigned kNumKeys = sizeof(keys) / sizeof(keys[0]);
+    // One pin<N>role= line per pin in this board's pool (pin_assignment.h).
+    String pinKeys[kAssignablePinCount];
+    for (uint8_t i = 0; i < kAssignablePinCount; i++)
+        pinKeys[i] = "pin" + String(kAssignablePins[i]) + "role=";
 
     File f = SD.open("/config.txt", "r");
     if (!f) return false;
 
     bool present[kNumKeys] = {};
+    bool pinPresent[kAssignablePinCount] = {};
     while (f.available()) {
         String line = f.readStringUntil('\n');
         if (line.endsWith("\r")) line.remove(line.length() - 1);
@@ -160,6 +154,10 @@ inline bool ensureConfigDefaults(const AmidalaParameters& params) {
             if (!present[i] && line.startsWith(keys[i].key))
                 present[i] = true;
         }
+        for (uint8_t i = 0; i < kAssignablePinCount; i++) {
+            if (!pinPresent[i] && line.startsWith(pinKeys[i]))
+                pinPresent[i] = true;
+        }
     }
     f.close();
 
@@ -167,6 +165,10 @@ inline bool ensureConfigDefaults(const AmidalaParameters& params) {
     for (unsigned i = 0; i < kNumKeys; i++) {
         if (!present[i])
             toAdd += String(keys[i].key) + keys[i].value + "\n";
+    }
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) {
+        if (!pinPresent[i])
+            toAdd += pinKeys[i] + pinRoleToString(params.pinRole[i]) + "\n";
     }
     if (toAdd.length() == 0) return true;  // nothing missing
 

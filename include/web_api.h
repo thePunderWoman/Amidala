@@ -437,13 +437,35 @@ inline String buildFullConfigJson(const AmidalaParameters& p) {
     // are the derived, ordered GPIO lists for however many pins currently
     // have that role -- the Droid Status page's row count tracks live
     // reassignment rather than a fixed 4/2.
+    // pinLabels (the board's silkscreen name for each pin) and
+    // pinAllowedRoles (the roles each pin's header circuit supports) are in
+    // the same order, so the web UI never needs its own per-board table.
     json += ",\"assignablePins\":[";
-    for (uint8_t i = 0; i < sizeof(kAssignablePins) / sizeof(kAssignablePins[0]); i++) {
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) {
         if (i > 0) json += ",";
         json += String(kAssignablePins[i]);
     }
+    json += "],\"pinLabels\":[";
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) {
+        if (i > 0) json += ",";
+        json += "\""; json += kAssignablePinLabels[i]; json += "\"";
+    }
+    json += "],\"pinAllowedRoles\":[";
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) {
+        if (i > 0) json += ",";
+        json += "[";
+        bool first = true;
+        for (uint8_t r = 0; r < (uint8_t)PinRoleType::kCount; r++) {
+            PinRoleType role = (PinRoleType)r;
+            if (!isRoleValidForPin(kAssignablePins[i], role)) continue;
+            if (!first) json += ",";
+            json += "\""; json += pinRoleToString(role); json += "\"";
+            first = false;
+        }
+        json += "]";
+    }
     json += "],\"pinRoles\":[";
-    for (uint8_t i = 0; i < 11; i++) {
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) {
         if (i > 0) json += ",";
         json += "\""; json += String(pinRoleToString(p.pinRole[i])); json += "\"";
     }
@@ -474,6 +496,8 @@ inline String buildFullConfigJson(const AmidalaParameters& p) {
     json += "\",\"driveserialport\":\"";
     json += String(serialPortToString(p.driveSerialPort));
     json += "\"";
+    // Silkscreen name of the fixed UART0 header (WCB / main serial out).
+    json += ",\"mainSerialLabel\":\"" MAIN_SERIAL_LABEL "\"";
 
     json += "}";
     return json;

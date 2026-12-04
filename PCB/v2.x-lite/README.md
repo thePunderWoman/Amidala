@@ -33,7 +33,8 @@ Datasheets are shared with V2, in [../v2.x/datasheets/](../v2.x/datasheets/).
 
 ## Firmware
 
-The firmware is the same as V2's. These ESP32-S3 pins are unconnected on Lite:
+The firmware is the same as V2's: the `esp32s3-v2` build. See [V2's firmware notes](../v2.x/README.md#firmware), including
+what's left to do once boards arrive. These ESP32-S3 pins are unconnected on Lite:
 - IO3, IO4, IO5, IO6, IO8 and IO9: V2's SPI header chip select, GP1–GP3/PPM and I2C;
 - IO16, IO17, IO18 and IO45: the I2S DAC and its mute line.
 

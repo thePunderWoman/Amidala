@@ -13,7 +13,7 @@
 
 **Amidala** is an ESP32-S3 firmware for controlling your droids. It runs on the [Amidala PCB](PCB/v1.x/) — a PCB designed to make wiring a full-featured droid build straightforward — on the ESP32-S3 N16R8 module (16 MB flash, 8 MB PSRAM). Amidala is designed to pair with [Snips Controllers](https://github.com/PunderWorks/SnipsControllers), coming soon, but can work with older Stealth controllers, bluetooth, or RC.
 
-> **Building from source?** Amidala only supports the ESP32-S3 N16R8 module (16 MB flash, 8 MB Octal PSRAM); flash size and PSRAM mode are baked into the firmware image at build time. Build and upload with `pio run -t upload` (the `esp32s3-n16r8` environment is the default). Just want to flash a droid rather than develop firmware? The **Firmware Installer** wizard below flashes a prebuilt image over USB — no toolchain needed.
+> **Building from source?** Amidala only supports the ESP32-S3 N16R8 module (16 MB flash, 8 MB Octal PSRAM); flash size and PSRAM mode are baked into the firmware image at build time. Build and upload with `pio run -t upload` (the `esp32s3-n16r8` environment, for the V1 board, is the default; use `pio run -e esp32s3-v2 -t upload` for V2 and V2 Lite). Just want to flash a droid rather than develop firmware? The **Firmware Installer** wizard below flashes a prebuilt image over USB — no toolchain needed.
 
 > **[Amidala Wizards →](https://punderworks.github.io/Amidala/)** — browser-based tools for setting up your droid. Includes a **Firmware Installer** for flashing prebuilt firmware over Web Serial, and a **Config Converter** for migrating Stealth RC / OG Amidala configs to the current format.
 

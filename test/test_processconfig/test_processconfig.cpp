@@ -1066,7 +1066,7 @@ void test_hcrlink_defaults_to_serial() {
 // routed to the wrong pin or role string parsed wrong.
 
 static bool mirrorApplyPinRoleParam(const char *roleStr, uint8_t pin,
-                                    PinRoleType allRoles[11]) {
+                                    PinRoleType allRoles[kAssignablePinCount]) {
     PinRoleType newRole;
     if (!pinRoleFromString(roleStr, &newRole)) return false;
     PinRoleValidationResult r = validateRoleChange(pin, newRole, allRoles);
@@ -1078,7 +1078,7 @@ static bool mirrorApplyPinRoleParam(const char *roleStr, uint8_t pin,
 void test_pin_role_param_accepts_valid_role_change() {
     // GPIO39 starts DOUT (all-zero == kDout); trading it for a servo has no
     // conflicting pins here, so it should succeed.
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     memset(roles, 0, sizeof(roles));
     bool ok = mirrorApplyPinRoleParam("servo", 39, roles);
     TEST_ASSERT_TRUE(ok);
@@ -1087,7 +1087,7 @@ void test_pin_role_param_accepts_valid_role_change() {
 
 void test_pin_role_param_rejects_analog_on_non_adc1_pin() {
     // GPIO39 is a pool pin but not ADC1-capable.
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     memset(roles, 0, sizeof(roles));
     bool ok = mirrorApplyPinRoleParam("analog", 39, roles);
     TEST_ASSERT_FALSE(ok);
@@ -1095,7 +1095,7 @@ void test_pin_role_param_rejects_analog_on_non_adc1_pin() {
 }
 
 void test_pin_role_param_rejects_servo_at_ledc_ceiling() {
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     for (int i = 0; i < 8; i++) roles[i] = PinRoleType::kServo;
     roles[8]  = PinRoleType::kDout;
     roles[9]  = PinRoleType::kDout;

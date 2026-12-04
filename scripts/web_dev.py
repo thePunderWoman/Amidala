@@ -5,13 +5,15 @@ Serves files from web/ and mocks the firmware REST API so you can preview
 and iterate on the UI without flashing to hardware.
 
 Usage:
-    python3 scripts/web_dev.py
+    python3 scripts/web_dev.py          # mock a V1 board
+    python3 scripts/web_dev.py --v2     # mock a V2 / V2 Lite board
 Then open http://localhost:8080 in your browser.
 """
 
 import json
 import os
 import re
+import sys
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
@@ -19,6 +21,34 @@ _HERE        = os.path.dirname(os.path.abspath(__file__))
 _PROJECT_DIR = os.path.dirname(_HERE)
 _WEB_DIR     = os.path.join(_PROJECT_DIR, "web")
 _PORT        = 8080
+
+# Per-board pin pools -- mirror pin_assignment.h (kAssignablePins,
+# kAssignablePinLabels, kAssignablePinRoles) and params.h's defaultPinRoles()
+# (RoboClaw dome build), and board.h's MAIN_SERIAL_LABEL / version.h's BOARD_REV.
+_ANY = ["dout", "analog", "ppm", "servo", "hall"]
+_SERVO_HDR = ["dout", "ppm", "servo"]
+_BOARDS = {
+    "v1": {
+        "assignablePins": [1, 2, 3, 4, 5, 6, 39, 40, 41, 42, 47],
+        "pinLabels": ["Analog A1", "Analog A2", "Servo 1", "Servo 2", "Servo 3", "Servo 4",
+                      "Digital D1", "Digital D2", "Digital D3", "Digital D4", "PPMIN"],
+        "pinAllowedRoles": [_ANY] * 6 + [[r for r in _ANY if r != "analog"]] * 5,
+        "pinRoles": ["analog", "analog", "servo", "servo", "servo", "servo",
+                     "dout", "hall", "dout", "dout", "ppm"],
+        "mainSerialLabel": "Serial 0",
+        "board_rev": "1.2",
+    },
+    "v2": {
+        "assignablePins": [2, 1, 7, 15, 6, 5, 4, 14],
+        "pinLabels": ["Servo 1", "Servo 2", "Servo 3", "Servo 4",
+                      "GP 1", "GP 2", "GP 3 / PPM", "Hall"],
+        "pinAllowedRoles": [_SERVO_HDR] * 4 + [_ANY] * 3 + [["dout", "hall"]],
+        "pinRoles": ["servo", "servo", "servo", "servo", "dout", "dout", "ppm", "hall"],
+        "mainSerialLabel": "Serial 3",
+        "board_rev": "2.0",
+    },
+}
+_BOARD = _BOARDS["v2" if "--v2" in sys.argv[1:] else "v1"]
 
 # Hex-string config keys ("4A", "00000000") that must never be coerced to int
 # by the generic /api/config save fallback below -- an all-digit hex value
@@ -141,14 +171,16 @@ def parse_example_config(path):
         # roboteq-pwm needs no serial port) default of Serial2.
         "domeserialport":  "serial1",
         "driveserialport": "serial2",
-        # Reassignable GPIO pin roles (issue #133) -- mirrors params.h's
-        # defaultPinRoles() and pin_assignment.h's kAssignablePins.
-        # assignablePins is a fixed pool, not config.txt-driven; pinRoles is
-        # the role (same order/indexing) currently assigned to each --
-        # doutPins/analogPins are derived from it below (_derive_pin_lists()).
-        "assignablePins": [1, 2, 3, 4, 5, 6, 39, 40, 41, 42, 47],
-        "pinRoles": ["analog", "analog", "servo", "servo", "servo", "servo",
-                    "dout", "hall", "dout", "dout", "ppm"],
+        # Reassignable GPIO pin roles (issue #133) -- the board's pool
+        # (_BOARDS above). assignablePins/pinLabels/pinAllowedRoles are fixed,
+        # not config.txt-driven; pinRoles is the role (same order/indexing)
+        # currently assigned to each -- doutPins/analogPins are derived from
+        # it below (_derive_pin_lists()).
+        "assignablePins": list(_BOARD["assignablePins"]),
+        "pinLabels": list(_BOARD["pinLabels"]),
+        "pinAllowedRoles": [list(a) for a in _BOARD["pinAllowedRoles"]],
+        "pinRoles": list(_BOARD["pinRoles"]),
+        "mainSerialLabel": _BOARD["mainSerialLabel"],
         "doutPins": [],
         "analogPins": [],
         "altbtn":        0,
@@ -370,7 +402,7 @@ _monitor = {
 
 _info = {
     "version":   "1.3",
-    "board_rev": "1.1",
+    "board_rev": _BOARD["board_rev"],
     "mcu":       "ESP32-S3 N16R8",
     "date":      "Jun 23 2026",
     "drive":    "roboteq-pwm",
@@ -846,6 +878,9 @@ class _Handler(SimpleHTTPRequestHandler):
             if pin in _config["assignablePins"]:
                 roles = _config["pinRoles"]
                 i = _config["assignablePins"].index(pin)
+                if value not in _config["pinAllowedRoles"][i]:
+                    self._text("not supported by this header's circuit", 400)
+                    return
                 if value == "hall":
                     # Mirrors pin_assignment.h's applyPinRoleChange(): there's
                     # one hall input, so assigning Hall MOVES it -- whichever

@@ -25,8 +25,8 @@
 </main>
 <script src="/assets/edit.js"></script>
 <script>
-// Reassigns the ROLE of each of the 11 physical pins already broken out on
-// this board's headers (issue #133) -- e.g. "Digital D1 does Servo instead of
+// Reassigns the ROLE of each physical pin already broken out on this
+// board's headers (issue #133) -- e.g. "Digital D1 does Servo instead of
 // Digital Out" -- not a general "pick any pin" tool. Rows are labeled with
 // what's printed on the board (pinLabel() in edit.js), never the firmware's
 // internal pin number. Trading a pin's role
@@ -38,17 +38,22 @@
 // summary below has no equivalent in buildPage()/SCHEMA.
 
 var ROLE_LABELS = {dout:'Digital Out', analog:'Analog In', ppm:'PPM In', servo:'Servo', hall:'Hall Sensor'};
-var CEILINGS = {servo:8, analog:6, ppm:1, hall:1};  // see pin_assignment.h
+var CEILINGS = {servo:8, ppm:1, hall:1};  // see pin_assignment.h; analog is per board
 
-var _pins = [];   // assignablePins (internal pin ids -- display via pinLabel())
-var _roles = [];  // pinRoles, same order/indexing as _pins
+var _pins = [];     // assignablePins (internal pin ids -- display via pinLabel())
+var _roles = [];    // pinRoles, same order/indexing as _pins
+var _allowed = [];  // pinAllowedRoles: the roles each pin's header supports
 var _domehw = '';
 
-function rolesFor(pin) {
-  var roles = ['dout', 'ppm', 'servo'];
-  if (pin <= 10) roles.splice(1, 0, 'analog');  // ADC1-capable pins only
-  if (_domehw === 'roboclaw') roles.push('hall');
-  return roles;
+// The firmware decides what each header can do (ADC1-capable pins, and on
+// V2 the header's own pull-down or filter); Hall is only offered when the
+// RoboClaw dome drive, which reads it, is compiled in.
+function rolesFor(i) {
+  return (_allowed[i] || []).filter(function(r) { return r !== 'hall' || _domehw === 'roboclaw'; });
+}
+
+function analogCapable() {
+  return _allowed.filter(function(a) { return a.indexOf('analog') >= 0; }).length;
 }
 
 // The pin currently holding the Hall role, or null. There's a single hall
@@ -62,7 +67,7 @@ function hallHolder() {
 function pinRow(i) {
   var pin = _pins[i];
   var holder = hallHolder();
-  var opts = rolesFor(pin).map(function(r) {
+  var opts = rolesFor(i).map(function(r) {
     var l = ROLE_LABELS[r];
     if (r === 'hall' && holder !== null && holder !== pin) l += ' (moves from ' + pinLabel(holder) + ')';
     return {v: r, l: l};
@@ -74,10 +79,11 @@ function pinRow(i) {
 function renderUsage() {
   var counts = {dout: 0, analog: 0, ppm: 0, servo: 0, hall: 0};
   _roles.forEach(function(r) { if (counts[r] !== undefined) counts[r]++; });
-  var order = ['servo', 'analog', 'dout', 'ppm'];
+  var order = ['servo', 'dout', 'ppm'];
+  if (analogCapable() > 0) order.splice(1, 0, 'analog');
   if (_domehw === 'roboclaw') order.push('hall');
   var html = order.map(function(r) {
-    var ceiling = CEILINGS[r];
+    var ceiling = r === 'analog' ? analogCapable() : CEILINGS[r];
     var text = ROLE_LABELS[r] + ' ' + counts[r] + (ceiling ? '/' + ceiling : '');
     var full = ceiling && counts[r] >= ceiling;
     return '<div class="usage-chip' + (full ? ' full' : '') + '">' + text + '</div>';
@@ -114,7 +120,9 @@ function load() {
     _configData = d;
     _pins = d.assignablePins || [];
     _roles = d.pinRoles || [];
+    _allowed = d.pinAllowedRoles || [];
     _domehw = d.domehw || '';
+    setPinLabels(d);
     render();
   }).catch(function() {
     var s = document.getElementById('status');

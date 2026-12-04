@@ -27,6 +27,39 @@ The previous board is [V1](../v1.x/).
 | [production/](production/) | Fab and assembly files (see below) |
 | `images/` | Board renders |
 
+## Firmware
+
+Build with the `esp32s3-v2` environment (`pio run -e esp32s3-v2`); the same build runs V2 Lite. The
+pin map is in `include/pin_config.h`, and the reassignable headers are in
+`include/pin_assignment.h`:
+- Servo 1–4: servo, digital out or PPM. There is no analog role, because of the 10 kΩ pull-down.
+- GP 1–3: any role.
+- Hall: Hall sensor or digital out, because of the RC filter.
+
+The STATUS LED stays lit during boot and then double-blinks every 2 s.
+
+The first pass was written before any board was made, and it is untested on hardware. Once boards
+arrive, these are still to do:
+- **Bring-up.** Check that every header does what the pin map says:
+  - servo PWM on Servo 1–4;
+  - the Hall input;
+  - GP digital, analog and PPM in;
+  - all three serial ports (SERIAL 3 is the WCB / main serial out);
+  - the XBee on SPI (CS GPIO21, ATTN GPIO47);
+  - the microSD;
+  - I2C;
+  - the STATUS LED.
+- **Strapping pins.** Confirm the board boots reliably. GPIO46 (the LED) and GPIO45 (the DAC mute)
+  must stay low at reset.
+- **CAN** (TCAN334 on GPIO48 TX / GPIO38 RX) has pins defined but no driver yet.
+- **Native audio** (PCM5102A I2S on GPIO16/17/18, mute on GPIO45) has pins defined but no driver yet.
+- **Release builds.** Add `esp32s3-v2` to `build-firmware-matrix.yml`, so each release ships
+  `amidala-v2-*.bin`.
+- **Firmware Installer.** Add a board choice: V1 → `n16r8`, V2 / V2 Lite → `v2`.
+- **Config carried over from V1.** A V1 `config.txt` on a V2 board keeps its `pin<N>role=` lines
+  for GPIOs that V2 also uses (1, 2, 4, 5, 6), but those GPIOs are different headers on V2.
+  Decide whether to reset them, or warn, when a V1 config is detected.
+
 ## Ordering
 
 The board is fabricated and assembled at PCBWay.

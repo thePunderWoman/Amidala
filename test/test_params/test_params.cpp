@@ -281,9 +281,9 @@ void test_default_servo_count_matches_default_servo_pins() {
 // a real AmidalaController).
 
 void test_sanitize_pin_roles_leaves_valid_defaults_unchanged() {
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     defaultPinRoles(roles);
-    PinRoleType before[11];
+    PinRoleType before[kAssignablePinCount];
     memcpy(before, roles, sizeof(before));
     sanitizePinRoles(roles, true);
     TEST_ASSERT_EQUAL_MEMORY(before, roles, sizeof(roles));
@@ -292,17 +292,17 @@ void test_sanitize_pin_roles_leaves_valid_defaults_unchanged() {
 void test_sanitize_pin_roles_reverts_electrically_invalid_role() {
     // GPIO39 (index 6) isn't ADC1-capable -- simulate a corrupted/pre-#133
     // config state where it's somehow Analog anyway.
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     defaultPinRoles(roles);
     roles[6] = PinRoleType::kAnalog;
     sanitizePinRoles(roles, true);
-    PinRoleType defaults[11];
+    PinRoleType defaults[kAssignablePinCount];
     defaultPinRoles(defaults);
     TEST_ASSERT_TRUE(defaults[6] == roles[6]);
 }
 
 void test_sanitize_pin_roles_forces_hall_when_required_and_missing() {
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     defaultPinRoles(roles);
     roles[7] = PinRoleType::kDout;  // GPIO40 traded away, nothing else is Hall
     sanitizePinRoles(roles, true);
@@ -310,7 +310,7 @@ void test_sanitize_pin_roles_forces_hall_when_required_and_missing() {
 }
 
 void test_sanitize_pin_roles_leaves_hall_missing_when_not_required() {
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     defaultPinRoles(roles);
     roles[7] = PinRoleType::kDout;
     sanitizePinRoles(roles, false);
@@ -320,7 +320,7 @@ void test_sanitize_pin_roles_leaves_hall_missing_when_not_required() {
 void test_sanitize_pin_roles_does_not_force_hall_when_already_present_elsewhere() {
     // Hall already lives on a different pin (physically rewired) --
     // sanitizePinRoles() must not also stomp GPIO40 back to Hall.
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     defaultPinRoles(roles);
     roles[7] = PinRoleType::kDout;   // GPIO40 no longer Hall
     roles[8] = PinRoleType::kHall;   // GPIO41 is Hall instead
@@ -343,7 +343,7 @@ struct PinLine { uint8_t pin; const char *role; };
 // Mirrors config.cpp's boot path: each pin<N>role= line goes through
 // applyPinRoleChange(loadingConfigFile=true) in file order, then
 // validatePinAssignments() runs sanitizePinRoles() over the result.
-static void loadPinLinesAtBoot(PinRoleType roles[11], const PinLine *lines, size_t n,
+static void loadPinLinesAtBoot(PinRoleType roles[kAssignablePinCount], const PinLine *lines, size_t n,
                                bool requireHall) {
     for (size_t i = 0; i < n; i++) {
         PinRoleType role;
@@ -353,13 +353,13 @@ static void loadPinLinesAtBoot(PinRoleType roles[11], const PinLine *lines, size
     sanitizePinRoles(roles, requireHall);
 }
 
-static void defaultRoboClawRoles(PinRoleType roles[11]) {
+static void defaultRoboClawRoles(PinRoleType roles[kAssignablePinCount]) {
     defaultPinRoles(roles);
     roles[7] = PinRoleType::kHall;  // RoboClaw default, whatever DOME_DRIVE the test build has
 }
 
 void test_boot_load_keeps_hall_moved_from_gpio40_to_gpio39() {
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     defaultRoboClawRoles(roles);
     // Exactly the order config.txt stores them in (pin39role before pin40role).
     const PinLine lines[] = {{39, "hall"}, {40, "dout"}};
@@ -369,7 +369,7 @@ void test_boot_load_keeps_hall_moved_from_gpio40_to_gpio39() {
 }
 
 void test_boot_load_keeps_hall_move_in_reverse_file_order() {
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     defaultRoboClawRoles(roles);
     const PinLine lines[] = {{40, "dout"}, {39, "hall"}};
     loadPinLinesAtBoot(roles, lines, 2, true);
@@ -381,15 +381,15 @@ void test_live_hall_move_survives_a_reboot_round_trip() {
     // End to end: a live one-step Hall move, persisted exactly as the web
     // POST handler does (every pin<N>role= line in config.txt key order),
     // then re-loaded at boot -- must reproduce the in-memory roles.
-    PinRoleType live[11];
+    PinRoleType live[kAssignablePinCount];
     defaultRoboClawRoles(live);
     uint8_t demoted = kNoPin;
     TEST_ASSERT_TRUE(applyPinRoleChange(live, 39, PinRoleType::kHall, false, &demoted).ok);
     TEST_ASSERT_EQUAL_UINT8(40, demoted);
 
-    PinLine lines[11];
-    for (uint8_t i = 0; i < 11; i++) lines[i] = {kAssignablePins[i], pinRoleToString(live[i])};
-    PinRoleType booted[11];
+    PinLine lines[kAssignablePinCount];
+    for (uint8_t i = 0; i < kAssignablePinCount; i++) lines[i] = {kAssignablePins[i], pinRoleToString(live[i])};
+    PinRoleType booted[kAssignablePinCount];
     defaultRoboClawRoles(booted);
     loadPinLinesAtBoot(booted, lines, 11, true);
     TEST_ASSERT_EQUAL_MEMORY(live, booted, sizeof(live));
@@ -398,7 +398,7 @@ void test_live_hall_move_survives_a_reboot_round_trip() {
 void test_boot_load_keeps_ppm_moved_to_an_earlier_pin() {
     // Same file-order trap for the other single-instance role: PPM 47 -> 39
     // is saved as pin39role=ppm ahead of pin47role=dout.
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     defaultRoboClawRoles(roles);
     const PinLine lines[] = {{39, "ppm"}, {47, "dout"}};
     loadPinLinesAtBoot(roles, lines, 2, true);
@@ -409,7 +409,7 @@ void test_boot_load_keeps_ppm_moved_to_an_earlier_pin() {
 void test_boot_load_of_two_halls_still_ends_with_exactly_one() {
     // A hand-edited config with two Hall pins must still be repaired by the
     // sweep -- deferring ceilings must not let an over-ceiling state escape.
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     defaultRoboClawRoles(roles);
     const PinLine lines[] = {{39, "hall"}};  // GPIO40 is still Hall too
     loadPinLinesAtBoot(roles, lines, 1, true);
@@ -417,7 +417,7 @@ void test_boot_load_of_two_halls_still_ends_with_exactly_one() {
 }
 
 void test_boot_load_of_too_many_servos_is_clamped_to_ledc_ceiling() {
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     defaultRoboClawRoles(roles);
     const PinLine lines[] = {{1, "servo"}, {2, "servo"}, {39, "servo"},
                              {41, "servo"}, {42, "servo"}};  // 4 default + 5 = 9
@@ -426,7 +426,7 @@ void test_boot_load_of_too_many_servos_is_clamped_to_ledc_ceiling() {
 }
 
 void test_boot_load_still_rejects_analog_on_a_non_adc_pin() {
-    PinRoleType roles[11];
+    PinRoleType roles[kAssignablePinCount];
     defaultRoboClawRoles(roles);
     const PinLine lines[] = {{39, "analog"}};
     loadPinLinesAtBoot(roles, lines, 1, true);

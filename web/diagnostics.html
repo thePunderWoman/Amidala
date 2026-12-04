@@ -46,6 +46,7 @@ var DOUT = [];
 var AIN = [];
 
 function buildUI(cfg) {
+  setPinLabels(cfg);
   DOUT = ((cfg && cfg.doutPins) || []).map(function(pin, i) {
     return {id: 'dout' + i, label: pinLabel(pin), pin: pin};
   });
