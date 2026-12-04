@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "XBEE3 UFL ANT PTH")
+	(descr "XBEE3 UFL ANT PTH Courtyard covers only the two 2.00 mm socket rows: the module sits on its sockets, so low SMD parts may go under its body (F.Fab outline); keep tall parts out from under it.")
 	(tags "Integrated Circuit")
 	(property "Reference" "REF**"
 		(at 10.795 6.097 180)
@@ -272,46 +272,6 @@
 		(uuid "ba81066f-894f-4368-9c0f-4ef147568c08")
 	)
 	(fp_line
-		(start -2.6 -8.72)
-		(end 24.19 -8.72)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "90ba4d16-3fd8-4f54-a2e8-bd3ce5f9ecf5")
-	)
-	(fp_line
-		(start -2.6 20.914)
-		(end -2.6 -8.72)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "571e2d21-60aa-4c7e-9246-999242b6984b")
-	)
-	(fp_line
-		(start 24.19 -8.72)
-		(end 24.19 20.914)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "6102a0d1-ef5b-4a05-8116-d4a32bdc0caa")
-	)
-	(fp_line
-		(start 24.19 20.914)
-		(end -2.6 20.914)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "cfaeee0f-e659-4b64-bbdf-9063b090ed69")
-	)
-	(fp_line
 		(start -1.19 -1.19)
 		(end -1.19 19.914)
 		(stroke
@@ -381,6 +341,28 @@
 				(thickness 0.254)
 			)
 		)
+	)
+	(fp_rect
+		(start -1.6 -1.6)
+		(end 1.6 19.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a0790969-82a8-492c-95db-36869c8f88be")
+	)
+	(fp_rect
+		(start 20.4 -1.6)
+		(end 23.6 19.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "57f9f27b-5efd-4432-8429-3e1e06025fc6")
 	)
 	(pad "1" thru_hole circle
 		(at 0 0)
