@@ -1,0 +1,12 @@
+(version 1)
+
+# GCT USB4105 USB-C receptacle (J2, J_USB in board.kdl): GCT's land pattern puts the A1/B12 and
+# A12/B1 shell GND pads 0.19 mm from the connector's own NPTH locating-peg holes. That spacing is
+# the part's, not ours, so the board-wide 0.25 mm hole clearance is relaxed for this footprint
+# only. Matched by reference: the Stackup sync stores footprints without a library nickname, so a
+# footprint-ID match never fires. If a sync ever renumbers the USB connector, update 'J2' here
+# (DRC shows the four hole_clearance errors at the USB-C again).
+(rule "USB-C locating pegs (GCT land pattern)"
+   (constraint hole_clearance (min 0.19mm))
+   (condition "A.memberOfFootprint('J2') && B.memberOfFootprint('J2')")
+)
