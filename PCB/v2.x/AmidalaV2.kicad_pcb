@@ -60533,6 +60533,18 @@
 			(justify left)
 		)
 	)
+	(barcode
+		(at 121.6 168 0)
+		(layer "B.SilkS")
+		(size 15 15)
+		(text "https://github.com/PunderWorks/Amidala")
+		(text_height 1.27)
+		(type qr)
+		(ecc_level L)
+		(hide yes)
+		(knockout no)
+		(uuid "5da068e9-13e5-424d-9451-577aed6e083e")
+	)
 	(segment
 		(start 125.649999 134.149999)
 		(end 126.6 135.1)
