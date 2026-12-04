@@ -301,13 +301,14 @@ design amidala_v2 {
     //    time is set by the pull-up and the S3 side only (the diode isolates the cable): about
     //    2.2 × 10 kΩ × 15 pF (10 pF diode + pin) ≈ 0.3 µs, against 2.4 µs per bit at CRSF's
     //    420 kbaud.
-    // Silkscreen names follow V1 (Serial0-2) by position, left to right: SERIAL 0 on the IO39/40
-    // pair, SERIAL 1 on IO41/42, SERIAL 2 on TXD0/RXD0. That order follows the module's pin order
+    // Silkscreen names are 1-indexed like the servos and GP pins (V2 change from V1's Serial0-2),
+    // by position, left to right: SERIAL 1 on the IO39/40 pair, SERIAL 2 on IO41/42, SERIAL 3 on
+    // TXD0/RXD0. That order follows the module's pin order
     // for routing. Firmware maps each name to its pins (any S3 UART can use any pins), so the
     // net names here name the pins and need not match the silkscreen.
-    // UART0 pins, silkscreen SERIAL 2: TX TXD0, RX RXD0 (GPIO43/44). Rightmost and the least-used
+    // UART0 pins, silkscreen SERIAL 3: TX TXD0, RX RXD0 (GPIO43/44). Rightmost and the least-used
     // port, because the ROM prints its boot log on TXD0 at every reset.
-    place jst-xh-4 J_UART0 hand=#true note="SERIAL 2 (TXD0/RXD0): 1 GND, 2 3.3V, 3 TX (out), 4 RX (in)"
+    place jst-xh-4 J_UART0 hand=#true note="SERIAL 3 (TXD0/RXD0): 1 GND, 2 3.3V, 3 TX (out), 4 RX (in)"
     circuit U_3V3.out.rail J_UART0.2
     place resistor R_UART0_TX value="1kΩ" intent=series
     circuit U_MCU.TXD0 R_UART0_TX.a name="UART0_TX_3V3"
@@ -318,8 +319,8 @@ design amidala_v2 {
     circuit D_UART0_RX.b J_UART0.4 name="UART0_RX"
     place pull-up R_UART0_RX_PU node=U_MCU.RXD0 rail=U_3V3.out value="10kΩ"
 
-    // UART1 pins, silkscreen SERIAL 0: TX IO39, RX IO40 (no power-up glitch on TX).
-    place jst-xh-4 J_UART1 hand=#true note="SERIAL 0 (IO39/IO40): 1 GND, 2 3.3V, 3 TX (out), 4 RX (in)"
+    // UART1 pins, silkscreen SERIAL 1: TX IO39, RX IO40 (no power-up glitch on TX).
+    place jst-xh-4 J_UART1 hand=#true note="SERIAL 1 (IO39/IO40): 1 GND, 2 3.3V, 3 TX (out), 4 RX (in)"
     circuit U_3V3.out.rail J_UART1.2
     place resistor R_UART1_TX value="1kΩ" intent=series
     circuit U_MCU.IO39 R_UART1_TX.a name="UART1_TX_3V3"
@@ -330,8 +331,8 @@ design amidala_v2 {
     circuit D_UART1_RX.b J_UART1.4 name="UART1_RX"
     place pull-up R_UART1_RX_PU node=U_MCU.IO40 rail=U_3V3.out value="10kΩ"
 
-    // UART2 pins, silkscreen SERIAL 1: TX IO41, RX IO42 (no power-up glitch on TX).
-    place jst-xh-4 J_UART2 hand=#true note="SERIAL 1 (IO41/IO42): 1 GND, 2 3.3V, 3 TX (out), 4 RX (in)"
+    // UART2 pins, silkscreen SERIAL 2: TX IO41, RX IO42 (no power-up glitch on TX).
+    place jst-xh-4 J_UART2 hand=#true note="SERIAL 2 (IO41/IO42): 1 GND, 2 3.3V, 3 TX (out), 4 RX (in)"
     circuit U_3V3.out.rail J_UART2.2
     place resistor R_UART2_TX value="1kΩ" intent=series
     circuit U_MCU.IO41 R_UART2_TX.a name="UART2_TX_3V3"
@@ -386,12 +387,14 @@ design amidala_v2 {
 
     // ── Radio (XBee) ─────────────────────────────────────────────────────────────────────
     // A socketed through-hole XBee (builder's choice; Digi XB3-24Z8UT-J listed) on the shared SPI
-    // bus, as on V1: MOSI GPIO11, SCK GPIO12, MISO GPIO13, CS GPIO47, ATTN GPIO21. Pin numbers are
+    // bus: MOSI GPIO11, SCK GPIO12, MISO GPIO13, CS GPIO21, ATTN GPIO47 (V1 had CS and ATTN the other
+    // way round; swapped on V2 so the traces to the XBee nest without crossing). Pin numbers are
     // the through-hole table (XBee3.pdf pp. 45-46). The footprint is V1's, with the two 2.00 mm
     // sockets as its 3D model; the sockets themselves are loose parts below.
     //  - SPI_ATTN: the library's default 10 kΩ pull-up holds it high through reset (V1 had none,
-    //    issue #185). GPIO21 doesn't glitch at power-up, so nothing pulls it low there.
-    //  - CS: 10 kΩ pull-up, so the XBee is never selected while the S3 is in reset.
+    //    issue #185). GPIO47 doesn't glitch at power-up, so nothing pulls it low there.
+    //  - CS: 10 kΩ pull-up, so the XBee is never selected while the S3 is in reset; GPIO21 doesn't
+    //    glitch at power-up either.
     //  - RESET: the library's reset filter (10 kΩ pull-up, 100 Ω, 100 nF).
     //  - Supply: Digi's 1 µF and 47 pF at pin 1 plus 10 µF (p. 52), placed here so the 10 µF is
     //    the board's 0805 part.
@@ -400,7 +403,7 @@ design amidala_v2 {
         note="builder's choice of through-hole XBee; plugs into the HDR_XBEE sockets" {
         without supply
         with reset-filter
-        ignore SPI_ATTN.net.rest reason="GPIO21 is only ever an input (the XBee's data-ready line); the bootmode block's 10 kΩ pull-up holds it high through reset"
+        ignore SPI_ATTN.net.rest reason="GPIO47 is only ever an input (the XBee's data-ready line); the bootmode block's 10 kΩ pull-up holds it high through reset"
     }
     place decouple C_XBEE_1U node=U_XBEE.VCC rail=U_XBEE.vcc value="1µF" anchor=U_XBEE.VCC \
         note="Digi: 1 µF as near VCC (pin 1) as possible, beside the 47 pF"
@@ -408,9 +411,9 @@ design amidala_v2 {
         note="Digi: 47 pF nearest VCC (pin 1)"
     place bulk C_XBEE_BULK node=U_XBEE.VCC rail=U_XBEE.vcc value="10µF" \
         footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_XBEE.VCC note="Digi: 10 µF recommended"
-    circuit U_MCU.IO47 U_XBEE.SPI_SSEL name="XBEE_CS"
+    circuit U_MCU.IO21 U_XBEE.SPI_SSEL name="XBEE_CS"
     place pull-up R_XBEE_CS node=U_XBEE.SPI_SSEL rail=U_3V3.out value="10kΩ"
-    circuit U_XBEE.SPI_ATTN U_MCU.IO21 name="XBEE_ATTN"
+    circuit U_XBEE.SPI_ATTN U_MCU.IO47 name="XBEE_ATTN"
     place pull-down R_XBEE_DTR node=U_XBEE.DTR rail=U_3V3.out value="10kΩ" note="DTR low: never sleep"
 
     // No service header: the XBee's UART is unused (it runs on SPI), and since the module is
@@ -472,25 +475,22 @@ design amidala_v2 {
     // ≈ 1.2 mA into the S3's clamp diode. The ESD5Z3.3 leaks up to 50 µA at 3.3 V, so at most
     // 50 mV of error across the 1 kΩ on an analog reading (typically far less).
 
-    // GP1 (GPIO4, ADC1_CH3), GP2 (GPIO5, ADC1_CH4) and GP3/PPM (GPIO6, below) sit together in one
-    // 3x3 block of 2.54 mm 1x3 headers at the module's left side, in servo order (1 GND, 2 supply,
-    // 3 signal), so Dupont and RC leads plug straight on and a reversed plug only swaps GND and
-    // signal. GP1 and GP2 are digital or analog, 3.3 V only.
-    place conn-1x3 J_GP1 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
-        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="GP1" \
-        note="GP1: 1 GND, 2 3.3V, 3 signal (3.3 V only; analog on ADC1)"
-    circuit U_3V3.out.rail J_GP1.2
+    // GP1 (GPIO6, ADC1_CH5), GP2 (GPIO5, ADC1_CH4) and GP3/PPM (GPIO4, below) sit together in one
+    // single 3x3 2.54 mm header (J_GP, unpopulated) at the module's left side, one column each,
+    // in servo order (GND, supply, signal from the top), so Dupont and RC leads plug straight on
+    // and a reversed plug only swaps GND and signal. J_GP pins: 1-3 GP1, 4-6 GP2, 7-9 GP3/PPM.
+    // GP1 and GP2 are digital or analog, 3.3 V only.
+    place header-3x3 J_GP hand=#true value="GP1 | GP2 | GP3/PPM" \
+        note="GP block: columns GP1 (1-3), GP2 (4-6), GP3/PPM (7-9); each GND, supply, signal"
+    circuit U_3V3.out.rail J_GP.2
     place esd5z3v3 D_GP1
     place resistor R_GP1 value="1kΩ" intent=series
-    circuit J_GP1.3 D_GP1.b R_GP1 name="GP1"
-    circuit R_GP1.b U_MCU.IO4 name="GP1_3V3"
-    place conn-1x3 J_GP2 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
-        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="GP2" \
-        note="GP2: 1 GND, 2 3.3V, 3 signal (3.3 V only; analog on ADC1)"
-    circuit U_3V3.out.rail J_GP2.2
+    circuit J_GP.3 D_GP1.b R_GP1 name="GP1"
+    circuit R_GP1.b U_MCU.IO6 name="GP1_3V3"
+    circuit U_3V3.out.rail J_GP.5
     place esd5z3v3 D_GP2
     place resistor R_GP2 value="1kΩ" intent=series
-    circuit J_GP2.3 D_GP2.b R_GP2 name="GP2"
+    circuit J_GP.6 D_GP2.b R_GP2 name="GP2"
     circuit R_GP2.b U_MCU.IO5 name="GP2_3V3"
 
     // Hall sensor (GPIO14), JST-XH-3: 1 GND, 2 +5V (the sensor's supply), 3 signal. The sensor's
@@ -506,7 +506,8 @@ design amidala_v2 {
     place pull-up R_HALL_PU node=U_MCU.IO14 rail=U_3V3.out value="10kΩ"
     place filter C_HALL node=U_MCU.IO14 rail=U_3V3.out value="10nF"
 
-    // GP3 / PPM in (GPIO6, ADC1_CH5), the third column of the GP block: 1 GND, 2 VIO, 3 signal.
+    // GP3 / PPM in (GPIO4, ADC1_CH3), the third column of the GP block (J_GP pins 7 GND, 8 VIO,
+    // 9 signal).
     // A general-purpose GPIO like GP1 and GP2 (most builders use Snips, not RC), or the RC
     // receiver's PPM input. J_VIO_GP3 picks pin 2's supply: 1-2 = 3.3 V (the default), 2-3 = 5 V
     // for a receiver that needs it. A receiver on 5 V may drive a 5 V signal, so this input also
@@ -514,20 +515,17 @@ design amidala_v2 {
     // +3V3 (a load, so the LDO never sees it) and the pin stays at or below 3.35 + 0.32 = 3.67 V,
     // with the S3's own clamp diode carrying almost nothing. Not 5 V tolerant as an output, of
     // course: as a GPIO output it drives 3.3 V through 1 kΩ.
-    place conn-1x3 J_GP3 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
-        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="GP3/PPM" \
-        note="GP3/PPM: 1 GND, 2 VIO (J_VIO_GP3), 3 signal"
     place conn-1x3 J_VIO_GP3 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
         manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | GP3_VIO | 5V"
     circuit U_3V3.out.rail J_VIO_GP3.1
     circuit J_VIO_GP3.3 Q_REV.SOURCE
-    circuit J_VIO_GP3.2 J_GP3.2 name="GP3_VIO"
+    circuit J_VIO_GP3.2 J_GP.8 name="GP3_VIO"
     place esd5z3v3 D_GP3
     place resistor R_GP3 value="1kΩ" intent=series
-    circuit J_GP3.3 D_GP3.b R_GP3 name="GP3"
-    circuit R_GP3.b U_MCU.IO6 name="GP3_3V3"
+    circuit J_GP.9 D_GP3.b R_GP3 name="GP3"
+    circuit R_GP3.b U_MCU.IO4 name="GP3_3V3"
     place bat54ws D_GP3_CLAMP note="clamps a 5 V receiver signal to +3V3"
-    circuit U_MCU.IO6 D_GP3_CLAMP U_3V3.out.rail
+    circuit U_MCU.IO4 D_GP3_CLAMP U_3V3.out.rail
 
     // Servos 1-4, right of the module as a 2x2 grid (1 and 2 on top), each a JST-XH-3 (locking)
     // with a 2.54 mm 1x3 header in parallel directly behind it, pins aligned: 1 GND, 2 +5V,
@@ -655,7 +653,7 @@ design amidala_v2 {
 
     // ── Ground ───────────────────────────────────────────────────────────────────────────
     circuit J_PWR.2 U_3V3.GND J_USB.GND J_UART0.1 J_UART1.1 J_UART2.1 J_I2C.1 F_CAN_GND.2 \
-        U_SD.SHIELD J_SPI.1 J_GP1.1 J_GP2.1 J_HALL.1 J_GP3.1 \
+        U_SD.SHIELD J_SPI.1 J_GP.1 J_GP.4 J_HALL.1 J_GP.7 \
         J_SERVO1.1 J_SERVO2.1 J_SERVO3.1 J_SERVO4.1 \
         J_SERVO1_HDR.1 J_SERVO2_HDR.1 J_SERVO3_HDR.1 J_SERVO4_HDR.1 \
         D_GP1.a D_GP2.a D_HALL.a D_GP3.a name="GND"
