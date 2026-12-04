@@ -451,6 +451,52 @@ part jst-xh-6 {
     }
 }
 
+// 2.54 mm 3x3 straight pin header: the GP1 / GP2 / GP3-PPM block. One footprint instead of three
+// 1x3 headers, whose courtyards overlapped at 2.54 mm column spacing. Left unpopulated on assembled
+// boards (through-hole, `hand=#true`): builders fit whatever header they like. Pins are numbered
+// down each column: 1-3 GP1 (GND, 3.3V, signal), 4-6 GP2, 7-9 GP3/PPM (GND, VIO, signal).
+// Reference part: Samtec TSW-103-07-G-T (TSW catalog, ../datasheets: triple row "-T", 2.54 mm
+// both ways, 1.02 mm recommended hole); any 3-row 2.54 mm strip cut to 3x3 fits.
+part header-3x3 {
+    symbol "Connector_Generic:Conn_01x09"
+    reference J
+    value "3x3 header 2.54mm"
+    description "2.54 mm pitch 3x3 straight pin header, through-hole (unpopulated)"
+    manufacturer Samtec
+    order mpn="TSW-103-07-G-T"
+
+    pin 1 passive
+    pin 2 passive
+    pin 3 passive
+    pin 4 passive
+    pin 5 passive
+    pin 6 passive
+    pin 7 passive
+    pin 8 passive
+    pin 9 passive
+    port 1 pin=1
+    port 2 pin=2
+    port 3 pin=3
+    port 4 pin=4
+    port 5 pin=5
+    port 6 pin=6
+    port 7 pin=7
+    port 8 pin=8
+    port 9 pin=9
+
+    package header footprint="AmidalaV2:PinHeader_3x03_P2.54mm_Vertical" {
+        pad 1 1
+        pad 2 2
+        pad 3 3
+        pad 4 4
+        pad 5 5
+        pad 6 6
+        pad 7 7
+        pad 8 8
+        pad 9 9
+    }
+}
+
 // Bourns MF-NSMF020X-2: PTC resettable fuse, 1206, Style 2 (freeXpansion), between CAN_GND and
 // GND. The PunderWorks CAN standard leaves this part to each board; this is the same part as
 // DroidCANBridge's and the Vocalizer CAN board's, sized for a 5 V board (DroidPowerSense's 1812
