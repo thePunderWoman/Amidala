@@ -11,9 +11,11 @@ the parts most builds don't use. It keeps:
 - classic CAN.
 
 It drops these V2 features: native audio (the I2S DAC and line-out jack), I2C, the GP1–GP3 header
-with PPM in, and the external SPI header. The board is 87 × 80 mm, 13 mm narrower than V2. Everything
-right of the power section keeps V2's placement and routing. USB-C now leaves the left edge, and the
-WAGO terminal faces down.
+with PPM in, and the external SPI header. The board is 87 × 80 mm, 13 mm narrower than V2. Most of
+V2's placement and routing is kept. USB-C now leaves the left edge, and the WAGO terminal faces down.
+
+![Amidala V2 Lite, top](images/AmidalaV2Lite-top.png)
+![Amidala V2 Lite, bottom](images/AmidalaV2Lite-bottom.png)
 
 ## Contents
 
@@ -24,6 +26,8 @@ WAGO terminal faces down.
 | `AmidalaV2Lite.kicad_dru` | Custom DRC rule: relaxes hole clearance between the USB-C connector's own locating pegs, which are set by GCT's land pattern |
 | `libraries/AmidalaV2.pretty/` | Project footprints, registered in [fp-lib-table](fp-lib-table) |
 | `stackup.3dshapes/` | 3D models that the Stackup sync copies in |
+| [production/](production/) | Fab and assembly files (see below) |
+| `images/` | Board renders |
 
 Datasheets are shared with V2, in [../v2.x/datasheets/](../v2.x/datasheets/).
 
@@ -38,18 +42,34 @@ module needs. Features that use those pins have nothing connected on Lite.
 
 ## Ordering
 
-The board is fabricated and assembled the same way as V2:
-- 4 layers: F.Cu, an In1 GND plane, an In2 +3V3 plane, and B.Cu;
-- 1.6 mm thick;
-- 1 oz outer and **0.5 oz inner** copper;
-- tented vias;
-- blue mask, white silkscreen;
-- ENIG finish;
-- top-side assembly, with fiducials FID1–FID3.
+The board is fabricated and assembled at PCBWay, with the same settings as V2.
 
-See the [V2 README](../v2.x/README.md#ordering) for the full order settings and the commands that
-regenerate the production files. Replace `v2.x` with `v2.x-lite` and `AmidalaV2` with
-`AmidalaV2Lite` in every path. Lite's production files are not generated yet.
+| Setting | Value |
+|---|---|
+| Size | 87 × 80 mm |
+| Layers | 4: F.Cu / In1 GND plane / In2 +3V3 plane / B.Cu |
+| Thickness | 1.6 mm |
+| Copper | 1 oz outer, **0.5 oz inner** (the board stackup uses 15.2 µm) |
+| Minimum track, space and drill | 0.2 mm, 0.2 mm, 0.2 mm (only the module's thermal-pad holes are 0.2 mm; vias are 0.6/0.3 and 0.8/0.4 mm) |
+| Vias | Tented both sides |
+| Mask and silkscreen | Blue mask, white silkscreen |
+| Finish | ENIG |
+| Assembly | Top side only. Three fiducials (FID1–3) |
+
+Production files are in [production/](production/):
+
+| File | Use |
+|---|---|
+| `gerbers/AmidalaV2Lite-gerbers.zip` | Upload to PCBWay. It holds the Gerbers (Protel extensions; the inner layers are `GND.g1` and `PWR.g2`), the PTH and NPTH Excellon drill files, the Gerber job file, and the IPC-D-356 netlist (`AmidalaV2Lite.d356`) for the fab's electrical test |
+| `gerbers/*` | The same files unzipped, plus drill maps |
+| `bom/AmidalaV2Lite-bom-assembly.csv` | BOM for the assembler: only the 72 parts PCBWay fits |
+| `bom/AmidalaV2Lite-bom.csv` | Full purchasing BOM from `stackup bom --locked`. It also lists the hand-fit parts (`Hand`/`DNP` = Yes) |
+| `placement/AmidalaV2Lite-pos.csv` | Pick-and-place file (mm, top side, DNP excluded). Its designators match the assembly BOM |
+| `misc/` | Local only (ignored by git): the STEP model and the DRC report, both made by the commands below |
+
+Before ordering, recheck stock for every line in the assembly BOM. When placing the order, review
+PCBWay's placement preview for diode, IC and LED orientation. D2 (Bourns SMAJ6.0A) has no LCSC
+number, as on V2; PCBWay sources it by MPN.
 
 **Hand-fit parts.** All through-hole parts are left off the assembly order, and builders fit the
 ones they want:
@@ -57,6 +77,29 @@ ones they want:
 - the WAGO power terminal;
 - the XBee sockets and the XBee itself;
 - the CAN termination jumper shunt.
+
+### Regenerating production files
+
+Run these after any layout change, from the repo root, with KiCad 10's `kicad-cli`:
+
+```sh
+K=kicad-cli; B=PCB/v2.x-lite/AmidalaV2Lite.kicad_pcb; O=PCB/v2.x-lite/production
+$K pcb export gerbers -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts \
+   --subtract-soldermask --check-zones -o $O/gerbers/ $B
+$K pcb export drill --format excellon --excellon-units mm --excellon-separate-th \
+   --generate-map --map-format gerberx2 -o $O/gerbers/ $B
+$K pcb export pos --format csv --units mm --side both --exclude-dnp -o $O/placement/AmidalaV2Lite-pos.csv $B
+$K pcb export ipcd356 -o $O/gerbers/AmidalaV2Lite.d356 $B
+$K pcb export step --force -o $O/misc/AmidalaV2Lite.step $B
+$K pcb drc --refill-zones --severity-all --format report -o $O/misc/AmidalaV2Lite-drc.rpt $B
+stackup bom PCB/v2.x-lite/stackup/board.kdl --locked > $O/bom/AmidalaV2Lite-bom.csv
+```
+
+Then:
+1. Rebuild `AmidalaV2Lite-bom-assembly.csv` from `AmidalaV2Lite-bom.csv`, keeping only the rows
+   whose `DNP` is not `Yes`.
+2. Rezip the Gerber, drill, job and `.d356` files.
+3. Confirm that the placement file's designators match the assembly BOM's.
 
 ## Design notes
 
@@ -66,4 +109,5 @@ ones they want:
 - **Antenna.** The module's antenna sits off the top edge, as on V2. The power and USB cables leave
   through the left and bottom edges, away from the antenna.
 - **Ground stitching.** This is the same as V2. The F.Cu and B.Cu ground pours are stitched to the
-  In1 GND plane on a grid, with a gap under the back-side QR code.
+  In1 GND plane on a grid, with a gap under the back-side QR code. Every SMD ground and +3V3 pad has
+  a plane via within 3 mm.
