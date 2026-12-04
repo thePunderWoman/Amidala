@@ -88,6 +88,18 @@
     "sha256": "39fd714538fc4ff8f6f43bdae9f11b5278a0e80fe32bfec07b2391d7df069195",
     "url": "https://www.bourns.com/docs/Product-Datasheets/SMAJ.pdf"
   },
+  "SMAJ-Diodes": {
+    "fetched": "2026-12-04",
+    "file": "SMAJ-Diodes.pdf",
+    "sha256": "70c17cee9c231f90b8f1cea2fa982fa2d31b4ba4823cda63a11e51ba302bd04f",
+    "url": "https://www.diodes.com/assets/Datasheets/SMAJ5.0CA-SMAJ200CA.pdf"
+  },
+  "SMAJ-Vishay": {
+    "fetched": "2026-12-04",
+    "file": "SMAJ-Vishay.pdf",
+    "sha256": "b8617e715805bb3293892c4636279eac57c1ef18e8c87a481cec1b802731b72d",
+    "url": "https://www.vishay.com/docs/88390/smaj50a.pdf"
+  },
   "SS14": {
     "fetched": "2026-11-05",
     "file": "SS14.pdf",

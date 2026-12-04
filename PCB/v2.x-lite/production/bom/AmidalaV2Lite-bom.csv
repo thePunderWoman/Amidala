@@ -28,7 +28,7 @@ Refs,Quantity,Value,Footprint,MF,MPN,LCSC,Mouser,DigiKey,Hand,DNP
 "J14","1","SERVO2","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","XFCN","PZ254V-11-03P","C2937625","","","Yes","Yes"
 "J16","1","SERVO3","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","XFCN","PZ254V-11-03P","C2937625","","","Yes","Yes"
 "J18","1","SERVO4","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","XFCN","PZ254V-11-03P","C2937625","","","Yes","Yes"
-"D2","1","SMAJ6.0A","Diode_SMD:D_SMA","Bourns","SMAJ6.0A","","","","",""
+"D2","1","SMAJ6.0A","Diode_SMD:D_SMA","Diodes Incorporated","SMAJ6.0A-13-F","C110522","621-SMAJ6.0A-13-F","SMAJ6.0A-FDICT-ND","",""
 "D3,D4","2","SS14","Diode_SMD:D_SMA","MDD (Microdiode Semiconductor)","SS14","C2480","","","",""
 "U4","1","TCAN334G","Package_SO:SOIC-8_3.9x4.9mm_P1.27mm","Texas Instruments","TCAN334GDR","C189939","595-TCAN334GDR","","",""
 "J8","1","TERM","Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical","XFCN","PZ254V-11-02P","C492401","","","Yes","Yes"

@@ -27863,7 +27863,7 @@
 				)
 			)
 		)
-		(property "MF" "Bourns"
+		(property "MF" "Diodes Incorporated"
 			(at 0 2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -27875,7 +27875,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "SMAJ6.0A"
+		(property "Manufacturer_Part_Number" "SMAJ6.0A-13-F"
 			(at 0 2 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -27920,6 +27920,39 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C110522"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "56268737-fe28-4efa-a242-d1f0265108cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "621-SMAJ6.0A-13-F"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7e3649fb-7b0e-4f3f-b0b4-18acaa74c9ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "SMAJ6.0A-FDICT-ND"
+			(at 0 2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c9e34e92-b9b3-4673-9b08-2bc4bb5c5897")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)

@@ -68,8 +68,9 @@ Production files are in [production/](production/):
 | `misc/` | Local only (ignored by git): the STEP model and the DRC report, both made by the commands below |
 
 Before ordering, recheck stock for every line in the assembly BOM. When placing the order, review
-PCBWay's placement preview for diode, IC and LED orientation. D2 (Bourns SMAJ6.0A) has no LCSC
-number, as on V2; PCBWay sources it by MPN.
+PCBWay's placement preview for diode, IC and LED orientation. Order D2 by its full MPN
+(Diodes SMAJ6.0A-13-F, or the Vishay SMAJ6.0A-E3/61 second source in `parts.kdl`): a dozen makers
+sell parts named plain "SMAJ6.0A".
 
 **Hand-fit parts.** All through-hole parts are left off the assembly order, and builders fit the
 ones they want:
