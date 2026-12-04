@@ -3,19 +3,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/thePunderWoman/Amidala/actions/workflows/ci.yml">
-    <img src="https://github.com/thePunderWoman/Amidala/actions/workflows/ci.yml/badge.svg" alt="CI">
+  <a href="https://github.com/PunderWorks/Amidala/actions/workflows/ci.yml">
+    <img src="https://github.com/PunderWorks/Amidala/actions/workflows/ci.yml/badge.svg" alt="CI">
   </a>
-  <a href="https://github.com/thePunderWoman/Amidala/releases/latest">
-    <img src="https://img.shields.io/github/v/release/thePunderWoman/Amidala" alt="Latest Release">
+  <a href="https://github.com/PunderWorks/Amidala/releases/latest">
+    <img src="https://img.shields.io/github/v/release/PunderWorks/Amidala" alt="Latest Release">
   </a>
 </p>
 
-**Amidala** is an ESP32-S3 firmware for controlling your droids. It runs on the [Amidala PCB](PCB/v1.x/) — a PCB designed to make wiring a full-featured droid build straightforward — on the ESP32-S3 N16R8 module (16 MB flash, 8 MB PSRAM). Amidala is designed to pair with [Snips Controllers](https://github.com/thePunderWoman/SnipsControllers), coming soon, but can work with older Stealth controllers, bluetooth, or RC.
+**Amidala** is an ESP32-S3 firmware for controlling your droids. It runs on the [Amidala PCB](PCB/v1.x/) — a PCB designed to make wiring a full-featured droid build straightforward — on the ESP32-S3 N16R8 module (16 MB flash, 8 MB PSRAM). Amidala is designed to pair with [Snips Controllers](https://github.com/PunderWorks/SnipsControllers), coming soon, but can work with older Stealth controllers, bluetooth, or RC.
 
 > **Building from source?** Amidala only supports the ESP32-S3 N16R8 module (16 MB flash, 8 MB Octal PSRAM); flash size and PSRAM mode are baked into the firmware image at build time. Build and upload with `pio run -t upload` (the `esp32s3-n16r8` environment is the default). Just want to flash a droid rather than develop firmware? The **Firmware Installer** wizard below flashes a prebuilt image over USB — no toolchain needed.
 
-> **[Amidala Wizards →](https://thepunderwoman.github.io/Amidala/)** — browser-based tools for setting up your droid. Includes a **Firmware Installer** for flashing prebuilt firmware over Web Serial, and a **Config Converter** for migrating Stealth RC / OG Amidala configs to the current format.
+> **[Amidala Wizards →](https://punderworks.github.io/Amidala/)** — browser-based tools for setting up your droid. Includes a **Firmware Installer** for flashing prebuilt firmware over Web Serial, and a **Config Converter** for migrating Stealth RC / OG Amidala configs to the current format.
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## Controller Support
 
-Amidala is natively designed to work with [Snips Controllers](https://github.com/thePunderWoman/SnipsControllers) or other XBee-based dual handheld pocket controllers. It can also be used with standard Bluetooth controllers and RC.
+Amidala is natively designed to work with [Snips Controllers](https://github.com/PunderWorks/SnipsControllers) or other XBee-based dual handheld pocket controllers. It can also be used with standard Bluetooth controllers and RC.
 
 ## Web Configuration UI
 
@@ -58,7 +58,7 @@ Please reach out if you are interested in helping beta test.
 
 ## Get Started
 
-> **[Documentation Wiki →](https://github.com/thePunderWoman/Amidala/wiki)**
+> **[Documentation Wiki →](https://github.com/PunderWorks/Amidala/wiki)**
 
 The wiki covers everything from first flash through full configuration. For a quick look at every available config key, see [example_config.txt](example_config.txt) — it's a complete annotated reference used on a real build. Although once you get set up initially, you won't need to look at this file again, as you can update every config option through the web UI.
 
@@ -99,6 +99,6 @@ This project is released under the [GNU General Public License v2](LICENSE). You
 
 ## Contributing
 
-Bug reports and feature requests are welcome — please use the [issue tracker](https://github.com/thePunderWoman/Amidala/issues).
+Bug reports and feature requests are welcome — please use the [issue tracker](https://github.com/PunderWorks/Amidala/issues).
 
 If you'd like to contribute code, see [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -245,7 +245,7 @@ footer a:hover{opacity:1;}
     </a>
   </nav>
 
-  <footer><span id="footer">SERVED LOCALLY</span> &nbsp;·&nbsp; <a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a></footer>
+  <footer><span id="footer">SERVED LOCALLY</span> &nbsp;·&nbsp; <a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a></footer>
 </div>
 
 <div id="estop-overlay">
@@ -1026,7 +1026,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -1855,7 +1855,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -3255,7 +3255,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -4086,7 +4086,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -5012,7 +5012,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -5853,7 +5853,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -6739,7 +6739,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -7893,7 +7893,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -8943,7 +8943,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -9843,7 +9843,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -10751,7 +10751,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -11699,7 +11699,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -13151,7 +13151,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -14359,7 +14359,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -15394,7 +15394,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -16468,7 +16468,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -17730,7 +17730,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
@@ -18683,7 +18683,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 

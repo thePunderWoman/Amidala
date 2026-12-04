@@ -1,7 +1,7 @@
 // test_safety_stop_latch.cpp
 // Unit tests for SafetyStopLatch (include/safety_stop_latch.h).
 //
-// Regression coverage for https://github.com/thePunderWoman/Amidala/issues/139:
+// Regression coverage for https://github.com/PunderWorks/Amidala/issues/139:
 // a temporary XBee packet drop (over notify()'s 500ms lag threshold but
 // under the real failsafe timeout) tripped emergencyStop()/domeEmergencyStop()
 // but nothing ever re-enabled the drive/dome once packets resumed -- only a

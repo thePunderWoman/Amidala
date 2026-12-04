@@ -4,12 +4,12 @@
 // Receive Packet (0x90), see xbee_receive_packet.h for the outer framing.
 //
 // This is a fresh wire format defined by the SnipsControllers firmware
-// rewrite (thePunderWoman/SnipsControllers, see include/packet.h and
+// rewrite (PunderWorks/SnipsControllers, see include/packet.h and
 // src/packet.cpp there), not dictated by any pre-existing spec. Field
 // widths/order/endianness here are written to match that implementation
 // exactly (verified against its actual encode/decode bodies, not just its
 // header) so the two sides agree on the wire -- see
-// thePunderWoman/Amidala#204.
+// PunderWorks/Amidala#204.
 //
 // Deliberately free of any Arduino/SPI dependency, like
 // xbee_frame_checksum.h/xbee_io_sample.h, so it's unit-testable natively.

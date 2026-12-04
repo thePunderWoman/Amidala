@@ -188,7 +188,7 @@ void test_front_offset_360_same_as_zero() {
 }
 
 // ---- dome_estimate_ticks_during_delay() -------------------------------------
-// Regression coverage for https://github.com/thePunderWoman/Amidala/issues/140:
+// Regression coverage for https://github.com/PunderWorks/Amidala/issues/140:
 // the encoder can only be sampled when processHallTrigger() runs on the main
 // loop, which may be well after the hall sensor's true trigger instant (e.g.
 // a WiFi request or SD write stalling the single-threaded loop). If the dome

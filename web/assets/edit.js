@@ -363,7 +363,7 @@ function _pollForRestart(btn, span) {
 (function() {
   if (location.pathname.indexOf('monitor') !== -1) return;
   var f = document.createElement('footer');
-  f.innerHTML = '<a href="https://github.com/thePunderWoman/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
+  f.innerHTML = '<a href="https://github.com/PunderWorks/Amidala/wiki" target="_blank" rel="noopener">DOCUMENTATION</a>';
   document.body.appendChild(f);
 })();
 
