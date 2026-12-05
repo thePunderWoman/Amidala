@@ -1,0 +1,188 @@
+THROUGH-HOLE
+.025" SQ POST HEADER
+        (2.54 mm) .100" PITCH • TSW/HTSW SERIES
+
+
+TSW/HTSW
+Board Mates:
+SSW, SSQ, SSM, ESW, ESQ,
+                                             SERIES               -                      PIN CENTERS                               -      NO. PINS PER ROW                       -        LEAD STYLE    -
+BCS, BSW, CES, SLW
+Cable Mates:                                   TSW                                               –1                                               01 thru 50                                 Specify
+IDSD, IDSS                               = Standard Strip                      = .100" (2.54 mm) Centers,                                     = .100" (2.54 mm)                           LEAD STYLE
+                                                                                   (All positions filled)                                      Center Version                              from chart
+    SPECIFICATIONS                            HTSW
+                                          = Hi-Temp Strip                                        –2                                               02 thru 25
+Insulator Material:                                                            = .200" (5.08 mm) Centers,                                     = .200" (5.08 mm)
+TSW: PBT                                                                       (Every other position filled)                                   Center Version
+HTSW: Natural LCP
+Terminal Material:
+Phosphor Bronze                                                                                   (2.54) .100 x No. of Positions
+Plating:                                                                                                                                                            A
+Au or Sn over 50 µ" (1.27 µm) Ni                                         –S    (2.54)                                                      (2.48)
+Operating Temp Range:                                                           .100                                                        .098
+
+-55 °C to +125 °C with Gold                                                                                                                                    C              B
+-55 °C to +105 °C with Tin
+Voltage Rating:                                                                                                                                                     A
+465 VAC/658 VDC
+mated with SSW;                                                          –D    (5.08)
+                                                                                .200
+                                                                                                                                           (5.02)
+                                                                                                                                            .198
+500 VAC/707 VDC
+mated with BCS;                                                                                                                                                C              B
+515 VAC/728 VDC
+mated with ESQ;
+450 VAC/636 VDC -RA/-RE                                                                                                                                             A
+mated with BCS or SSM;
+400 VAC/566 VDC
+mated with CES                                                           –T    (7.62)                                                      (7.56)
+Lead–Free Solderable:                                                           .300                                                        .298
+
+HTSW: Yes
+TSW: No, Lead Wave Only                                                                                                                                        C              B
+           CURRENT RATING
+              (PER PIN)                                                                                                                                             A
+            TSW mated with
+ ESW SSW SLW SSQ SSM BCS SNT                                             –Q     (7.62)                                                     (7.56)
+                                                                                 .300                                                       .298
+ 5.2 A 5.7 A 5.2 A 6.3 A 5.2 A 4.6 A 4.3 A
+
+        2 POSITIONS POWERED                                                                                                                                    C              B
+                                                                                                 TSW                    HTSW
+
+                                                                                                                     Straight Pin Versions
+
+
+    ALSO AVAILABLE                                              STRAIGHT PIN VERSIONS                                                               STRAIGHT PIN VERSIONS
+        Contact Samtec
+                                                    LEAD                                                                                LEAD
+                                                                     A                   B                 C                                              A                  B              C
+Other Platings                                      STYLE                                                                               STYLE
+                                                      *–05       (8.51) .335       (3.30) .130        (2.67) .105                         *–19      (26.16) 1.030                      (20.83) .820
+                                                                                                                                                                        (2.79) .110
+                                                     *– 06       (7.62) .300       (2.41) .095        (2.67) .105                         *– 20     (31.24) 1.230                      (25.91) 1.020
+                                                     *– 07      (10.92) .430       (2.54) .100                                            *– 21     (36.32) 1.430       (2.79) .110    (30.99) 1.220
+  OTHER SOLUTIONS                                    *– 08      (13.46) .530       (5.08) .200                                            *– 22      (16.00) .630       (7.62) .300
+                                                                                                                                                                                        (5.84) .230
+                                                      – 09      (18.54) .730      (10.16) .400                                            *– 23      (11.30) .445
+Elevated Right-angle option                                                                                                                                             (2.92) .115
+                                                      –10       (21.08) .830      (12.70) .500        (5.84) .230                         *– 24      (12.15) .480                       (6.73) .265
+Shunts
+                                                      –11       (23.62) .930      (15.24) .600                                            *– 25      (16.00) .630       (5.33) .210     (8.13) .320
+                                                      –12      (26.16) 1.030      (17.78) .700                                           ▲ – 26      (11.58) .456       (3.20) .126
+                                                      –13      (31.24) 1.230      (22.86) .900                                            – 27      (33.78) 1.330    (25.40) 1.000      (5.84) .230
+                                                      –14       (13.46) .530                          (8.13) .320                         – 28      (28.70) 1.130       (20.32) .800
+                                                                                   (2.79) .110
+                                                      *–15                                            (13.21) .520                        – 29      (33.78) 1.330       (23.11) .910
+                                                                (18.54) .730                                                                                                            (8.13) .320
+                                                      *–16                         (7.87) .310        (8.13) .320                         – 30      (28.70) 1.130       (18.03) .710
+                                                      *–17      (21.08) .830                          (15.74) .620                       +– 41        (9.27) .365       (0.89) .035     (5.84) .230
+                                                                                   (2.79) .110
+                                                      *–18      (23.62) .930                          (18.29) .720                       +– 42       (11.94) .470       (1.27) .050     (8.13) .320
+                                                  * Available with –LL (Locking Lead) Option
+Note:                                             Specify -07 for best mate with IDXX Series IDC Cable                                 + Style –41 & –42 available with HTSW only.
+Some lengths, styles and                                                                                                               ▲ Except: Style –26 (0.46) .018 DIA Tail
+options are non-standard,
+non-returnable.
+F-226                                                        samtec.com?TSW or samtec.com?HTSW
+        Unless otherwise approved in writing by Samtec, all parts and components are designed and built according to Samtec’s specifications which are subject to change without notice.
+-                     PLATING OPTION                                                  -                      ROW OPTION                          -                          OTHER OPTION
+
+
+
+                                        –F                                                                            –S                                                    –RA or –RE
+          = Gold flash on post, Matte Tin on tail                                                                 = Single Row                                               = Right-angle
+
+                                      –GF                                                                             –D                                                          –NA
+          = 3 µ" (0.07 µm) Gold on post and tail                                                                  = Double Row                                            = Right-angle
+                                                                                                                                                                (Using straight body for coplanar
+                                        –L                                                                            –T                                           mating with SSW-RA series)
+    = 10 µ" (0.25 µm) Gold on post, Matte Tin on tail                                                             = Triple Row
+                                                                                                                                                                                   –LL
+                                        –T                                                                            –Q                                                = Locking Lead
+                                 = Matte Tin                                                                 = Double Row                                        See charts for available styles.
+                                                                                                       (5.08 mm) .200"row space                                   Not available with single row
+                                                                                                                                                                        1 or 2 positions.
+                                                                                                                                                                    Recommended hole size
+                           (2.54) .100 x No. of Positions                    C                 D                                                               (1.02 mm ± 0.03 mm) .040" ± .001)
+
+     –S
+          (3.02)
+           .119
+                                                            (3.09)
+                                                             .122                                                                                                                 –LC
+                                                                                                                                                                         = Locking Clip
+                                                                                  E                                                                             (Styles –08 thru –13 & –22 only)
+                                                                                                                                                                   (Requires 4 pin minimum)
+                                                                                                                                                             (Not available with T, –Q, –RA or–RE)
+                                                                             C
+                                                                                                                                                                                  –LA
+                                                            (6.10)                                                                                               = –RA Option with –LL Option
+    –D     (5.56)
+            .219                                             .240
+
+                                                                                                                                                                              –“XXX”
+                                                                                                                                                                        = Polarized Position
+                                                                                  E
+
+
+                                                                             C
+
+
+
+     –T    (8.12)
+            .320
+                                                            (8.10)
+                                                             .319
+
+
+
+
+                                                                                  E
+
+
+                                                                             C
+
+
+
+     –Q    (8.12)
+            .320
+                                                            (8.10)
+                                                             .319                                                                                     RIGHT-ANGLE VERSIONS
+                                                                                                                                   -RA              SINGLE (–S)               DOUBLE          TRIPLE
+                                                                                                                                  LEAD                                         (–D)          (–T & –Q)
+                           TSW                  HTSW                                                                              STYLE           C               E                E              E
+                                                                                  E
+                                                                                                                                    – 08                      (2.29) .090     (2.29) .090    (2.29) .090
+                                                  Right-Angle Versions                                                              – 09                      (7.37) .290     (7.37) .290    (7.37) .290
+                                                                                                                                    –10                       (9.91) .390     (9.91) .390    (9.91) .390
+                                                                                                                                              (5.84) .230
+                                                                                                                                    –11                      (12.45) .490     (12.45) .490   (12.45) .490
+                LEAD                                                  RIGHT-ANGLE VERSIONS
+                                           D                                                                                        –12                      (14.99) .590     (14.99) .590   (14.99) .590
+                STYLE                                                 -RE                          SINGLE
+                                                                     LEAD             C                                             –13                      (20.07) .790     (20.07) .790      N/A
+                    – RA             (1.52) .060                                                      E
+                                                                     STYLE                                                          *–16      (8.13) .320     (5.08) .200     (5.08) .200    (5.08) .200
+                    – RE             (4.06) .160
+                                                                      – 09                          (4.83) .190
+                                                                                                                                    – 21                     (25.15) .990        N/A            N/A
+                                                                      –10                           (7.37) .290                               (5.84) .230
+                                                                      –11        (5.84) .230        (9.91) .390                    *– 22                      (4.83) .190     (4.83) .190    (4.83) .190
+                                                                      –12                          (12.45) .490                    *– 25      (8.13) .320     (2.54) .100     (2.54) .100    (2.54) .100
+                                                                      –13                          (17.53) .690                     – 27                     (22.61) .890        N/A
+                                                                      –16        (8.13) .320        (2.54) .100                               (5.84) .230
+                                                                                                                                    – 28                     (17.53) .690     (17.53) .690
+                                                                      – 21                         (22.61) .890                                                                                 N/A
+                                                                      – 22                          (2.29) .090                     – 29                     (20.32) .800        N/A
+                                                                                 (5.84) .230                                                  (8.13) .320
+                                                                      – 27                         (20.07) .790                     – 30                     (15.24) .600   (15.24) .600
+                                                                      – 28                         (14.99) .590                  * Available with –LA (Locking Lead) Option
+
+
+                                                                       samtec.com?TSW or samtec.com?HTSW                                                                                                    F-226
+
+     Unless otherwise approved in writing by Samtec, all parts and components are designed and built according to Samtec’s specifications which are subject to change without notice.
+

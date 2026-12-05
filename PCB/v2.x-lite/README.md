@@ -103,6 +103,12 @@ Then:
 2. Rezip the Gerber, drill, job and `.d356` files.
 3. Confirm that the placement file's designators match the assembly BOM's.
 
+## Hand soldering
+
+[`../solder-jigs/`](../solder-jigs/) has a 3D-printable solder jig for this board
+(`amidala-v2-lite-solder-jig.stl`). Drop the hand-fit through-hole parts into it pins up, lay the board on top
+upside down, and every part is held square and flush while you solder.
+
 ## Mounting
 
 The board has four M3 holes, 4 mm in from each corner. [`../standoffs/`](../standoffs/) has a

@@ -107,6 +107,12 @@
     "sha256": "1c2e8ca38c0a1afef95e4e329afc215094264244d161999f40765f5ef79d5720",
     "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf"
   },
+  "Samtec-TSW": {
+    "fetched": "2026-12-04",
+    "file": "Samtec-TSW.pdf",
+    "sha256": "3a5770b11668f4e5a11ba9ceeb4817a23f467b8507e3592f55fb6bd8f96e71bc",
+    "url": "https://suddendocs.samtec.com/catalog_english/tsw_th.pdf"
+  },
   "TCAN334": {
     "fetched": "2026-11-05",
     "file": "TCAN334.pdf",
