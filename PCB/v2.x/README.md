@@ -66,7 +66,7 @@ The board is fabricated and assembled at PCBWay.
 
 | Setting | Value |
 |---|---|
-| Size | 100 × 80 mm |
+| Size | 99.8 × 80 mm (99.9 × 80.1 mm Gerber outer — stays under PCBWay's 100 mm tier) |
 | Layers | 4: F.Cu / In1 GND plane / In2 +3V3 plane / B.Cu |
 | Thickness | 1.6 mm |
 | Copper | 1 oz outer, **0.5 oz inner** (the board stackup uses 15.2 µm) |
